@@ -50,7 +50,7 @@ settings window control the look (see *Layouts*).
 The demo boots `assets/os-image.img` (the 1 MB MiniWin disk image) in the [v86](https://github.com/copy/v86)
 x86 emulator, with **32 MB of RAM** and 8 MB of video memory.
 
-- `js/demo.js` downloads the emulator only when **Start** is pressed. It looks for the emulator files in
+- `js/ui/demo.js` downloads the emulator only when **Start** is pressed. It looks for the emulator files in
   `vendor/v86/` first and falls back to the jsDelivr CDN. To pin a version or work offline, copy `libv86.js`,
   `v86.wasm`, `seabios.bin` and `vgabios.bin` into `vendor/v86/` (see `vendor/v86/README.md`).
 - The keyboard and mouse are attached to the emulator only after the screen is clicked, so the page keeps its own
@@ -151,29 +151,44 @@ The interface text (navigation, section titles, buttons, the demo's labels and t
 
 ## Adding a layout
 
-Replace `NEWKEY` with your key.
+Replace `NEWKEY` with your key. Paths are inside `miniwin/`.
 
-1. **`js/theme.js`**: add it to the `normalise` list; add a flag and a `['NEWKEY-mode', flag]` entry to the class
-   list in `apply`; add it to `variant` and to the label map in `syncLabels`; add a `DEFAULTS` entry if an OS should
-   use it.
-2. **`js/oldretro.js`**: add an `<option value="NEWKEY">` to the Layout list and handle it in `currentLayout`.
-3. **`css/NEWKEY.css`**: create it and `@import` it at the end of `css/main.css`. Use selectors specific enough to
-   beat the layouts before it, such as `html body.modern-mode.NEWKEY-mode`.
-4. Style the dropdown entry `button.th-NEWKEY` in `css/42-select-menus.css` terms.
+1. **`js/theme/looks.js`**: add the key to `RETRO`, `PLATINUM` or `MODERN`; add its body class to `LOOK_CLASS` and
+   `MODE_CLASSES`; add a header label to `RETRO_LABELS` / `MODERN_LABELS`.
+   **`js/theme/platform.js`**: add a `DEFAULTS` entry if an OS should use it.
+2. **`js/oldretro/settings.js`**: add an `<option value="NEWKEY">` to the Layout list and handle it in `currentLayout`.
+3. **`css/themes/retro/` or `css/themes/modern/`**: create `NN-newkey.css` and add an `@import` for it to `css/main.css`
+   at the position that gives it the right priority. Use selectors specific enough to beat the layouts before it, such
+   as `html body.modern-mode.NEWKEY-mode`. Add the look to `LOOKS` in `tools/build_css_bundles.py`.
+4. Style the dropdown entry `button.th-NEWKEY` (see `css/components/42-select-menus.css`).
+5. Run `python3 tools/build_css_bundles.py` (from `miniwin/`) to regenerate `css/bundles/`; `--check` verifies them.
 
 ## Files
 
 ```
-index.html          the page: sections 01–06, navigation, settings window
-css/                main.css imports 01–50 in order; the order is the priority order
-js/                 i18n.js, nav.js, theme.js, oldretro.js, settings-select.js,
-                    modern-stagger.js, glass.js, demo.js
-i18n/               one translation file per language
-assets/             os-image.img (section 06), miniweb-html5.png
-assets/system6/     System 6 frame pieces (1-bit)
-assets/aqua/        colour field for Old Aqua
-vendor/v86/         optional local copy of the v86 emulator
+index.html                 home page shell (markup only): Home, MiniDAW, Theme Test, the MiniWin iframe
+site/css/site.css          styles of the home page shell
+site/js/core/              state, bridge to the iframe, theme sync, router, language, phone menu, gear button
+site/js/views/             OldRetro home screen, logo ink, MiniDAW bar
+site/js/data/              texts of the home page and the MiniDAW view
+site/js/main.js            starts the modules in order
+assets/                    SegFault777 logo (black and white copies)
+miniwin/index.html         the MiniWin site (also shown in the iframe)
+miniwin/css/main.css       cascade manifest: the import order is the priority order
+miniwin/css/<group>/       foundation, typography, components, settings, motion, themes/retro, themes/modern, pages
+miniwin/css/bundles/       one generated stylesheet per look (tools/build_css_bundles.py), committed
+miniwin/js/core/           namespace, i18n, section navigation, bridge to the parent page
+miniwin/js/theme/          looks list, platform detection, motion, reveal, preferences, look controller
+miniwin/js/oldretro/       OldRetro text shell, settings texts, settings and BIOS window, start-up
+miniwin/js/ui/             layout guide, settings dropdowns, Modern text stagger, glass refraction, demo, logo fit
+miniwin/i18n/              one translation file per language
+miniwin/assets/            os-image.img (section 06), screenshots, logos
+miniwin/vendor/v86/        optional local copy of the v86 emulator
+miniwin/tools/             build_css_bundles.py
 ```
+
+All scripts are classic (non-module) files that share the `window.MiniWin` / `window.Site` namespaces, so the site still
+needs no build step except regenerating the CSS bundles after editing a stylesheet.
 
 ## Version
 

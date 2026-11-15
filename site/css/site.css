@@ -1,0 +1,73 @@
+/* Styles of the home page shell (index.html): the MiniWin iframe view, the settings-over-home layer, the MiniDAW and
+   Theme Test views, the phone menu and the home logo. Linked after miniwin/css/main.css so these rules keep the same
+   priority they had as an inline <style>. */
+  /* MiniWin view: sits under the header in normal flow, so the header is never covered */
+  body.miniwin-open { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+  body.miniwin-open > header.top { position:static !important; flex:0 0 auto; }
+  #miniwinView { display:none; }
+  #miniwinView.open { display:flex; flex:1 1 auto; min-height:0; background:#000; }
+  #miniwinView.open iframe { flex:1 1 auto; width:100%; height:100%; border:0; display:block; }
+  body.miniwin-open main { display:none; }
+  /* Settings over the home page: a transparent layer that only the settings window draws in */
+  #miniwinView.settings-only { display:block; position:fixed; inset:0; z-index:500; background:transparent; }
+  #miniwinView.settings-only iframe { width:100%; height:100%; border:0; display:block; background:transparent; }
+  #miniwinView.hidden-frame iframe { }
+  .back-home { position:fixed; right:12px; bottom:12px; z-index:6; padding:6px 10px; cursor:pointer; font:inherit; }
+  #mainStyleSwitch { display:inline-flex; align-items:center; }
+  #themeTest { display:none; max-width:900px; margin:0 auto; padding:64px 24px 48px; }
+  body.themetest-open #themeTest { display:block; }
+  #minidaw { display:none; max-width:900px; margin:0 auto; padding:64px 24px 48px; }
+  body.minidaw-open #minidaw { display:block; }
+  #minidaw { padding-top:0; padding-bottom:75vh; }  /* room at the end so every section heading can reach the bar line */
+  #minidaw section { padding:90px 0; }
+  #minidaw .md-bar { position:relative; z-index:40; width:100vw; margin-left:calc(50% - 50vw); color:inherit; }
+  #minidaw .md-bar.is-fixed { position:fixed; }
+  #minidaw .hero { padding:8px 0 16px; }
+  #minidaw h2 { margin:26px 0 10px; font-size:1.25rem; }
+  #minidaw ul { margin:8px 0 0; padding-left:20px; line-height:1.6; }
+  #minidaw li { margin:6px 0; }
+  #minidaw p { line-height:1.6; }
+  body.themetest-open #home { display:none; }
+  body.minidaw-open #home { display:none; }
+  #themeTest section { min-height:0; padding:0; }
+  #themeTest .hero { padding:8px 0 16px; }
+  #themeTest .tt-section { margin:22px 0; }
+  #themeTest h2 { margin:0 0 12px; font-size:1.25rem; }
+  #themeTest .tt-row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  #themeTest .tt-windows { align-items:stretch; }
+  #themeTest .tt-windows .panel { flex:1 1 240px; min-width:0; position:relative; }
+  #themeTest .tt-body { padding:12px; }
+  #themeTest .tt-font p { margin:6px 0; }
+  #themeTest code { font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .nav-toggle { display:none; }
+  @media (max-width:700px){
+    header.top, header.top .topbar { max-width:100%; }
+    header.top .wrap.topbar { flex-wrap:nowrap !important; gap:6px; padding-left:12px !important; padding-right:12px !important; }
+    /* the theme sets the nav's own position and display on phones: these rules must win */
+    header.top nav.nav:not(.open) { display:none !important; }
+    header.top nav.nav.open { display:flex !important; position:absolute !important; top:100% !important; left:0 !important; right:0 !important;
+      flex-direction:column !important; align-items:stretch !important; gap:0; padding:6px 12px 10px !important; z-index:10; box-shadow:0 10px 18px rgba(0,0,0,.2); }
+    header.top nav.nav a { display:flex; align-items:center; justify-content:flex-start; text-align:left; min-height:44px; padding:0 12px; border-radius:6px; }
+    .nav-toggle { display:inline-flex; align-items:center; justify-content:center; min-width:44px; min-height:44px;
+      background:none; border:0; font-size:22px; line-height:1; cursor:pointer; border-radius:8px; }
+    header.top .nav-toggle { opacity:1 !important; }
+    .settings-btn { min-width:44px; min-height:44px; }
+    section.hero .wrap { padding-left:16px; padding-right:16px; }
+    section.hero .actions .btn { min-height:44px; }
+  }
+  @media (max-width:420px){ header.top .style-switch .style-label { display:none; } }
+  /* tall narrow screens (about 1:2 and taller): the menu fills the screen below the bar, with roomy items */
+  @media (max-width:700px) and (max-aspect-ratio: 9/16){
+    header.top nav.nav.open { top:100% !important; bottom:auto !important; max-height:calc(100vh - 56px); max-height:calc(100dvh - 56px) !important;
+      min-height:calc(100dvh - 56px); overflow-y:auto; padding:8px 16px 32px !important; justify-content:flex-start; }
+    header.top nav.nav.open a { min-height:64px; font-size:1.15rem; border-bottom:1px solid rgba(128,128,128,.28); border-radius:0; padding:0 16px; }
+    header.top nav.nav.open a:last-child { border-bottom:0; }
+    header.top nav.nav.open a.active { border-radius:8px; border-bottom:0; }
+  }
+  @media (min-width:701px){ header.top nav.nav.open { display:none !important; } }
+  /* Home logo: the uploaded SegFault777 mark as plain <img> files (works from file:// too). A black and a white copy are kept; the
+     script below shows the white one on dark headers and the black one on light headers. */
+  header a.logo.logo-mark{display:inline-flex;align-items:center;padding:0;margin:0;background:none;border:0;box-shadow:none;text-shadow:none;letter-spacing:0;font-size:inherit}
+  header a.logo.logo-mark .logo-img{display:none;height:var(--logo-h,26px);width:auto;max-width:none}
+  header a.logo.logo-mark[data-ink="black"] .logo-img-black,header a.logo.logo-mark[data-ink="white"] .logo-img-white{display:block}
+  header a.logo.logo-mark:hover .logo-img,header a.logo.logo-mark:focus-visible .logo-img{opacity:.8}

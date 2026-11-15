@@ -1,4 +1,5 @@
 /* Bridge between the main page (parent window) and MiniWin (this page).
+   Stylesheets marked data-no-forward (page-only styles) are not sent to the parent.
    Messages only: no page reads the other's document, so it also works when the site is opened from a file. */
 (function () {
   if (window.parent === window) return;               /* MiniWin opened on its own: nothing to do */
@@ -24,7 +25,7 @@
       var b = sw.querySelector("button");
       if (b) pressed = b.getAttribute("aria-pressed") || "false";
     }
-    var sheets = Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]'), function (l) { return l.getAttribute("href"); });
+    var sheets = Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]:not([data-no-forward])'), function (l) { return l.getAttribute("href"); });
     parentWin.postMessage({
       miniwin: "state",
       html: document.documentElement.className,

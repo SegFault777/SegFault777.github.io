@@ -179,25 +179,25 @@ html body.platinum-mode .panel{
   background:#ffffff !important;
   border-style:solid !important;
   border-width:43px 20px 7px 6px !important;
-  border-image:url("assets/platinum-frame-lavender.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important;
+  border-image:url("../../assets/platinum-frame-lavender.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important;
   border-radius:0 !important;box-shadow:none !important;
   position:relative;
 }
-html body.platinum-lime .panel{border-image:url("assets/platinum-frame-lime.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
-html body.platinum-magenta .panel{border-image:url("assets/platinum-frame-magenta.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
+html body.platinum-lime .panel{border-image:url("../../assets/platinum-frame-lime.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
+html body.platinum-magenta .panel{border-image:url("../../assets/platinum-frame-magenta.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
 /* the title bar (rows 0-21): the reference's left and right ends, with its stripe tile between them. The site's
    title text is written in the middle, over the stripes. */
 html body.platinum-mode .panel-head{
   position:absolute;top:-43px;left:-6px;right:-20px;height:22px;margin:0;padding:0;
   display:flex;align-items:center;justify-content:center;
   background-color:transparent;
-  background-image:url("assets/platinum-title-left-lavender.png"),url("assets/platinum-title-right-lavender.png"),url("assets/platinum-title-mid-lavender.png");
+  background-image:url("../../assets/platinum-title-left-lavender.png"),url("../../assets/platinum-title-right-lavender.png"),url("../../assets/platinum-title-mid-lavender.png");
   background-position:left top,right top,left top;
   background-repeat:no-repeat,no-repeat,repeat-x;
   border:0 !important;box-shadow:none !important;overflow:visible;
 }
-html body.platinum-lime .panel-head{background-image:url("assets/platinum-title-left-lime.png"),url("assets/platinum-title-right-lime.png"),url("assets/platinum-title-mid-lime.png")}
-html body.platinum-magenta .panel-head{background-image:url("assets/platinum-title-left-magenta.png"),url("assets/platinum-title-right-magenta.png"),url("assets/platinum-title-mid-magenta.png")}
+html body.platinum-lime .panel-head{background-image:url("../../assets/platinum-title-left-lime.png"),url("../../assets/platinum-title-right-lime.png"),url("../../assets/platinum-title-mid-lime.png")}
+html body.platinum-magenta .panel-head{background-image:url("../../assets/platinum-title-left-magenta.png"),url("../../assets/platinum-title-right-magenta.png"),url("../../assets/platinum-title-mid-magenta.png")}
 html body.platinum-mode .panel-head::before{content:none !important;display:none !important}
 html body.platinum-mode .panel-head > span:not(.wc):not(.lq-lights){
   position:relative;z-index:1;display:inline-block;background:#ffffff;border:1px solid #000;padding:0 6px;line-height:12px;
@@ -218,11 +218,11 @@ html body.platinum-mode .panel-head[data-status]::after{
 html body.platinum-mode .panel{background-clip:padding-box !important}
 html body.platinum-mode .panel:not(:has(> .panel-head))::before{
   content:"";position:absolute;top:-43px;left:-6px;right:-20px;height:22px;pointer-events:none;
-  background-image:url("assets/platinum-title-left-lavender.png"),url("assets/platinum-title-right-lavender.png"),url("assets/platinum-title-mid-lavender.png");
+  background-image:url("../../assets/platinum-title-left-lavender.png"),url("../../assets/platinum-title-right-lavender.png"),url("../../assets/platinum-title-mid-lavender.png");
   background-position:left top,right top,left top;background-repeat:no-repeat,no-repeat,repeat-x;
 }
-html body.platinum-lime .panel:not(:has(> .panel-head))::before{background-image:url("assets/platinum-title-left-lime.png"),url("assets/platinum-title-right-lime.png"),url("assets/platinum-title-mid-lime.png")}
-html body.platinum-magenta .panel:not(:has(> .panel-head))::before{background-image:url("assets/platinum-title-left-magenta.png"),url("assets/platinum-title-right-magenta.png"),url("assets/platinum-title-mid-magenta.png")}
+html body.platinum-lime .panel:not(:has(> .panel-head))::before{background-image:url("../../assets/platinum-title-left-lime.png"),url("../../assets/platinum-title-right-lime.png"),url("../../assets/platinum-title-mid-lime.png")}
+html body.platinum-magenta .panel:not(:has(> .panel-head))::before{background-image:url("../../assets/platinum-title-left-magenta.png"),url("../../assets/platinum-title-right-magenta.png"),url("../../assets/platinum-title-mid-magenta.png")}
 
 /* ---- The Platinum settings window has the same window frame and title bar as the system-information window.
    Its close button is transparent and sits over the frame's close box, so it still closes the window. ---- */
@@ -230,22 +230,22 @@ html body.platinum-mode #settingsOverlay .settings-panel{
   position:relative !important;overflow:visible !important;
   background:#ffffff !important;border-style:solid !important;
   border-width:43px 20px 7px 6px !important;
-  border-image:url("assets/platinum-frame-lavender.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important;
+  border-image:url("../../assets/platinum-frame-lavender.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important;
   border-radius:0 !important;box-shadow:none !important;
 }
-html body.platinum-lime #settingsOverlay .settings-panel{border-image:url("assets/platinum-frame-lime.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
-html body.platinum-magenta #settingsOverlay .settings-panel{border-image:url("assets/platinum-frame-magenta.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
+html body.platinum-lime #settingsOverlay .settings-panel{border-image:url("../../assets/platinum-frame-lime.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
+html body.platinum-magenta #settingsOverlay .settings-panel{border-image:url("../../assets/platinum-frame-magenta.png") 43 20 7 6 fill / 43px 20px 7px 6px / 0 repeat stretch !important}
 html body.platinum-mode #settingsOverlay .settings-head{
   position:absolute !important;top:-41px !important;left:-6px !important;right:-20px !important;height:18px !important;
   margin:0 !important;padding:0 30px !important;box-sizing:border-box;
   display:flex !important;align-items:center;justify-content:center;
   background-color:transparent !important;
-  background-image:url("assets/platinum-title-left-lavender.png"),url("assets/platinum-title-right-lavender.png"),url("assets/platinum-title-mid-lavender.png") !important;
+  background-image:url("../../assets/platinum-title-left-lavender.png"),url("../../assets/platinum-title-right-lavender.png"),url("../../assets/platinum-title-mid-lavender.png") !important;
   background-position:left top,right top,left top !important;background-repeat:no-repeat,no-repeat,repeat-x !important;
   border:0 !important;box-shadow:none !important;color:#000 !important;font:700 11px var(--pt-title) !important;
 }
-html body.platinum-lime #settingsOverlay .settings-head{background-image:url("assets/platinum-title-left-lime.png"),url("assets/platinum-title-right-lime.png"),url("assets/platinum-title-mid-lime.png") !important}
-html body.platinum-magenta #settingsOverlay .settings-head{background-image:url("assets/platinum-title-left-magenta.png"),url("assets/platinum-title-right-magenta.png"),url("assets/platinum-title-mid-magenta.png") !important}
+html body.platinum-lime #settingsOverlay .settings-head{background-image:url("../../assets/platinum-title-left-lime.png"),url("../../assets/platinum-title-right-lime.png"),url("../../assets/platinum-title-mid-lime.png") !important}
+html body.platinum-magenta #settingsOverlay .settings-head{background-image:url("../../assets/platinum-title-left-magenta.png"),url("../../assets/platinum-title-right-magenta.png"),url("../../assets/platinum-title-mid-magenta.png") !important}
 html body.platinum-mode #settingsOverlay .settings-head > span{
   position:relative;z-index:1;display:inline-block;background:#ffffff;border:1px solid #000;padding:0 6px;line-height:12px;color:#000;
 }

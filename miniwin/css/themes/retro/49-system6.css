@@ -18,7 +18,7 @@ html body.system6-mode::before{
   top:0;left:0;right:0;bottom:0;
   z-index:-1;
   pointer-events:none;
-  background-image:url("assets/system6/desk.png");
+  background-image:url("../../assets/system6/desk.png");
   background-size:2px 2px;
   background-repeat:repeat;
   image-rendering:pixelated;
@@ -54,7 +54,7 @@ html body.system6-mode #settingsOverlay .settings-panel{
   position:relative;
   border:0 !important;border-radius:0 !important;box-shadow:none !important;overflow:visible !important;
   background-color:#fff !important;
-  background-image:url("assets/system6/win-tl.png"),url("assets/system6/win-tr.png"),url("assets/system6/win-bl.png"),url("assets/system6/win-br.png"),url("assets/system6/win-tm.png"),url("assets/system6/win-b.png"),url("assets/system6/win-l.png"),url("assets/system6/win-r.png") !important;
+  background-image:url("../../assets/system6/win-tl.png"),url("../../assets/system6/win-tr.png"),url("../../assets/system6/win-bl.png"),url("../../assets/system6/win-br.png"),url("../../assets/system6/win-tm.png"),url("../../assets/system6/win-b.png"),url("../../assets/system6/win-l.png"),url("../../assets/system6/win-r.png") !important;
   background-position:left top,right top,left bottom,right bottom,left top,left bottom,left top,right top !important;
   background-repeat:no-repeat,no-repeat,no-repeat,no-repeat,repeat-x,repeat-x,repeat-y,repeat-y !important;
   background-origin:border-box !important;background-clip:border-box !important;

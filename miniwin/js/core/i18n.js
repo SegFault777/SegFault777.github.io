@@ -8,15 +8,12 @@
     ['ar','العربية'],['hi','हिन्दी']
   ];
   const FALLBACK = { 'ko-kp': 'ko' };           /* Missing keys fall back to the chosen language, then to English. */
-  const VERSION = '1.0';                     /* same ?v= as the other assets */
+  const VERSION = window.MiniWin.VERSION;    /* same ?v= as the other assets (core/namespace.js) */
   /* Translation files are downloaded only when needed: the chosen language, its fallback, and English. */
   const FILES = new Set([...LANGS.map(l => l[0]), 'ko-kp']);
   window.I18N = window.I18N || {};
   const I18N = window.I18N;
-  const store = {
-    get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } },
-    set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) {} }
-  };
+  const store = window.MiniWin.store;
   const loading = {};
   function loadDict(code) {
     if (I18N[code]) return Promise.resolve();

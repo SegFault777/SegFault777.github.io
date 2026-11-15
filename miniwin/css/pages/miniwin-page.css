@@ -1,0 +1,10 @@
+/* Page-level extras that only miniwin/index.html needs: the pixel-exact header logo and the "What changed" panels.
+   Linked directly from the page (not part of main.css), before the settings sheets and after the look bundle. */
+  /* MiniWin header logo: the 128x32 pixel logo drawn at exactly 2x (256x64) with nearest-neighbour scaling, so the pixels stay sharp with no anti-aliasing */
+  header.top a.logo.logo-brand{display:inline-flex !important;align-items:center;height:auto !important;min-height:0 !important;padding:0 !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;text-shadow:none !important;letter-spacing:0 !important;font-size:inherit !important;color:inherit !important}
+  header.top a.logo.logo-brand img{display:block;width:auto;height:auto;max-width:none;max-height:none;image-rendering:pixelated;image-rendering:crisp-edges;flex:0 0 auto}
+  /* "What changed" list: one collapsible panel per release */
+  .changes-ver{margin:12px 0;padding:12px 18px}
+  .changes-ver summary{cursor:pointer;font-weight:700;padding:4px 0}
+  .changes-ver ul{margin:10px 0 4px;padding-left:20px}
+  .changes-ver li{margin:8px 0;line-height:1.6}

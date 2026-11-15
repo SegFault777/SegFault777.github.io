@@ -11,30 +11,32 @@
 <link rel="icon" type="image/png" href="assets/MiniWin.png">
 <noscript><style>html.look-pending{visibility:visible}  .hero .slogan{margin:0 0 14px;font-size:1.15rem;font-weight:700;letter-spacing:.02em}
 </style></noscript>
-<style>
-  /* MiniWin header logo: the 128x32 pixel logo drawn at exactly 2x (256x64) with nearest-neighbour scaling, so the pixels stay sharp with no anti-aliasing */
-  header.top a.logo.logo-brand{display:inline-flex !important;align-items:center;height:auto !important;min-height:0 !important;padding:0 !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;text-shadow:none !important;letter-spacing:0 !important;font-size:inherit !important;color:inherit !important}
-  header.top a.logo.logo-brand img{display:block;width:auto;height:auto;max-width:none;max-height:none;image-rendering:pixelated;image-rendering:crisp-edges;flex:0 0 auto}
-  /* "What changed" list: one collapsible panel per release */
-  .changes-ver{margin:12px 0;padding:12px 18px}
-  .changes-ver summary{cursor:pointer;font-weight:700;padding:4px 0}
-  .changes-ver ul{margin:10px 0 4px;padding-left:20px}
-  .changes-ver li{margin:8px 0;line-height:1.6}
-</style>
-<link rel="stylesheet" href="css/58-settings-phone.css?v=1.0">
-<link rel="stylesheet" href="css/60-settings-align.css?v=1.0">
-<link rel="stylesheet" href="css/61-requirements.css?v=1.0">
-<!-- Translation files (i18n/*.js) are loaded by js/i18n.js only when needed, for the chosen language. Order: i18n first, then the rest. -->
-<script defer src="js/i18n.js?v=1.0"></script>
-<script defer src="js/nav.js?v=1.0"></script>
-<script defer src="js/theme.js?v=1.0"></script>
-<script defer src="js/oldretro.js?v=1.0"></script>
-<script defer src="js/theme-help.js?v=1.0"></script>
-<script defer src="js/settings-select.js?v=1.0"></script>
-<script defer src="js/modern-stagger.js?v=1.0"></script>
-<script defer src="js/glass.js?v=1.0"></script>
-<script defer src="js/demo.js?v=1.0"></script>
-<script defer src="js/bridge.js?v=1.0"></script>
+<link rel="stylesheet" href="css/pages/miniwin-page.css?v=1.0" data-no-forward>
+<link rel="stylesheet" href="css/settings/58-settings-phone.css?v=1.0">
+<link rel="stylesheet" href="css/settings/60-settings-align.css?v=1.0">
+<link rel="stylesheet" href="css/components/61-requirements.css?v=1.0">
+<!-- Translation files (i18n/*.js) are loaded by js/core/i18n.js only when needed, for the chosen language.
+     Order matters (deferred scripts run in this order): namespace, i18n, nav, theme, oldretro, ui, bridge. -->
+<script defer src="js/core/namespace.js?v=1.0"></script>
+<script defer src="js/core/i18n.js?v=1.0"></script>
+<script defer src="js/core/nav.js?v=1.0"></script>
+<script defer src="js/theme/looks.js?v=1.0"></script>
+<script defer src="js/theme/platform.js?v=1.0"></script>
+<script defer src="js/theme/motion.js?v=1.0"></script>
+<script defer src="js/theme/reveal.js?v=1.0"></script>
+<script defer src="js/theme/preferences.js?v=1.0"></script>
+<script defer src="js/theme/theme.js?v=1.0"></script>
+<script defer src="js/oldretro/shell.js?v=1.0"></script>
+<script defer src="js/oldretro/settings-text.js?v=1.0"></script>
+<script defer src="js/oldretro/settings.js?v=1.0"></script>
+<script defer src="js/oldretro/boot.js?v=1.0"></script>
+<script defer src="js/ui/theme-help-data.js?v=1.0"></script>
+<script defer src="js/ui/theme-help.js?v=1.0"></script>
+<script defer src="js/ui/settings-select.js?v=1.0"></script>
+<script defer src="js/ui/modern-stagger.js?v=1.0"></script>
+<script defer src="js/ui/glass.js?v=1.0"></script>
+<script defer src="js/ui/demo.js?v=1.0"></script>
+<script defer src="js/core/bridge.js?v=1.0"></script>
 </head>
 <body>
 <header class="top"><div class="wrap topbar">
@@ -198,29 +200,6 @@
   <div><strong data-i18n="footer_name"></strong><br><span data-i18n="footer_desc"></span></div>
   <div data-i18n="footer_source"></div>
 </div></footer>
-<script>
-/* Fit the header logo to the bar of the current look (the bar height changes per look: System 6 is 21 px, Plastik 31 px, Aqua 53 px...).
-   The bar is measured with the logo hidden, so the logo cannot push the bar taller and feed back into the measurement.
-   Size: 2x (64 px) if the bar has room, else 1x (32 px), else the largest height that fits. Always 4:1 and never smoothed. */
-(function () {
-  var bar = document.querySelector("header.top");
-  var img = document.querySelector(".logo-brand img");
-  if (!bar || !img) return;
-  function fit() {
-    img.style.setProperty("display", "none", "important");
-    var cs = getComputedStyle(bar);
-    var avail = bar.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 4;
-    img.style.removeProperty("display");
-    var h = avail >= 64 ? 64 : avail >= 32 ? 32 : Math.max(8, Math.floor(avail));
-    img.style.setProperty("height", h + "px", "important");
-    img.style.setProperty("width", (h * 4) + "px", "important");
-  }
-  fit();
-  window.addEventListener("load", fit);
-  if ("ResizeObserver" in window) new ResizeObserver(fit).observe(bar);
-  window.addEventListener("resize", fit);
-  window.miniwinFitLogo = fit; /* theme.js calls this after a look change */
-})();
-</script>
+<script src="js/ui/logo-fit.js?v=1.0"></script>
 </body>
 </html>
