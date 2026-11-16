@@ -29,6 +29,7 @@
     if (run) run.textContent = d.run;
     Site.oldretroHome.discard();   /* rebuilt in the new language */
     Site.oldretroHome.sync();
+    if (Site.minidawReveal) Site.minidawReveal.resplit();   /* translating rewrote the MiniDAW text */
     document.documentElement.lang = mainLang() === "ko-kp" ? "ko" : mainLang();
   }
 

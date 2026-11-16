@@ -74,7 +74,7 @@ html body.system6-mode .wc-close svg{display:none}
 html body.system6-mode .wc-min,
 html body.system6-mode .wc-max{display:none !important}
 html body.system6-mode #settingsOverlay .settings-head{position:absolute;top:0;left:0;right:0;height:16px;padding:0;margin:0;background:none;border:0;box-shadow:none;color:#000;display:flex;align-items:center;justify-content:center;text-align:center}
-html body.system6-mode #settingsOverlay .settings-head > span{position:relative;z-index:1;background:#fff;padding:0 8px;line-height:14px;font-size:11px}
+html body.system6-mode #settingsOverlay .settings-head > span:not(.wc){position:relative;z-index:1;background:#fff;padding:0 8px;line-height:14px;font-size:11px}
 html body.system6-mode #settingsOverlay .settings-close{position:absolute;left:9px;top:4px;width:11px;height:11px;min-width:0;min-height:0;padding:0;margin:0;border:0;border-radius:0;background:transparent;color:transparent;font-size:0;box-shadow:none;z-index:3;transform:none}
 html body.system6-mode #settingsOverlay .settings-close svg{display:none}
 

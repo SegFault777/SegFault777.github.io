@@ -59,6 +59,57 @@
    "c": "The many gradients can look dated and heavy on modern hardware."
   }
  },
+ "royale": {
+  "n": "Royale",
+  "ko": {
+   "m": "Windows XP의 \"Royale\" 색 구성.",
+   "f": "파란 제목 막대와 밝은 창 바탕, 같은 색으로 맞춘 단추와 메뉴를 쓰는 Windows XP 스타일입니다. Luna보다 차분한 파란색과 연한 하늘색 면이 특징입니다.",
+   "d": "커널이 NT 5.1이나 5.2일 때. (Win XP / Windows Server 2003)",
+   "p": "익숙한 XP 느낌에 색이 한결 차분합니다.",
+   "c": "Luna와 비슷한 그라데이션을 써서 현대 화면에서는 무겁게 보일 수 있습니다."
+  },
+  "en": {
+   "m": "The \"Royale\" colour scheme of Windows XP.",
+   "f": "Blue title bars and a light window face with buttons and menus in the same palette, in the Windows XP style. Calmer blues and a pale sky-blue surface than Luna.",
+   "d": "When the kernel is NT 5.1 or 5.2. (Win XP / Windows Server 2003)",
+   "p": "Familiar XP feel with calmer colours.",
+   "c": "Gradients like Luna's can look heavy on modern screens."
+  }
+ },
+ "zune": {
+  "n": "Zune",
+  "ko": {
+   "m": "Windows XP의 Zune 테마.",
+   "f": "흑연색 제목 막대와 흰 창 바탕, 주황색 강조색을 쓰는 어두운 Windows XP 스타일입니다. 시작 메뉴와 작업 표시줄도 회색 계열이고, 켜진 토글과 기본 단추는 주황색입니다.",
+   "d": "커널이 NT 5.1이나 5.2일 때. (Win XP / Windows Server 2003)",
+   "p": "짙은 색 바탕에서 주황색 강조가 또렷합니다.",
+   "c": "어두운 회색이 많아 밝은 환경에서는 답답하게 느껴질 수 있습니다."
+  },
+  "en": {
+   "m": "The Zune theme for Windows XP.",
+   "f": "A dark Windows XP style with graphite title bars, white window faces and an orange accent. The Start menu and taskbar are grey, and lit toggles and default buttons are orange.",
+   "d": "When the kernel is NT 5.1 or 5.2. (Win XP / Windows Server 2003)",
+   "p": "The orange accent stands out well against the dark tones.",
+   "c": "The many dark greys can feel heavy in a bright room."
+  }
+ },
+ "brushed": {
+  "n": "Brushed Metal",
+  "ko": {
+   "m": "Mac OS X Panther / Tiger의 긁힌 금속 질감 창.",
+   "f": "Old Aqua를 바탕으로 하며, 회색 금속 제목 막대와 긁힌 질감의 창, 흰 본문을 씁니다. Finder와 iTunes의 시절 느낌입니다.",
+   "d": "Mac OS X 10.3 Panther / 10.4 Tiger 시절의 Finder와 iTunes 스타일을 재현할 때 선택합니다. 기본값이 아닙니다.",
+   "p": "Aqua의 입체감과 금속 질감이 함께 있어 Panther 시절 분위기가 뚜렷합니다.",
+   "c": "질감이 장식이라 밝은 환경에서는 회색이 흐리게 보일 수 있습니다."
+  },
+  "en": {
+   "m": "The brushed-steel windows of Mac OS X Panther / Tiger.",
+   "f": "Built on Old Aqua: grey brushed-metal title bars, streaked window frames and white content, as in the Finder and iTunes of that time.",
+   "d": "For the Finder and iTunes look of Mac OS X 10.3 Panther and 10.4 Tiger. It is not a default.",
+   "p": "Aqua depth and brushed metal together give a clear Panther feel.",
+   "c": "The texture is decoration, and the grey can look washed out in a bright room."
+  }
+ },
  "aqua": {
   "n": "Old Aqua",
   "ko": {
@@ -329,6 +380,40 @@
    "d": "KDE version cannot be detected.",
    "p": "Neat, light, and with clear accent colours.",
    "c": "Little character, so it can look ordinary."
+  }
+ },
+ "fluent": {
+  "n": "Fluent",
+  "ko": {
+   "m": "Windows 10 1903 – 22H2의 아크릴 반투명 창.",
+   "f": "흐린 배경이 비쳐 보이는 반투명 아크릴 표면과 파란 강조색을 쓰는 Windows 10 스타일입니다. 창은 흰색이고 단추와 토글은 평평하며, 닫기 단추만 호버 때 빨간색이 됩니다.",
+   "d": "Windows 10 1903(빌드 18362) 이상이거나 빌드를 알 수 없을 때 기본값입니다.",
+   "p": "익숙한 Windows 10 느낌이고, 아크릴 블러로 배경과 층이 자연스럽게 나뉩니다.",
+   "c": "블러가 많아서 오래된 기기에서는 무겁게 느껴질 수 있습니다."
+  },
+  "en": {
+   "m": "The acrylic, translucent windows of Windows 10 1903 – 22H2.",
+   "f": "A Windows 10 style with translucent acrylic surfaces that blur what is behind them, and a blue accent. Windows are white, buttons and toggles are flat, and only the close box turns red on hover.",
+   "d": "The default on Windows 10 1903 (build 18362) and later, and when the build is not known.",
+   "p": "Familiar Windows 10 feel; the acrylic blur separates the layers naturally.",
+   "c": "The blur costs more on older hardware and can feel heavy there."
+  }
+ },
+ "flatmetro": {
+  "n": "Flat Metro",
+  "ko": {
+   "m": "Windows 8 / 8.1 시작 화면의 평평한 타일.",
+   "f": "남색 배경과 단색으로 채운 직사각형 타일, 얇은 가벼운 글꼴을 쓰는 Windows 8 / 8.1 스타일입니다. 둥근 모서리와 그림자가 없고 강조색은 파란색과 주황색입니다.",
+   "d": "Windows 8 또는 8.1일 때 기본값입니다. (NT 6.2 / 6.3)",
+   "p": "단순하고 빠르며, 타일 색으로 구역이 잘 구분됩니다.",
+   "c": "그림자와 질감이 없어서 옛 Windows 스타일에 익숙하면 밋밋하게 느껴질 수 있습니다."
+  },
+  "en": {
+   "m": "The flat tiles of the Windows 8 / 8.1 Start screen.",
+   "f": "A Windows 8 / 8.1 style with a navy background, solid rectangular tiles and a thin light typeface. No rounded corners or shadows; the accents are blue and orange.",
+   "d": "The default on Windows 8 or 8.1. (NT 6.2 / 6.3)",
+   "p": "Simple and fast, and the tile colours separate the areas clearly.",
+   "c": "Without shadows or texture it can feel plain to anyone used to older Windows styles."
   }
  },
  "flat": {

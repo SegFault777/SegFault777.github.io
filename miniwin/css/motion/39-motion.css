@@ -67,11 +67,11 @@ body.mica-mode #settingsMotionSwitch{background:transparent;border:0;box-shadow:
 /* from 35-mica.css */
 body.mica-mode #settingsMotionToggle{width:40px;height:20px;border:1px solid #8a8a8a;border-radius:999px;background:transparent;box-shadow:none}
 /* from 35-mica.css */
-body.mica-mode #settingsMotionToggle span{top:4px;left:4px;width:12px;height:12px;border-radius:50%;background:#5d5d5d;box-shadow:none}
+body.mica-mode #settingsMotionToggle span{top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#5d5d5d;box-shadow:none}
 /* from 35-mica.css */
 body.mica-mode #settingsMotionToggle[aria-pressed="true"]{background:#0067c0;border-color:#0067c0}
 /* from 35-mica.css */
-body.mica-mode #settingsMotionToggle[aria-pressed="true"] span{left:24px;background:#fff}
+body.mica-mode #settingsMotionToggle[aria-pressed="true"] span{left:23px;background:#fff}
 /* from 36-oxygen.css */
 body.oxygen-mode #settingsMotionSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
 /* from 36-oxygen.css */

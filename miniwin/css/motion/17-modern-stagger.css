@@ -46,3 +46,13 @@
 /* The letters stay inline in every layout. Modern sets them to inline-block; once the page switches to another
    layout, the hero's own span rules would make each letter a block and stack the word one letter per line. */
 .char-stagger .char{display:inline-block;white-space:nowrap}
+
+/* The footer is not a scroll-reveal block, so its characters have no ".modern-reveal.is-visible" parent to show them:
+   without this rule the footer text stayed invisible in the Modern looks. "Reduce motion" (the setting, not only the
+   OS preference) also shows every character at once. */
+body.modern-mode footer .char-stagger .char,
+body.modern-mode.reduce-motion .char-stagger .char{
+  opacity:1;
+  transform:none;
+  transition:none;
+}

@@ -13,7 +13,7 @@
   const MW = (window.MiniWin = window.MiniWin || {});
 
   const DEFAULTS = {
-    win11: ['mica', 'mica'], win10: ['flat', 'flat'], win8: ['flat', 'flat'], win7: ['aero', 'aero'], vista: ['aero', 'aero'],
+    win11: ['mica', 'mica'], win10: ['fluent', 'fluent'], win10_flat: ['flat', 'flat'], win8: ['flatmetro', 'flatmetro'], win7: ['aero', 'aero'], vista: ['aero', 'aero'],
     xp: ['luna', 'modern'], win2000: ['retro', 'modern'], win9x: ['retro', 'modern'],
     mac_tahoe: ['liquid', 'liquid'], mac_sequoia: ['sequoia', 'sequoia'], mac_aqua: ['aqua', 'modern'],
     mac_mavericks: ['modern-aqua', 'modern-aqua'], mac_yosemite: ['modern-aqua-yosemite', 'modern-aqua-yosemite'],
@@ -37,7 +37,13 @@
     const m = /Windows NT (\d+)\.(\d+)/.exec(ua);
     if (!m) return /Windows (?:95|98|Me|3\.1)/.test(ua) ? 'win9x' : 'win10';
     const maj = +m[1], min = +m[2];
-    if (maj === 10) return osVersion && osVersion.platform === 'Windows' && osVersion.major >= 13 ? 'win11' : 'win10';
+    if (maj === 10) {
+      if (osVersion && osVersion.platform === 'Windows' && osVersion.major >= 13) return 'win11';
+      /* Windows 10 builds 10240 (1507) to 17763 (1809) get Flat; 1903 and later, and builds that are not known, get
+         Fluent. A browser only reports the build through Client Hints. */
+      const build = osVersion && osVersion.platform === 'Windows' ? osVersion.build : 0;
+      return build >= 10240 && build <= 17763 ? 'win10_flat' : 'win10';
+    }
     if (maj === 6 && min >= 2) return 'win8';   /* 6.2 = Windows 8, 6.3 = Windows 8.1 */
     if (maj === 6 && min === 1) return 'win7';
     if (maj === 6) return 'vista';
@@ -86,7 +92,7 @@
   const hintsReady = (uaData && typeof uaData.getHighEntropyValues === 'function')
     ? uaData.getHighEntropyValues(['platformVersion']).then(v => {
         const p = String(v.platformVersion || '').split('.').map(Number);
-        osVersion = { platform: uaData.platform, major: p[0] || 0, minor: p[1] || 0 };
+        osVersion = { platform: uaData.platform, major: p[0] || 0, minor: p[1] || 0, build: p[2] || 0 };
       }).catch(() => {})
     : Promise.resolve();
 

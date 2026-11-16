@@ -137,7 +137,7 @@ body.breeze-mode .settings-head,body.breeze-mode .settings-help-head{
   position:relative;justify-content:center;text-align:center;font-weight:600;font-size:13px;color:var(--bz-text);
   background:linear-gradient(180deg,#e9eaec,#dcdee0);border-bottom:1px solid #c5c9cc;
 }
-body.breeze-mode .settings-head > span,body.breeze-mode .settings-help-head > span{flex:1;text-align:center}
+body.breeze-mode .settings-head > span:not(.wc),body.breeze-mode .settings-help-head > span{flex:1;text-align:center}
 body.breeze-mode .settings-close,body.breeze-mode .settings-help-close{
   position:absolute;right:6px;top:50%;transform:translateY(-50%);width:26px;height:26px;min-width:26px;min-height:26px;margin:0;padding:0;
   color:#4d5558;border-radius:4px;background:transparent;font-size:13px;

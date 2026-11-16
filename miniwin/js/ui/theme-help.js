@@ -4,7 +4,7 @@
    .panel-head and .btn classes, so it takes the look of the current layout. Texts: theme-help-data.js. */
 (() => {
   const { TEXT, L } = window.MiniWin.themeGuideText;
-  const ORDER = ["retro", "oldretro", "luna", "aqua", "system6", "nextstep", "os2", "beos", "platinum-lavender", "platinum-lime", "platinum-magenta", "modern", "modern-aqua", "modern-aqua-yosemite", "material", "plastik", "modern-glass", "aero", "breeze", "flat", "adwaita", "mica", "oxygen", "sequoia", "liquid"];
+  const ORDER = ["retro", "oldretro", "luna", "royale", "zune", "aqua", "brushed", "system6", "nextstep", "os2", "beos", "platinum-lavender", "platinum-lime", "platinum-magenta", "modern", "modern-aqua", "modern-aqua-yosemite", "material", "plastik", "modern-glass", "aero", "breeze", "flat", "flatmetro", "fluent", "adwaita", "mica", "oxygen", "sequoia", "liquid"];
 
   let overlay=null, opener=null, current=null;
   const gx=(key,fb)=>{const d=(window.I18N&&window.I18N[window.miniwinLanguage||''])||{};const v=d[key];return (typeof v==='string'&&v)?v:fb};

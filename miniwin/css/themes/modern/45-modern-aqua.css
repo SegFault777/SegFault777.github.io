@@ -111,11 +111,16 @@ html body.modern-mode.modern-aqua-mode #settingsOverlay .settings-row-label{colo
 html body.modern-mode.modern-aqua-mode #settingsOverlay .settings-kp-state{color:#000;font-weight:700}
 html body.modern-mode.modern-aqua-mode #settingsOverlay .settings-lang-select{color:#000;background:linear-gradient(rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 50%),linear-gradient(#ffffff,#e4e4e4);border:1px solid #7f7f7f;border-radius:6px;height:24px;padding:0 22px 0 8px;font-size:12px;font-weight:400;box-shadow:0 1px 0 #9a9a9a}
 html body.modern-mode.modern-aqua-mode #settingsOverlay .settings-help-btn{width:18px;height:18px;min-width:18px;min-height:18px;padding:0;border-radius:50%;background:linear-gradient(#ffffff,#d2d2d2);color:#1d4f9c;border:1px solid #7f7f7f;font-size:11px;font-weight:700;box-shadow:none}
-html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
-html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle{width:38px;height:20px;padding:0;border:1px solid #7b7b7b !important;border-radius:10px !important;background:linear-gradient(#cdcdcd,#f7f7f7) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.3) !important;outline:none !important}
-html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle span{top:2px;left:2px;width:14px;height:14px;border:1px solid #2f5fb0 !important;border-radius:50% !important;background:radial-gradient(circle at 36% 30%,#ffffff 0,#ffffff 35%,#dfe8f5 100%) !important;box-shadow:0 1px 2px rgba(0,0,0,.35) !important}
-html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"]{background:linear-gradient(#a9ccf8,#2f6fd6) !important;border-color:#2a5fb4 !important}
-html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"] span{left:20px}
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpSwitch,
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsMotionSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle,
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsMotionToggle{width:38px;height:20px;padding:0;border:1px solid #7b7b7b !important;border-radius:10px !important;background:linear-gradient(#cdcdcd,#f7f7f7) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.3) !important;outline:none !important}
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle span,
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsMotionToggle span{top:2px;left:2px;width:14px;height:14px;border:1px solid #2f5fb0 !important;border-radius:50% !important;background:radial-gradient(circle at 36% 30%,#ffffff 0,#ffffff 35%,#dfe8f5 100%) !important;box-shadow:0 1px 2px rgba(0,0,0,.35) !important}
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"],
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:linear-gradient(#a9ccf8,#2f6fd6) !important;border-color:#2a5fb4 !important}
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
+html body.modern-mode.modern-aqua-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:20px}
 
 /* Old Aqua window controls: the glossy traffic lights (from 41-window-controls.css) */
 html body.modern-mode.modern-aqua-mode .panel-head::before{display:none}

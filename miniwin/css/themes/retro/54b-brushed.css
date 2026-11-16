@@ -1,0 +1,207 @@
+/* Brushed Metal (Mac OS X Panther / Tiger, Finder and iTunes): a Retro-layout flavour, active only when body.brushed-mode is set.
+   Built on Old Aqua: the Aqua rules are copied here with the class renamed, then the colours below replace the blue glass with
+   brushed metal. Colours sampled from the reference screenshots: title bar #e4e4e4 -> #cdcdcd -> #adadad -> #818181, toolbar
+   #d6dbbe, menu bar #f3f3f3 -> #e1e1e1, window body #ffffff, desktop #5087b2 -> #193277, traffic lights #e9776b #ffc552 #99d650.
+   The brushed streaks are a repeating gradient, not a photograph. The Panther desktop picture is not reproduced. */
+
+/* Aqua: Mac OS X (the 10.0–10.6 "Aqua" look). A Retro-layout flavour: the Retro rules
+   (body:not(.modern-mode) ...) also match it, so the selectors below are written more
+   specifically than theirs, and where those use !important, Aqua uses !important too.
+   Affects body.brushed-mode only (OldRetro is excluded).
+
+   Quality pass: the old SVG aliasing filter (aqua-aliased), which turned every edge into a
+   hard pixel, has been removed, so text and curves are anti-aliased again. The glossy
+   highlights, pinstripes, drop shadows and focus glow are plain gradients and shadows, so
+   they stay sharp at any zoom level. */
+
+/* Desktop: the Aqua blue wallpaper, with a soft light glow at the top and a deeper blue
+   at the bottom so the white text stays readable when scrolled. */
+body.brushed-mode:not(.oldretro-mode){
+  background:
+    radial-gradient(120% 50% at 50% -8%,rgba(255,255,255,.55) 0%,rgba(255,255,255,0) 62%),
+    linear-gradient(180deg,#1b56b8 0%,#2f6fd6 40%,#4a86df 76%,#5f98e6 100%) fixed;
+  color:#000;
+  font-size:13px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+
+/* One UI font for the whole Aqua page (Pretendard, so Hangul stays readable).
+   Code blocks keep a monospace face. */
+body.brushed-mode:not(.oldretro-mode),
+body.brushed-mode:not(.oldretro-mode) *{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif !important}
+body.brushed-mode:not(.oldretro-mode) pre,
+body.brushed-mode:not(.oldretro-mode) code,
+body.brushed-mode:not(.oldretro-mode) .terminal pre{font-family:Menlo,Monaco,"Courier New",monospace !important}
+
+/* menu bar (the header): a glossy metal strip with a bright upper half */
+body.brushed-mode:not(.oldretro-mode) .top{background:linear-gradient(180deg,#ffffff 0%,#f1f1f1 46%,#d3d3d3 52%,#e4e4e4 100%);border:0;border-bottom:1px solid #6d6d6d;box-shadow:inset 0 1px 0 #ffffff,0 2px 5px rgba(0,0,0,.3);backdrop-filter:none;-webkit-backdrop-filter:none}
+body.brushed-mode:not(.oldretro-mode) .logo{color:#000;text-shadow:0 1px 0 #ffffff}
+body.brushed-mode:not(.oldretro-mode) .logo span:first-of-type{color:#1d4f9c}
+body.brushed-mode:not(.oldretro-mode) .logo .version{color:#555;text-shadow:none}
+body.brushed-mode:not(.oldretro-mode) .nav a,
+body.brushed-mode:not(.oldretro-mode) .lang-btn{color:#000;background:transparent;border:1px solid transparent;border-radius:5px;box-shadow:none;padding:4px 9px;font-size:12px;font-weight:500;letter-spacing:0;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+body.brushed-mode:not(.oldretro-mode) .nav a:hover,
+body.brushed-mode:not(.oldretro-mode) .nav a.active,
+body.brushed-mode:not(.oldretro-mode) .lang-btn:hover,
+body.brushed-mode:not(.oldretro-mode) .lang.open .lang-btn{background:linear-gradient(rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 50%),linear-gradient(#7fa9ef,#3d6fdb 52%,#2f5fc6) !important;border-color:#24509e;color:#fff;box-shadow:none;text-shadow:0 -1px 0 rgba(0,0,0,.3)}
+
+/* style switch (Retro / Modern) as a glossy capsule */
+body.brushed-mode:not(.oldretro-mode) .top .style-switch{height:26px;padding:0 8px;gap:6px;margin-right:4px;background:linear-gradient(rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 50%),linear-gradient(#e9e9e9,#c9c9c9);border:1px solid #7e7e7e;border-radius:999px;box-shadow:0 1px 1px rgba(0,0,0,.2)}
+body.brushed-mode:not(.oldretro-mode) .top .style-label{color:#333;font-size:11px;font-weight:700;letter-spacing:0;text-shadow:0 1px 0 #ffffff}
+body.brushed-mode:not(.oldretro-mode) .top .style-label:first-child{color:#000}
+body.brushed-mode:not(.oldretro-mode) .top .style-toggle{width:34px;height:16px;padding:0;border:1px solid #5f5f5f !important;border-radius:999px !important;background:linear-gradient(#b9b9b9,#f2f2f2) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35) !important;outline:none !important}
+body.brushed-mode:not(.oldretro-mode) .top .style-toggle span{top:1px;left:1px;width:12px;height:12px;border:1px solid #2a5aa8 !important;border-radius:50% !important;background:radial-gradient(circle at 36% 30%,#ffffff 0,#b5d3fb 40%,#3577e0 100%) !important;box-shadow:0 1px 2px rgba(0,0,0,.4) !important;transition:none !important}
+body.brushed-mode:not(.oldretro-mode) .top .style-toggle[aria-pressed="true"] span{left:19px}
+body.brushed-mode:not(.oldretro-mode) .top .settings-btn{color:#000;background:linear-gradient(rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 50%),linear-gradient(#e9e9e9,#c5c5c5);border:1px solid #6e6e6e;border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.3)}
+body.brushed-mode:not(.oldretro-mode) .top .settings-btn:hover{background:linear-gradient(rgba(255,255,255,1) 0%,rgba(255,255,255,0) 50%),linear-gradient(#f4f8ff,#cddcf5);border-color:#3d6fdb;box-shadow:0 0 0 3px rgba(97,160,255,.35)}
+body.brushed-mode:not(.oldretro-mode) .top .settings-btn:active{background:linear-gradient(#c3cedf,#dde3ee);box-shadow:inset 0 1px 3px rgba(0,0,0,.35)}
+
+/* windows: grey Aqua frames with a pinstriped, centered title bar and jelly traffic-light buttons */
+body.brushed-mode:not(.oldretro-mode) .panel{background:#ececec;border:1px solid #5d5d5d;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 18px rgba(0,0,0,.32)}
+body.brushed-mode:not(.oldretro-mode) .panel-head{position:relative;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.05) 2px 3px),linear-gradient(180deg,#fbfbfb 0%,#e6e6e6 46%,#c9c9c9 52%,#dcdcdc 100%);color:#111;border:0;border-bottom:1px solid #6f6f6f;border-radius:7px 7px 0 0;font-size:12px;font-weight:700;letter-spacing:0;text-transform:none;text-align:center;text-shadow:0 1px 0 #ffffff;padding:5px 72px;min-height:22px;box-sizing:border-box;cursor:default}
+/* Three glossy jelly traffic lights, left to right red, yellow, green (the macOS order). Each bead is four
+   gradient layers (glint, reflected light, bottom shade and the body), drawn in one 52x12 box so the title bar
+   needs no extra markup. */
+body.brushed-mode:not(.oldretro-mode) .panel-head::before{content:"";position:absolute;left:12px;top:50%;margin-top:-6px;width:52px;height:12px;box-sizing:border-box;background-image:
+    radial-gradient(ellipse 2.4px 1.4px at 38% 27%,rgba(255,255,255,.97) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 2px 1px at 66% 76%,rgba(255,190,180,.55) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 5px 2.6px at 50% 100%,rgba(105,0,0,.55) 0,rgba(0,0,0,0) 100%),
+    radial-gradient(circle closest-side at 50% 50%,#ffa397 0,#ff4a3f 42%,#d31f19 78%,#7e0b07 95%,rgba(70,0,0,0)),
+    radial-gradient(ellipse 2.4px 1.4px at 38% 27%,rgba(255,255,255,.97) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 2px 1px at 66% 76%,rgba(255,246,190,.6) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 5px 2.6px at 50% 100%,rgba(100,60,0,.55) 0,rgba(0,0,0,0) 100%),
+    radial-gradient(circle closest-side at 50% 50%,#fff7b8 0,#ffd83a 42%,#e0a100 78%,#7a4f00 95%,rgba(70,40,0,0)),
+    radial-gradient(ellipse 2.4px 1.4px at 38% 27%,rgba(255,255,255,.97) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 2px 1px at 66% 76%,rgba(215,255,205,.55) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 5px 2.6px at 50% 100%,rgba(0,60,10,.55) 0,rgba(0,0,0,0) 100%),
+    radial-gradient(circle closest-side at 50% 50%,#d2fbbd 0,#58d843 42%,#1f9d25 78%,#0a4f14 95%,rgba(0,40,8,0));background-size:12px 12px;background-repeat:no-repeat;background-position:0px 0, 0px 0, 0px 0, 0px 0, 20px 0, 20px 0, 20px 0, 20px 0, 40px 0, 40px 0, 40px 0, 40px 0;filter:drop-shadow(0 1px 1px rgba(40,25,0,.45))}
+body.brushed-mode:not(.oldretro-mode) .card p,body.brushed-mode:not(.oldretro-mode) .fact small{color:#333}
+body.brushed-mode:not(.oldretro-mode) .card h3,body.brushed-mode:not(.oldretro-mode) .fact strong{color:#000}
+body.brushed-mode:not(.oldretro-mode) .badge,body.brushed-mode:not(.oldretro-mode) .tag{background:linear-gradient(rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 50%),linear-gradient(#eef4fd,#c9d9f0);color:#1d4f9c;border:1px solid #6f85a8;border-radius:999px;text-shadow:none;box-shadow:0 1px 1px rgba(0,0,0,.15)}
+body.brushed-mode:not(.oldretro-mode) .monitor{background:#ececec;border:1px solid #5d5d5d;border-radius:8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 10px 24px rgba(0,0,0,.35)}
+/* the screenshot is scaled down, so it uses smooth resampling (pixelated looked jagged) */
+body.brushed-mode:not(.oldretro-mode) .monitor img{border:0;border-radius:3px;image-rendering:auto}
+
+/* glossy Aqua buttons: capsules with a bright upper half; the default action is blue */
+body.brushed-mode:not(.oldretro-mode) .btn{position:relative;background:linear-gradient(rgba(255,255,255,.95) 0%,rgba(255,255,255,0) 50%),linear-gradient(#f7f7f7,#d8d8d8);color:#000;border:1px solid #7f7f7f;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.3);font-size:12px;font-weight:500;text-shadow:none;padding:5px 14px;transform:none}
+body.brushed-mode:not(.oldretro-mode) .btn:hover{background:linear-gradient(rgba(255,255,255,1) 0%,rgba(255,255,255,0) 50%),linear-gradient(#ffffff,#e4e4e4);border-color:#3d6fdb;box-shadow:0 0 0 3px rgba(97,160,255,.35),0 1px 2px rgba(0,0,0,.3);transform:none}
+body.brushed-mode:not(.oldretro-mode) .btn:active{background:linear-gradient(#c9c9c9,#e2e2e2) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.35);transform:none}
+body.brushed-mode:not(.oldretro-mode) .btn:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(97,160,255,.7)}
+body.brushed-mode:not(.oldretro-mode) .btn.primary{background:linear-gradient(rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 50%),linear-gradient(#8dbcf8,#3a7ce6 50%,#2c64cf 52%,#4f8ce9);border-color:#2a5fb4;color:#fff;text-shadow:0 -1px 0 rgba(0,0,0,.3)}
+body.brushed-mode:not(.oldretro-mode) .btn.primary:hover{background:linear-gradient(rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 50%),linear-gradient(#9fcaff,#4a8bef 50%,#3670d9 52%,#5b95ee)}
+body.brushed-mode:not(.oldretro-mode) .btn.primary:active{background:linear-gradient(#2c64cf,#3a7ce6) !important;color:#fff}
+
+/* Terminal.app-style white console */
+body.brushed-mode:not(.oldretro-mode) .terminal{background:#ffffff;border:1px solid #5d5d5d;border-radius:0 0 8px 8px;box-shadow:0 8px 18px rgba(0,0,0,.32)}
+body.brushed-mode:not(.oldretro-mode) .terminal pre{color:#000;background:#ffffff;border:0}
+
+/* text on the blue desktop: white with a crisp blue bevel and soft shadow */
+body.brushed-mode:not(.oldretro-mode) .hero h1{color:#fff;text-shadow:0 2px 0 #1b4f99,0 6px 14px rgba(0,30,90,.45);text-transform:none}
+body.brushed-mode:not(.oldretro-mode) .hero h1 span{color:#fff}
+body.brushed-mode:not(.oldretro-mode) .hero p,body.brushed-mode:not(.oldretro-mode) .head p{color:#fff;text-shadow:0 1px 3px rgba(0,20,70,.55)}
+body.brushed-mode:not(.oldretro-mode) .head h2{color:#fff;text-shadow:0 2px 0 #1b4f99,0 4px 12px rgba(0,30,90,.45)}
+body.brushed-mode:not(.oldretro-mode) .eyebrow{color:#ffe38a;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+body.brushed-mode:not(.oldretro-mode) .note{background:linear-gradient(#ffffff,#f0f0f0);border:1px solid #8f8f8f;border-left:4px solid #2f72dd;border-radius:6px;color:#222;box-shadow:0 2px 6px rgba(0,0,0,.25);backdrop-filter:none}
+body.brushed-mode:not(.oldretro-mode) footer{background:transparent;color:#fff;border-top:1px solid rgba(255,255,255,.45);text-shadow:0 1px 3px rgba(0,0,0,.5)}
+
+/* language menu: a pop-up menu with a glossy blue highlight */
+body.brushed-mode:not(.oldretro-mode) .lang-menu{background:linear-gradient(#ffffff,#eeeeee);border:1px solid #5d5d5d;border-radius:6px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+body.brushed-mode:not(.oldretro-mode) .lang-menu button{color:#000;border-radius:4px}
+body.brushed-mode:not(.oldretro-mode) .lang-menu button:hover,body.brushed-mode:not(.oldretro-mode) .lang-menu button.active{background:linear-gradient(#7fa9ef,#2f63cf);color:#fff}
+
+/* Settings: a Mac OS X sheet. The red traffic-light button is the close control, at the left. */
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{width:min(440px,100%);max-height:min(86vh,640px);background:#ececec;color:#000;border:1px solid #5d5d5d;border-radius:9px;box-shadow:0 14px 34px rgba(0,0,0,.45);padding:0}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-head{position:relative;display:flex;justify-content:center;align-items:center;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.05) 2px 3px),linear-gradient(#fbfbfb 0%,#e0e0e0 48%,#c6c6c6 52%,#d8d8d8 100%);color:#111;border:0;border-bottom:1px solid #6f6f6f;border-radius:9px 9px 0 0;padding:6px 40px;min-height:28px;font-size:13px;font-weight:700;letter-spacing:0;text-shadow:0 1px 0 #ffffff}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-close{position:absolute;left:12px;top:50%;margin-top:-6px;width:12px;height:12px;min-width:12px;min-height:12px;padding:0;border-radius:50%;border:0;background-image:radial-gradient(ellipse 2.4px 1.4px at 38% 27%,rgba(255,255,255,.97) 0,rgba(255,255,255,0) 100%),
+    radial-gradient(ellipse 2px 1px at 66% 76%,rgba(255,190,180,.55) 0,rgba(255,190,180,0) 100%),
+    radial-gradient(ellipse 5px 2.6px at 50% 100%,rgba(105,0,0,.55) 0,rgba(105,0,0,0) 100%),
+    radial-gradient(circle closest-side at 50% 50%,#ffa397 0,#ff4a3f 42%,#d31f19 78%,#7e0b07 95%,rgba(70,0,0,0) 100%);background-size:12px 12px;background-repeat:no-repeat;background-position:0 0;box-shadow:none;filter:drop-shadow(0 1px 1px rgba(60,0,0,.5));color:transparent;font-size:0}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-close svg{display:none}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-body{padding:14px 16px;background:#ececec}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-row{margin-bottom:12px}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-row-label{color:#000}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-kp-state{color:#000;font-weight:700}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{color:#000;background:linear-gradient(rgba(255,255,255,.9) 0%,rgba(255,255,255,0) 50%),linear-gradient(#ffffff,#e4e4e4);border:1px solid #7f7f7f;border-radius:6px;height:24px;padding:0 22px 0 8px;font-size:12px;font-weight:400;box-shadow:0 1px 0 #9a9a9a}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn{width:18px;height:18px;min-width:18px;min-height:18px;padding:0;border-radius:50%;background:linear-gradient(#ffffff,#d2d2d2);color:#1d4f9c;border:1px solid #7f7f7f;font-size:11px;font-weight:700;box-shadow:none}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsKpSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle{width:38px;height:20px;padding:0;border:1px solid #7b7b7b !important;border-radius:10px !important;background:linear-gradient(#cdcdcd,#f7f7f7) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.3) !important;outline:none !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle span{top:2px;left:2px;width:14px;height:14px;border:1px solid #2f5fb0 !important;border-radius:50% !important;background:radial-gradient(circle at 36% 30%,#ffffff 0,#ffffff 35%,#dfe8f5 100%) !important;box-shadow:0 1px 2px rgba(0,0,0,.35) !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"]{background:linear-gradient(#a9ccf8,#2f6fd6) !important;border-color:#2a5fb4 !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"] span{left:20px}
+
+
+/* ---- Aqua rules of the shared files, renamed ---- */
+body.brushed-mode:not(.oldretro-mode) .panel-head::before,
+body.sequoia-mode .panel-head::before{display:none}
+body.brushed-mode:not(.oldretro-mode) .wc,
+body.sequoia-mode .wc,
+body.liquid-mode .wc{left:12px;right:auto;top:50%;transform:translateY(-50%);gap:8px}
+body.brushed-mode:not(.oldretro-mode) .wc-b,
+body.sequoia-mode .wc-b,
+body.liquid-mode .wc-b{width:12px;height:12px;border-radius:50%;border:0;color:rgba(0,0,0,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18)}
+body.brushed-mode:not(.oldretro-mode) .wc-b svg,
+body.sequoia-mode .wc-b svg,
+body.liquid-mode .wc-b svg{width:7px;height:7px;stroke-width:1.3}
+body.brushed-mode:not(.oldretro-mode) .wc-close,
+body.sequoia-mode .wc-close,
+body.liquid-mode .wc-close{order:-1}
+body.brushed-mode:not(.oldretro-mode) .wc-close{color:#5a0000;background:radial-gradient(circle at 36% 30%,#ffb4a9 0,#ff4a3f 45%,#c81d15 85%,#7e0b07 100%);box-shadow:0 1px 1px rgba(60,0,0,.45)}
+body.brushed-mode:not(.oldretro-mode) .wc-min{color:#5a3d00;background:radial-gradient(circle at 36% 30%,#fff3b0 0,#ffd83a 45%,#d9a000 85%,#7a4f00 100%);box-shadow:0 1px 1px rgba(60,40,0,.45)}
+body.brushed-mode:not(.oldretro-mode) .wc-max{color:#0a3d0a;background:radial-gradient(circle at 36% 30%,#c8fbb0 0,#4fd13c 45%,#1f9d25 85%,#0a4f14 100%);box-shadow:0 1px 1px rgba(0,40,0,.45)}
+body.brushed-mode:not(.oldretro-mode) .wc-b svg,
+body.sequoia-mode .wc-b svg,
+body.liquid-mode .wc-b svg{stroke-width:1.5}
+body.brushed-mode:not(.oldretro-mode) .wc-b svg,
+body.sequoia-mode .wc-b svg,
+body.liquid-mode .wc-b svg{display:none}
+body.brushed-mode:not(.oldretro-mode) .wc-b:hover{filter:brightness(1.12) saturate(1.1)}
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu{background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 2px,rgba(0,0,0,.05) 2px 3px),#ececec !important;color:#000000 !important;border:1px solid #5d5d5d !important;border-radius:8px !important;box-shadow:0 8px 18px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.9) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle{width:38px;height:20px;padding:0;border:1px solid #7b7b7b !important;border-radius:10px !important;background:linear-gradient(#cdcdcd,#f7f7f7) !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.3) !important;outline:none !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle span{top:2px;left:2px;width:14px;height:14px;border:1px solid #2f5fb0 !important;border-radius:50% !important;background:radial-gradient(circle at 36% 30%,#ffffff 0,#ffffff 35%,#dfe8f5 100%) !important;box-shadow:0 1px 2px rgba(0,0,0,.35) !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:linear-gradient(#a9ccf8,#2f6fd6) !important;border-color:#2a5fb4 !important}
+body.brushed-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:20px}
+
+/* ---- Brushed Metal colours (replace the Aqua blue) ---- */
+html body.brushed-mode{
+  background:linear-gradient(180deg,#5087b2 0%,#2d639c 60%,#193277 100%) fixed;color:#111111;
+  font-family:"Lucida Grande","Lucida Sans Unicode",Tahoma,sans-serif;
+}
+html body.brushed-mode .top{
+  background:linear-gradient(180deg,#f3f3f3 0%,#e1e1e1 100%) !important;border-bottom:1px solid #9a9a9a !important;box-shadow:none !important;
+}
+html body.brushed-mode .top .nav a,html body.brushed-mode .top .lang-btn,html body.brushed-mode .logo,html body.brushed-mode .style-label{color:#111111 !important;text-shadow:none !important}
+html body.brushed-mode .top .nav a:hover,html body.brushed-mode .top .nav a.active,html body.brushed-mode .top .lang-btn:hover{
+  background:linear-gradient(180deg,#8fa0c4 0%,#6f84ad 100%) !important;color:#ffffff !important;border-color:#4d6191 !important;text-shadow:none !important;
+}
+html body.brushed-mode .panel:not(.card){
+  background:#ffffff !important;border:1px solid #5b5b5b !important;border-radius:7px 7px 0 0 !important;box-shadow:0 10px 26px rgba(0,0,0,.45) !important;color:#111111;
+}
+html body.brushed-mode .panel:not(.card) .panel-head,
+html body.brushed-mode .panel.card .panel-head{
+  background:linear-gradient(180deg,#e4e4e4 0%,#d2d2d2 40%,#cdcdcd 50%,#adadad 75%,#818181 100%) !important;
+  color:#111111 !important;text-shadow:0 1px 0 rgba(255,255,255,.8) !important;font:700 12px "Lucida Grande",Tahoma,sans-serif !important;
+  border-bottom:1px solid #6e6e6e;border-radius:6px 6px 0 0;
+}
+html body.brushed-mode .card{background:#ffffff !important;color:#111111 !important;border:1px solid #9a9a9a !important}
+html body.brushed-mode .card h3,html body.brushed-mode .fact strong{color:#111111 !important}
+html body.brushed-mode .card p,html body.brushed-mode .fact small{color:#333333 !important}
+html body.brushed-mode .btn{background:linear-gradient(180deg,#ffffff 0%,#d9d9d9 100%) !important;color:#111111 !important;border:1px solid #7d7d7d !important;border-radius:4px !important;box-shadow:none !important}
+html body.brushed-mode .btn:hover{background:linear-gradient(180deg,#ffffff 0%,#ececec 100%) !important}
+html body.brushed-mode .btn.primary{background:linear-gradient(180deg,#8ab8f0 0%,#3d7fd8 55%,#2f6cc2 100%) !important;color:#ffffff !important;border-color:#2d5fa8 !important}
+html body.brushed-mode .hero h1,html body.brushed-mode .hero h1 span{color:#ffffff;text-shadow:0 2px 6px rgba(0,0,0,.45)}
+html body.brushed-mode .hero p,html body.brushed-mode .head p,html body.brushed-mode .head h2,html body.brushed-mode footer{color:#ffffff;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+html body.brushed-mode .tag,html body.brushed-mode .badge{background:#ffffff;color:#333333;border:1px solid #7d7d7d}
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{background:#ffffff;color:#111111;border:1px solid #5b5b5b;border-radius:7px 7px 0 0;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-head,
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-help-head{
+  background:linear-gradient(180deg,#e4e4e4 0%,#d2d2d2 40%,#cdcdcd 50%,#adadad 75%,#818181 100%) !important;color:#111111 !important;text-shadow:0 1px 0 rgba(255,255,255,.8) !important;font:700 12px "Lucida Grande",Tahoma,sans-serif !important;
+}
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-body{background:#ececec;color:#111111}
+html body.brushed-mode .panel:not(.card).terminal{background:#000000 !important;border-color:#000000 !important}
+html body.brushed-mode .panel:not(.card) strong,html body.brushed-mode .panel:not(.card) h3,html body.brushed-mode .panel:not(.card) p{color:#111111}
+html body.brushed-mode .panel:not(.card) small,html body.brushed-mode .panel:not(.card) .fact small{color:#333333}
+html body.brushed-mode .panel:not(.card) .char{color:inherit}

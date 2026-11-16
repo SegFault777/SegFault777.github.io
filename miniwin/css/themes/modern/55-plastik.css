@@ -96,9 +96,11 @@ html body.modern-mode.plastik-mode #settingsOverlay .settings-lang-select{backgr
 html body.modern-mode.plastik-mode #settingsOverlay .settings-row-label,
 html body.modern-mode.plastik-mode #settingsOverlay .settings-kp-state{color:#000;text-shadow:none}
 html body.modern-mode.plastik-mode #settingsOverlay #settingsKpToggle,
-html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionToggle{width:40px !important;height:20px !important;background:#E6E7E6 !important;border:1px solid #848684 !important;border-radius:3px !important;box-shadow:none !important}
+html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionToggle{width:40px !important;height:20px !important;background:#E6E7E6 !important;border:1px solid #848684 !important;border-radius:10px !important;box-shadow:none !important}
+html body.modern-mode.plastik-mode #settingsOverlay #settingsKpSwitch,
+html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionSwitch{background:transparent !important;border:0 !important;box-shadow:none !important;height:auto !important;padding:0 !important;margin:0 !important}
 html body.modern-mode.plastik-mode #settingsOverlay #settingsKpToggle span,
-html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionToggle span{top:3px !important;left:3px !important;width:12px !important;height:12px !important;background:#FFFFFF !important;border:1px solid #848684 !important;border-radius:2px !important;box-shadow:none !important}
+html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionToggle span{top:3px !important;left:3px !important;width:12px !important;height:12px !important;background:#FFFFFF !important;border:1px solid #848684 !important;border-radius:50% !important;box-shadow:none !important}
 html body.modern-mode.plastik-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"],
 html body.modern-mode.plastik-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:#3272DE !important;border-color:#24509E !important}
 html body.modern-mode.plastik-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,

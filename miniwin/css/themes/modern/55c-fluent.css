@@ -1,0 +1,154 @@
+/* Fluent (Windows 10 1903 - 22H2): a Modern-layout flavour, active only when body.fluent-mode is set.
+   Colours sampled from the reference screenshots: accent #0078d7 (selection bar), toggle on #0063b1, windows white
+   #ffffff with a light grey edge, buttons #cccccc, settings body #f2f2f2, close hover #e81123. Acrylic is a translucent
+   white tint over a blur of what is behind it (the sidebars tint #addcf0 over the blue wallpaper, #f7f7f7 over the sand).
+   The wallpaper photograph is not reproduced: a blue gradient stands behind, so the blur has something to blur.
+   Every rule is scoped to html body.fluent-mode. */
+
+html body.fluent-mode{
+  background:
+    radial-gradient(60% 50% at 82% 26%,rgba(255,255,255,.35),rgba(255,255,255,0) 70%),
+    radial-gradient(55% 60% at 12% 88%,rgba(0,167,246,.9),rgba(0,167,246,0) 70%),
+    linear-gradient(180deg,#00a7f6 0%,#0456d6 100%) fixed;
+  color:#000000;font-family:"Segoe UI",Tahoma,sans-serif;color-scheme:light;
+}
+
+/* ---- acrylic surfaces: header bar, flyout menus, cards ---- */
+html body.fluent-mode .top{
+  background:rgba(255,255,255,.62);backdrop-filter:blur(30px) saturate(125%);-webkit-backdrop-filter:blur(30px) saturate(125%);
+  border-bottom:1px solid rgba(255,255,255,.55);box-shadow:none;
+}
+html body.fluent-mode .logo,html body.fluent-mode .nav a,html body.fluent-mode .lang-btn,html body.fluent-mode .style-label{color:#000000}
+html body.fluent-mode .logo span:first-of-type{color:#0078d7}
+html body.fluent-mode .logo .version{color:#333333}
+html body.fluent-mode .top .nav a,
+html body.fluent-mode .top .lang-btn{
+  background:transparent;border:0;border-radius:0;box-shadow:none;color:#000000;
+  font:400 13px "Segoe UI",sans-serif;letter-spacing:0;padding:8px 12px;
+}
+html body.fluent-mode .top .nav a:hover,
+html body.fluent-mode .top .nav a.active,
+html body.fluent-mode .top .lang-btn:hover,
+html body.fluent-mode .top .lang.open .lang-btn{background:rgba(0,0,0,.05);color:#000000;box-shadow:inset 0 -2px #0078d7}
+html body.fluent-mode .top .style-switch{
+  height:30px;padding:0 8px;gap:6px;margin-right:4px;border:0;border-radius:2px;background:#0078d7;box-shadow:none;
+}
+html body.fluent-mode .top .style-label{color:#ffffff;font:400 12px "Segoe UI",sans-serif;letter-spacing:0;text-shadow:none}
+html body.fluent-mode .top .settings-btn{color:#000000;background:rgba(255,255,255,.7);border:0;border-radius:2px;box-shadow:none}
+html body.fluent-mode .top .settings-btn:hover,
+html body.fluent-mode .top .settings-btn:focus-visible{background:#ffffff;color:#000000;border:0;box-shadow:none;outline:none}
+
+/* the toggles, Windows 10 1903 style: a rounded outline with a dot; on = filled blue with a white dot */
+html body.fluent-mode .top .style-toggle,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle{
+  width:40px;height:20px;padding:0;border:2px solid #333333 !important;border-radius:10px !important;background:transparent !important;box-shadow:none !important;
+}
+html body.fluent-mode .top .style-toggle span,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle span,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle span{
+  top:3px;left:3px;width:10px;height:10px;border:0 !important;border-radius:50% !important;background:#333333 !important;box-shadow:none !important;
+}
+html body.fluent-mode .top .style-toggle[aria-pressed="true"],
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"],
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:#0063b1 !important;border-color:#0063b1 !important}
+html body.fluent-mode .top .style-toggle[aria-pressed="true"] span,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:24px;background:#ffffff !important}
+
+/* flyout menus (layout list, language list): acrylic */
+html body.fluent-mode .sel-menu.sel-menu,
+html body.fluent-mode .lang-menu{
+  background:rgba(255,255,255,.75) !important;backdrop-filter:blur(30px) saturate(125%);-webkit-backdrop-filter:blur(30px) saturate(125%);
+  border:1px solid #cdcdcd !important;border-radius:4px !important;box-shadow:0 8px 24px rgba(0,0,0,.18) !important;color:#000000 !important;
+}
+html body.fluent-mode .lang-menu button{color:#000000}
+html body.fluent-mode .lang-menu button:hover,html body.fluent-mode .lang-menu button.active{background:#0078d7;color:#ffffff}
+html body .sel-menu.sel-menu button.th-fluent{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#000000 !important}
+html body .sel-menu.sel-menu button.th-fluent.active{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#000000 !important}
+html body .sel-menu.sel-menu button.th-fluent:hover,html body .sel-menu.sel-menu button.th-fluent:focus-visible{background:#0078d7 !important;color:#ffffff !important;outline:none}
+html body .sel-menu.sel-menu button.th-fluent .check{color:#0078d7 !important}
+html body .sel-menu.sel-menu button.th-fluent:hover .check,html body .sel-menu.sel-menu button.th-fluent:focus-visible .check{color:inherit !important}
+
+/* home page: white headings over the blue wallpaper, acrylic tiles, Windows 10 buttons */
+html body.fluent-mode .hero{background:transparent}
+html body.fluent-mode .hero h1,html body.fluent-mode .hero h1 span{
+  color:#ffffff;-webkit-text-fill-color:#ffffff;background:none;text-shadow:0 2px 10px rgba(0,0,0,.2);font-weight:300;text-transform:none;letter-spacing:-2px;
+}
+html body.fluent-mode .hero p,html body.fluent-mode .head p{color:#ffffff;text-shadow:0 1px 6px rgba(0,0,0,.2)}
+html body.fluent-mode .head h2{color:#ffffff;text-shadow:0 2px 10px rgba(0,0,0,.2);font-weight:300}
+html body.fluent-mode .eyebrow{color:#ffffff}
+html body.fluent-mode .tag{background:rgba(255,255,255,.75);color:#000000;border:0;border-radius:2px}
+html body.fluent-mode .image-credit{color:#ffffff}
+html body.fluent-mode .monitor{background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);border:1px solid rgba(255,255,255,.6);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+html body.fluent-mode .card{
+  background:rgba(255,255,255,.62);backdrop-filter:blur(24px) saturate(125%);-webkit-backdrop-filter:blur(24px) saturate(125%);
+  border:1px solid rgba(255,255,255,.7);border-radius:4px;box-shadow:0 4px 16px rgba(0,0,0,.12);color:#000000;
+}
+html body.fluent-mode .card h3,html body.fluent-mode .fact strong{color:#000000;font-weight:400}
+html body.fluent-mode .card p,html body.fluent-mode .fact small{color:#333333}
+html body.fluent-mode .fact{border-color:rgba(0,0,0,.12)}
+html body.fluent-mode .badge{color:#0078d7;background:#ffffff;border:0;border-radius:2px}
+html body.fluent-mode .btn{background:#cccccc;color:#000000;border:0;border-radius:2px;box-shadow:none;font:400 14px "Segoe UI",sans-serif}
+html body.fluent-mode .btn:hover{background:#bfbfbf}
+html body.fluent-mode .btn.primary{background:#0078d7;color:#ffffff}
+html body.fluent-mode .btn.primary:hover{background:#006cc1}
+html body.fluent-mode .terminal{background:#000000;border:0;border-radius:4px}
+html body.fluent-mode .terminal pre{color:#ffffff}
+html body.fluent-mode .note{background:rgba(255,255,255,.75);color:#000000;border:0;border-left:4px solid #0078d7;border-radius:2px}
+html body.fluent-mode .rule{background:rgba(255,255,255,.4)}
+html body.fluent-mode footer{color:#ffffff;border-top-color:rgba(255,255,255,.4);background:transparent;text-shadow:0 1px 4px rgba(0,0,0,.2)}
+
+/* ---- windows: white, a light grey edge, a white title bar, Windows 10 caption buttons ---- */
+html body.fluent-mode .panel:not(.card){background:#ffffff;border:1px solid #cdcdcd;border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.18);color:#000000}
+html body.fluent-mode .panel:not(.card) .panel-head{
+  background:#ffffff;color:#000000;border:0;border-radius:0;font:400 12px "Segoe UI",sans-serif;text-shadow:none;padding:6px 10px;min-height:30px;
+}
+html body.fluent-mode .panel-head{padding-right:146px}
+html body.fluent-mode .wc{right:0;gap:0}
+html body.fluent-mode .wc-b{
+  width:46px;height:30px;border:0;border-radius:0;color:#000000;background:transparent;box-shadow:none;
+  display:inline-flex;align-items:center;justify-content:center;cursor:default;
+}
+html body.fluent-mode .wc-b svg{width:10px;height:10px;stroke-width:1.2}
+html body.fluent-mode .wc-b:hover{background:#e5e5e5}
+html body.fluent-mode .wc-close:hover{background:#e81123;color:#ffffff}
+html body.fluent-mode .panel:not(.card).terminal{background:#000000;border-color:#000000}
+html body.fluent-mode .panel:not(.card).terminal pre{color:#ffffff}
+html body.fluent-mode .panel:not(.card) strong,
+html body.fluent-mode .panel:not(.card) h3,
+html body.fluent-mode .panel:not(.card) h4,
+html body.fluent-mode .panel:not(.card) p,
+html body.fluent-mode .panel:not(.card) .fact strong{color:#000000}
+html body.fluent-mode .panel:not(.card) small,
+html body.fluent-mode .panel:not(.card) .fact small{color:#333333}
+html body.fluent-mode .panel:not(.card) .char{color:inherit}
+html body.fluent-mode .panel:not(.card) .badge{color:#0078d7;background:#e6f2fc}
+
+/* ---- settings window: white, the same caption buttons, grey settings body ---- */
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{
+  width:min(440px,100%);max-height:min(86vh,640px);padding:0;background:#ffffff;color:#000000;
+  font-family:"Segoe UI",sans-serif;border:1px solid #cdcdcd;border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-head,
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-help-head{
+  background:#ffffff;color:#000000;border:0;border-radius:0;padding:6px 10px;min-height:30px;
+  font:400 12px "Segoe UI",sans-serif;letter-spacing:0;text-shadow:none;
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-body{padding:14px 16px;background:#f2f2f2;color:#000000}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-row{margin-bottom:14px}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-row-label{color:#000000;font:400 14px "Segoe UI",sans-serif}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-kp-state{color:#000000;font:400 12px "Segoe UI",sans-serif}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn{
+  width:22px;height:22px;min-width:22px;min-height:22px;padding:0;border-radius:2px;border:0;background:#e6e6e6;color:#000000;font:400 12px "Segoe UI",sans-serif;box-shadow:none;
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{
+  color:#000000;background:#ffffff;border:1px solid #7a7a7a;border-radius:2px;height:26px;padding:0 22px 0 6px;font:400 13px "Segoe UI",sans-serif;box-shadow:none;
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{
+  width:min(380px,100%);max-height:80vh;overflow-y:auto;background:#ffffff;color:#000000;font-family:"Segoe UI",sans-serif;border:1px solid #cdcdcd;border-radius:0;box-shadow:0 8px 24px rgba(0,0,0,.2);
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel{
+  background:#ffffff;color:#000000;border:1px solid #cdcdcd;border-radius:0;font:400 13px "Segoe UI",sans-serif;margin:12px;padding:10px 12px;
+}
+html body.fluent-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel dt{color:#0078d7}

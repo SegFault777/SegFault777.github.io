@@ -66,13 +66,13 @@ x86 emulator, with **32 MB of RAM** and 8 MB of video memory.
 The site has **24 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
 one in **Settings → Layout**, or switch between Retro and Modern with the header toggle.
 
-**Retro family:** Retro, OldRetro, Luna (Windows XP), Aqua (Mac OS X 10.0–10.3), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
+**Retro family:** Retro, OldRetro, Luna (Windows XP), Royale (Windows XP "Royale" colour scheme; not a default, chosen in Settings), Zune (the dark Windows XP "Zune" theme; not a default, chosen in Settings), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
 Platinum Lime, Platinum Magenta (Mac OS 9). NeXTSTEP uses exact colours sampled from a NeXTSTEP 3.x screen,
 with the dock column on the right; its logo and application icons are not reproduced. OS/2 uses the exact colours
 of an OS/2 Warp 3 screen; the Warp wallpaper and logo are not reproduced.
 
 **Modern family:** Modern, Mid Aqua (Mac OS X 10.4–10.9), Modern Aqua (10.10–10.15), Material, Plastik (KDE 3.5),
-Modern Glass, Aero, Breeze, Flat, Adwaita, Mica, Oxygen, Sequoia, Liquid Glass.
+Modern Glass, Aero, Breeze, Flat, Flat Metro, Fluent, Adwaita, Mica, Oxygen, Sequoia, Liquid Glass.
 
 Each visitor starts with a layout that matches their operating system:
 
@@ -81,7 +81,9 @@ Each visitor starts with a layout that matches their operating system:
 | Windows 9x, or Windows NT 5.0 and lower (Win 95 – Win ME / Windows 2000 / Windows 2000 Server) | Retro |
 | Windows NT 5.1 or 5.2 (Windows XP / Windows Server 2003) | Luna |
 | Windows NT 6.0 or 6.1 (Windows Vista / Windows 7 / Windows Server 2008 / 2008 R2) | Aero |
-| Windows NT 6.2 – 10.0 (Windows 8 – Windows 10 / Windows Server 2016 – 2022) | Flat |
+| Windows NT 6.2 / 6.3 (Windows 8 / 8.1) | Flat Metro |
+| Windows NT 10.0, build 10240 – 17763 (Windows 10 1507 – 1809), when the build is reported through Client Hints | Flat |
+| Windows NT 10.0, build 18362 and later (Windows 10 1903 – 22H2) or when the build is unknown | Fluent |
 | Windows NT 10.0 with the Windows 11 Client Hints (Windows 11 / Windows Server 2025) | Mica |
 | Mac OS X 10.0 (Cheetah) – Mac OS X 10.3 (Panther) | Old Aqua |
 | Mac OS X 10.4 (Tiger) – OS X 10.9 (Mavericks) | Mid Aqua |
@@ -176,7 +178,7 @@ assets/                    SegFault777 logo (black and white copies)
 miniwin/index.html         the MiniWin site (also shown in the iframe)
 miniwin/css/main.css       cascade manifest: the import order is the priority order
 miniwin/css/<group>/       foundation, typography, components, settings, motion, themes/retro, themes/modern, pages
-miniwin/css/bundles/       one generated stylesheet per look (tools/build_css_bundles.py), committed
+miniwin/css/bundles/       one generated stylesheet per look plus all.css (every rule, used by the home page); tools/build_css_bundles.py, committed
 miniwin/js/core/           namespace, i18n, section navigation, bridge to the parent page
 miniwin/js/theme/          looks list, platform detection, motion, reveal, preferences, look controller
 miniwin/js/oldretro/       OldRetro text shell, settings texts, settings and BIOS window, start-up

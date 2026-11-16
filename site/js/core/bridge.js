@@ -23,15 +23,20 @@
     else queue.push(msg);
   }
 
-  /* The theme's stylesheets, loaded once from MiniWin's folder. */
+  /* The theme's stylesheets, loaded once from MiniWin's folder. A look's bundle that MiniWin has switched off is
+     switched off here too, so the home page never keeps the rules of a look that is no longer chosen. */
   function applySheets(list) {
-    (list || []).forEach(function (href) {
+    list = list || [];
+    Object.keys(loadedSheets).forEach(function (href) {
+      loadedSheets[href].disabled = list.indexOf(href) < 0;
+    });
+    list.forEach(function (href) {
       if (!href || loadedSheets[href]) return;
-      loadedSheets[href] = true;
       var c = document.createElement("link");
       c.rel = "stylesheet";
       c.href = "miniwin/" + href;
       document.head.appendChild(c);
+      loadedSheets[href] = c;
     });
   }
 

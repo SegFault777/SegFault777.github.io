@@ -25,7 +25,8 @@
       var b = sw.querySelector("button");
       if (b) pressed = b.getAttribute("aria-pressed") || "false";
     }
-    var sheets = Array.prototype.map.call(document.querySelectorAll('link[rel="stylesheet"]:not([data-no-forward])'), function (l) { return l.getAttribute("href"); });
+    var sheets = Array.prototype.filter.call(document.querySelectorAll('link[rel="stylesheet"]:not([data-no-forward])'), function (l) { return !l.disabled; })
+      .map(function (l) { return l.getAttribute("href"); });
     parentWin.postMessage({
       miniwin: "state",
       html: document.documentElement.className,

@@ -143,3 +143,21 @@ body.oxygen-mode .wc-close:hover{background:linear-gradient(#f0a090,#d84a36);col
 body.aqua-mode:not(.oldretro-mode) .wc-b:hover{filter:brightness(1.12) saturate(1.1)}
 body.sequoia-mode .wc-b:hover,
 body.liquid-mode .wc-b:hover{filter:brightness(1.12)}
+
+/* ---- The Settings window uses the same controls as the windows of the page ----
+   Its title bar holds the same .wc block (_ □ X, or the three dots on the macOS looks), drawn by the rules above for
+   every look. Minimize and maximize are decorative like everywhere else; the X is a real button that closes Settings. */
+.settings-head{position:relative}
+.settings-head .wc{pointer-events:auto}
+.settings-head .wc-close{cursor:pointer}
+:where(button.wc-b){appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:transparent;font:inherit;color:inherit}
+
+
+/* ---- Royale: blue caption boxes and the red-orange close box (colours from the Royale reference) ---- */
+body.royale-mode .panel-head{padding-right:86px}
+body.royale-mode .wc{right:8px;gap:3px}
+body.royale-mode .wc-b{width:21px;height:21px;border:1px solid #ffffff;border-radius:3px;color:#ffffff;background:linear-gradient(180deg,#82b1e9 0,#5277bc 48%,#4a6eb2 52%,#5689c5 100%);box-shadow:0 0 0 1px rgba(0,30,120,.7)}
+body.royale-mode .wc-b svg{width:10px;height:10px;stroke-width:2}
+body.royale-mode .wc-close{background:linear-gradient(180deg,#e89a7c 0,#d4572c 48%,#c2401a 52%,#e46f4f 100%)}
+body.royale-mode .wc-b:hover{background:linear-gradient(180deg,#bad2ec 0,#8ec0e5 48%,#78a4d6 52%,#82b1e9 100%)}
+body.royale-mode .wc-close:hover{background:linear-gradient(180deg,#f7b29d 0,#e26a3e 48%,#d24a1d 52%,#ea7f5f 100%)}

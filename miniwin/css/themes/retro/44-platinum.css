@@ -246,7 +246,7 @@ html body.platinum-mode #settingsOverlay .settings-head{
 }
 html body.platinum-lime #settingsOverlay .settings-head{background-image:url("../../assets/platinum-title-left-lime.png"),url("../../assets/platinum-title-right-lime.png"),url("../../assets/platinum-title-mid-lime.png") !important}
 html body.platinum-magenta #settingsOverlay .settings-head{background-image:url("../../assets/platinum-title-left-magenta.png"),url("../../assets/platinum-title-right-magenta.png"),url("../../assets/platinum-title-mid-magenta.png") !important}
-html body.platinum-mode #settingsOverlay .settings-head > span{
+html body.platinum-mode #settingsOverlay .settings-head > span:not(.wc){
   position:relative;z-index:1;display:inline-block;background:#ffffff;border:1px solid #000;padding:0 6px;line-height:12px;color:#000;
 }
 html body.platinum-mode #settingsOverlay .settings-close{
@@ -256,6 +256,17 @@ html body.platinum-mode #settingsOverlay .settings-close{
   z-index:3;
 }
 html body.platinum-mode #settingsOverlay .settings-close svg{display:none}
+/* The window frame image draws the close box, so the real close button is an invisible hit area on top of it
+   (same place as the box in the frame; the page's own windows hide their decorative .wc for the same reason). */
+html body.platinum-mode #settingsOverlay .settings-head .wc{display:block !important;position:static;width:0;height:0;padding:0;transform:none}
+html body.platinum-mode #settingsOverlay .settings-head .wc-min,
+html body.platinum-mode #settingsOverlay .settings-head .wc-max{display:none !important}
+html body.platinum-mode #settingsOverlay .settings-head .wc-close{
+  position:absolute !important;left:6px !important;top:50% !important;transform:translateY(-50%);order:0;
+  width:11px !important;height:11px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;margin:0 !important;
+  background:transparent !important;border:0 !important;box-shadow:none !important;color:transparent !important;font-size:0 !important;z-index:3;
+}
+html body.platinum-mode #settingsOverlay .settings-head .wc-close svg{display:none}
 
 /* ---- The Platinum entries keep the check mark at the right of the row, centred on the text line, with the right
    column reserved so the names never run into it. ---- */

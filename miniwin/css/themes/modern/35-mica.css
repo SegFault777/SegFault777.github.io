@@ -51,6 +51,6 @@ body.mica-mode .settings-kp-state{color:#1b1b1b;font-family:"Segoe UI Variable",
 body.mica-mode .settings-lang-select{color:#1b1b1b;background:#fff;border:1px solid #d6d6d6;border-bottom-color:#9d9d9d;border-radius:4px;height:32px;font-size:13px;font-weight:400}
 body.mica-mode #settingsKpSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
 body.mica-mode #settingsKpToggle{width:40px;height:20px;border:1px solid #8a8a8a;border-radius:999px;background:transparent;box-shadow:none}
-body.mica-mode #settingsKpToggle span{top:4px;left:4px;width:12px;height:12px;border-radius:50%;background:#5d5d5d;box-shadow:none}
+body.mica-mode #settingsKpToggle span{top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#5d5d5d;box-shadow:none}
 body.mica-mode #settingsKpToggle[aria-pressed="true"]{background:#0067c0;border-color:#0067c0}
-body.mica-mode #settingsKpToggle[aria-pressed="true"] span{left:24px;background:#fff}
+body.mica-mode #settingsKpToggle[aria-pressed="true"] span{left:23px;background:#fff}

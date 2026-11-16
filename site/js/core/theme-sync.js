@@ -13,6 +13,7 @@
     document.documentElement.className = keepClasses(state.html);
     document.body.className = (keepClasses(state.body) + (S.miniwinOpen ? " miniwin-open" : "") + (S.themeTestOpen ? " themetest-open" : "") + (S.minidawOpen ? " minidaw-open" : "")).replace(/\s+/g, " ").trim();
     Site.oldretroHome.sync();
+    if (Site.minidawReveal) Site.minidawReveal.refresh();
     syncToggleColor();
   }
 

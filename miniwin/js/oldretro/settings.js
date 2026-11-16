@@ -23,7 +23,7 @@
       settingsModeLabelEl=null,settingsLayoutSel=null,
       settingsHelpBtn=null,settingsHelpPop=null,settingsHelpTitleEl=null,settingsDiffPanel=null,settingsKpToggle=null,settingsKpLabelEl=null,settingsHelpKeyHandler=null,settingsEscHandler=null,settingsKpHelpBtn=null,settingsKpHelpBody=null,helpKind=null,
       biosItemEl=null,biosHelpEl=null,biosKeysEl=null,biosPopupEl=null,
-      biosOptRetroEl=null,biosOptOldRetroEl=null,biosOptGlassEl=null,biosOptAeroEl=null,biosOptBreezeEl=null,biosOptModernEl=null,biosOptModernAquaEl=null,biosOptModernAquaYosemiteEl=null,biosOptMaterialEl=null,biosOptLunaEl=null,biosOptFlatEl=null,biosOptAdwaitaEl=null,biosOptAquaEl=null,biosOptMicaEl=null,biosOptOxygenEl=null,biosOptSequoiaEl=null,biosOptLiquidEl=null,biosKpItemEl=null,biosPopupKeyHandler=null,biosHighlight='oldretro';
+      biosOptRetroEl=null,biosOptOldRetroEl=null,biosOptGlassEl=null,biosOptAeroEl=null,biosOptBreezeEl=null,biosOptModernEl=null,biosOptModernAquaEl=null,biosOptModernAquaYosemiteEl=null,biosOptMaterialEl=null,biosOptLunaEl=null,biosOptRoyaleEl=null,biosOptZuneEl=null,biosOptFlatEl=null,biosOptFlatMetroEl=null,biosOptFluentEl=null,biosOptAdwaitaEl=null,biosOptAquaEl=null,biosOptBrushedEl=null,biosOptMicaEl=null,biosOptOxygenEl=null,biosOptSequoiaEl=null,biosOptLiquidEl=null,biosKpItemEl=null,biosPopupKeyHandler=null,biosHighlight='oldretro';
 
   let biosExitEl=null,biosExitSaveEl=null,biosExitCancelEl=null,biosExitKeyHandler=null,
       biosExitHighlight='save',lastPointerType=null,biosPrevTab=null;
@@ -35,7 +35,7 @@
   function prefOldRetro(){try{return localStorage.getItem('miniwin-oldretro')==='1'}catch(e){return body.classList.contains('oldretro-mode')}}
   function variantPref(){
     let v=null;try{v=localStorage.getItem('miniwin-modern-variant')}catch(e){}
-    if(!['modern','modern-aqua','modern-aqua-yosemite','material','plastik','modern-glass','aero','breeze','flat','adwaita','mica','oxygen','sequoia','liquid'].includes(v))v=typeof window.miniwinPlatformDefault==='function'?window.miniwinPlatformDefault():'modern';
+    if(!['modern','modern-aqua','modern-aqua-yosemite','material','plastik','modern-glass','aero','breeze','flat','flatmetro','fluent','adwaita','mica','oxygen','sequoia','liquid'].includes(v))v=typeof window.miniwinPlatformDefault==='function'?window.miniwinPlatformDefault():'modern';
     return v;
   }
   function prefGlass(){return variantPref()==='modern-glass'}
@@ -45,14 +45,17 @@
   function currentLayout(){
     if(body.classList.contains('oldretro-mode'))return 'oldretro';
     if(body.classList.contains('luna-mode'))return 'luna';
+    if(body.classList.contains('royale-mode'))return 'royale';
+    if(body.classList.contains('zune-mode'))return 'zune';
     if(body.classList.contains('aqua-mode'))return 'aqua';
+    if(body.classList.contains('brushed-mode'))return 'brushed';
     if(body.classList.contains('system6-mode'))return 'system6';
     if(body.classList.contains('nextstep-mode'))return 'nextstep';
     if(body.classList.contains('os2-mode'))return 'os2';
     if(body.classList.contains('beos-mode'))return 'beos';
     if(body.classList.contains('platinum-mode'))return body.classList.contains('platinum-lime')?'platinum-lime':body.classList.contains('platinum-magenta')?'platinum-magenta':'platinum-lavender';
     if(!body.classList.contains('modern-mode'))return 'retro';
-    return body.classList.contains('modern-aqua-yosemite-mode')?'modern-aqua-yosemite':body.classList.contains('plastik-mode')?'plastik':body.classList.contains('material-mode')?'material':body.classList.contains('modern-aqua-mode')?'modern-aqua':body.classList.contains('modern-glass-mode')?'modern-glass':body.classList.contains('aero-mode')?'aero':body.classList.contains('breeze-mode')?'breeze':body.classList.contains('flat-mode')?'flat':body.classList.contains('adwaita-mode')?'adwaita':body.classList.contains('mica-mode')?'mica':body.classList.contains('oxygen-mode')?'oxygen':body.classList.contains('sequoia-mode')?'sequoia':body.classList.contains('liquid-mode')?'liquid':'modern';
+    return body.classList.contains('modern-aqua-yosemite-mode')?'modern-aqua-yosemite':body.classList.contains('plastik-mode')?'plastik':body.classList.contains('material-mode')?'material':body.classList.contains('modern-aqua-mode')?'modern-aqua':body.classList.contains('modern-glass-mode')?'modern-glass':body.classList.contains('aero-mode')?'aero':body.classList.contains('breeze-mode')?'breeze':body.classList.contains('flat-mode')?'flat':body.classList.contains('flatmetro-mode')?'flatmetro':body.classList.contains('fluent-mode')?'fluent':body.classList.contains('adwaita-mode')?'adwaita':body.classList.contains('mica-mode')?'mica':body.classList.contains('oxygen-mode')?'oxygen':body.classList.contains('sequoia-mode')?'sequoia':body.classList.contains('liquid-mode')?'liquid':'modern';
   }
   function syncSettingsToggle(){
     syncMotionUI();
@@ -133,10 +136,22 @@
       if(isOld)exitOldRetro();
       else persistOldRetroDefault(false);
       apply('luna');
+    }else if(val==='royale'){
+      if(isOld)exitOldRetro();
+      else persistOldRetroDefault(false);
+      apply('royale');
+    }else if(val==='zune'){
+      if(isOld)exitOldRetro();
+      else persistOldRetroDefault(false);
+      apply('zune');
     }else if(val==='aqua'){
       if(isOld)exitOldRetro();
       else persistOldRetroDefault(false);
       apply('aqua');
+    }else if(val==='brushed'){
+      if(isOld)exitOldRetro();
+      else persistOldRetroDefault(false);
+      apply('brushed');
     }else if(val.indexOf('platinum-')===0){
       if(isOld)exitOldRetro();
       else persistOldRetroDefault(false);
@@ -170,7 +185,7 @@
       settingsDiffPanel.appendChild(dt);
       settingsDiffPanel.appendChild(dd);
     });
-    settingsOverlay.querySelectorAll('.settings-close').forEach(b=>b.setAttribute('aria-label',t.close));
+    settingsOverlay.querySelectorAll('.settings-close,#settingsClose').forEach(b=>b.setAttribute('aria-label',t.close));
     const cur=window.miniwinLanguage==='ko-kp'?'ko':(window.miniwinLanguage||'en');
     const ls=settingsOverlay.querySelector('#settingsLangSelect');if(ls)ls.value=cur;
     const dl=(window.I18N&&(window.I18N[window.miniwinLanguage]||window.I18N.en))||{};
@@ -199,9 +214,14 @@
     else if(which==='aero')biosHelpEl.textContent=t.biosHelpAero;
     else if(which==='breeze')biosHelpEl.textContent=t.biosHelpBreeze;
     else if(which==='luna')biosHelpEl.textContent=t.biosHelpLuna;
+    else if(which==='royale')biosHelpEl.textContent=t.biosHelpRoyale;
+    else if(which==='zune')biosHelpEl.textContent=t.biosHelpZune;
     else if(which==='flat')biosHelpEl.textContent=t.biosHelpFlat;
+    else if(which==='flatmetro')biosHelpEl.textContent=t.biosHelpFlatMetro;
+    else if(which==='fluent')biosHelpEl.textContent=t.biosHelpFluent;
     else if(which==='adwaita')biosHelpEl.textContent=t.biosHelpAdwaita;
     else if(which==='aqua')biosHelpEl.textContent=t.biosHelpAqua;
+    else if(which==='brushed')biosHelpEl.textContent=t.biosHelpBrushed;
     else if(which==='mica')biosHelpEl.textContent=t.biosHelpMica;
     else if(which==='oxygen')biosHelpEl.textContent=t.biosHelpOxygen;
     else if(which==='liquid')biosHelpEl.textContent=t.biosHelpLiquid;
@@ -230,9 +250,14 @@
     biosOptAeroEl.textContent='Aero';
     biosOptBreezeEl.textContent='Breeze';
     biosOptLunaEl.textContent='Luna';
+    biosOptRoyaleEl.textContent='Royale';
+    biosOptZuneEl.textContent='Zune';
     biosOptFlatEl.textContent='Flat';
+    biosOptFlatMetroEl.textContent='Flat Metro';
+    biosOptFluentEl.textContent='Fluent';
     biosOptAdwaitaEl.textContent='Adwaita';
     biosOptAquaEl.textContent='Old Aqua';
+    biosOptBrushedEl.textContent='Brushed Metal';
     biosOptMicaEl.textContent='Mica';
     biosOptOxygenEl.textContent='Oxygen';
     biosOptSequoiaEl.textContent='Sequoia';
@@ -252,7 +277,7 @@
     settingsOverlay.querySelector('#biosFooterTag').textContent='MW01';
     renderBiosKeys();
     updateBiosHelp(null);
-    settingsOverlay.querySelectorAll('.settings-close').forEach(b=>b.setAttribute('aria-label',t.close));
+    settingsOverlay.querySelectorAll('.settings-close,#settingsClose').forEach(b=>b.setAttribute('aria-label',t.close));
   }
 
   function renderSettingsAll(){
@@ -272,7 +297,7 @@
     if(top<pop.scrollTop)pop.scrollTop=top;
     else if(bottom>pop.scrollTop+pop.clientHeight)pop.scrollTop=bottom-pop.clientHeight;
   }
-  function biosOptEl(v){const g=settingsOverlay&&settingsOverlay.querySelector('.bios-popup-opt[data-val="'+v+'"]');if(g)return g;return v==='modern-aqua-yosemite'?biosOptModernAquaYosemiteEl:v==='liquid'?biosOptLiquidEl:v==='sequoia'?biosOptSequoiaEl:v==='aqua'?biosOptAquaEl:v==='mica'?biosOptMicaEl:v==='oxygen'?biosOptOxygenEl:v==='luna'?biosOptLunaEl:v==='flat'?biosOptFlatEl:v==='adwaita'?biosOptAdwaitaEl:v==='retro'?biosOptRetroEl:v==='glass'?biosOptGlassEl:v==='aero'?biosOptAeroEl:v==='breeze'?biosOptBreezeEl:v==='modern'?biosOptModernEl:v==='modern-aqua'?biosOptModernAquaEl:v==='material'?biosOptMaterialEl:biosOptOldRetroEl}
+  function biosOptEl(v){const g=settingsOverlay&&settingsOverlay.querySelector('.bios-popup-opt[data-val="'+v+'"]');if(g)return g;return v==='modern-aqua-yosemite'?biosOptModernAquaYosemiteEl:v==='liquid'?biosOptLiquidEl:v==='sequoia'?biosOptSequoiaEl:v==='aqua'?biosOptAquaEl:v==='brushed'?biosOptBrushedEl:v==='mica'?biosOptMicaEl:v==='oxygen'?biosOptOxygenEl:v==='luna'?biosOptLunaEl:v==='flat'?biosOptFlatEl:v==='flatmetro'?biosOptFlatMetroEl:v==='fluent'?biosOptFluentEl:v==='adwaita'?biosOptAdwaitaEl:v==='retro'?biosOptRetroEl:v==='glass'?biosOptGlassEl:v==='aero'?biosOptAeroEl:v==='breeze'?biosOptBreezeEl:v==='modern'?biosOptModernEl:v==='modern-aqua'?biosOptModernAquaEl:v==='material'?biosOptMaterialEl:biosOptOldRetroEl}
 
   function setBiosHighlight(val){
     biosHighlight=val;
@@ -287,9 +312,14 @@
     biosOptModernAquaYosemiteEl.classList.toggle('highlight',val==='modern-aqua-yosemite');
     biosOptMaterialEl.classList.toggle('highlight',val==='material');
     biosOptLunaEl.classList.toggle('highlight',val==='luna');
+    biosOptRoyaleEl.classList.toggle('highlight',val==='royale');
+    biosOptZuneEl.classList.toggle('highlight',val==='zune');
     biosOptFlatEl.classList.toggle('highlight',val==='flat');
+    biosOptFlatMetroEl.classList.toggle('highlight',val==='flatmetro');
+    biosOptFluentEl.classList.toggle('highlight',val==='fluent');
     biosOptAdwaitaEl.classList.toggle('highlight',val==='adwaita');
     biosOptAquaEl.classList.toggle('highlight',val==='aqua');
+    biosOptBrushedEl.classList.toggle('highlight',val==='brushed');
     biosOptMicaEl.classList.toggle('highlight',val==='mica');
     biosOptOxygenEl.classList.toggle('highlight',val==='oxygen');
     biosOptSequoiaEl.classList.toggle('highlight',val==='sequoia');
@@ -304,7 +334,7 @@
     biosPopupKeyHandler=(e)=>{
       if(e.key==='ArrowUp'||e.key==='ArrowDown'){
         e.preventDefault();
-        const order=['retro','oldretro','modern','modern-aqua','modern-aqua-yosemite','material','glass','aero','breeze','luna','flat','adwaita','aqua','mica','oxygen','sequoia','liquid','platinum-lavender','platinum-lime','platinum-magenta','system6','nextstep','os2','beos','plastik'];
+        const order=['retro','oldretro','modern','modern-aqua','modern-aqua-yosemite','material','glass','aero','breeze','luna','royale','zune','flat','flatmetro','fluent','adwaita','aqua','mica','oxygen','sequoia','liquid','platinum-lavender','platinum-lime','platinum-magenta','system6','nextstep','os2','beos','plastik'];
         let i=order.indexOf(biosHighlight)+(e.key==='ArrowDown'?1:-1);
         i=(i+order.length)%order.length;
         setBiosHighlight(order[i]);
@@ -399,7 +429,7 @@
   function applyBiosSelection(val){
     closeBiosPopup();
     const isOldRetroNow=body.classList.contains('oldretro-mode');
-    if(val==='retro'&&(isOldRetroNow||body.classList.contains('modern-mode')||body.classList.contains('luna-mode')||body.classList.contains('aqua-mode'))){
+    if(val==='retro'&&(isOldRetroNow||body.classList.contains('modern-mode')||body.classList.contains('luna-mode')||body.classList.contains('royale-mode')||body.classList.contains('zune-mode')||body.classList.contains('aqua-mode')||body.classList.contains('brushed-mode'))){
       if(isOldRetroNow)exitOldRetro();
       if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('retro');
       closeSettings();
@@ -407,9 +437,21 @@
       if(isOldRetroNow)exitOldRetro();else persistOldRetroDefault(false);
       if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('aqua');
       syncGlassToggle();closeSettings();
+    }else if(val==='brushed'){
+      if(isOldRetroNow)exitOldRetro();else persistOldRetroDefault(false);
+      if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('brushed');
+      syncGlassToggle();closeSettings();
     }else if(val==='luna'){
       if(isOldRetroNow)exitOldRetro();else persistOldRetroDefault(false);
       if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('luna');
+      syncGlassToggle();closeSettings();
+    }else if(val==='royale'){
+      if(isOldRetroNow)exitOldRetro();else persistOldRetroDefault(false);
+      if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('royale');
+      syncGlassToggle();closeSettings();
+    }else if(val==='zune'){
+      if(isOldRetroNow)exitOldRetro();else persistOldRetroDefault(false);
+      if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle('zune');
       syncGlassToggle();closeSettings();
     }else if(val==='modern-aqua'||val==='modern-aqua-yosemite'||val==='material'){
       /* leaving OldRetro for Modern Aqua keeps OldRetro as the saved retro flavour */
@@ -417,10 +459,10 @@
       if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle(val);
       syncGlassToggle();
       closeSettings();
-    }else if(val==='modern'||val==='glass'||val==='aero'||val==='breeze'||val==='flat'||val==='adwaita'||val==='mica'||val==='oxygen'||val==='sequoia'||val==='liquid'){
+    }else if(val==='modern'||val==='glass'||val==='aero'||val==='breeze'||val==='flat'||val==='flatmetro'||val==='fluent'||val==='adwaita'||val==='mica'||val==='oxygen'||val==='sequoia'||val==='liquid'){
       /* leaving OldRetro for Modern Glass / Aero keeps OldRetro as the saved retro flavour */
       if(isOldRetroNow)exitOldRetro(true);
-      if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle({modern:'modern',glass:'modern-glass',aero:'aero',breeze:'breeze',flat:'flat',adwaita:'adwaita',mica:'mica',oxygen:'oxygen',sequoia:'sequoia',liquid:'liquid'}[val]);
+      if(typeof window.miniwinApplyStyle==='function')window.miniwinApplyStyle({modern:'modern',glass:'modern-glass',aero:'aero',breeze:'breeze',flat:'flat',flatmetro:'flatmetro',fluent:'fluent',adwaita:'adwaita',mica:'mica',oxygen:'oxygen',sequoia:'sequoia',liquid:'liquid'}[val]);
       syncGlassToggle();
       closeSettings();
     }else if(val==='oldretro'&&!isOldRetroNow){
@@ -496,7 +538,11 @@
 
         '<div class="settings-standard" id="settingsStandard">'+
           '<div class="settings-head"><span id="settingsTitle"></span>'+
-            '<button type="button" class="settings-close" id="settingsClose"><svg viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div>'+
+            '<span class="wc">'+
+              '<span class="wc-b wc-min" aria-hidden="true"><svg class="g-std" viewBox="0 0 10 10"><path d="M2 6.5h6"/></svg><svg class="g-breeze" viewBox="0 0 10 10"><path d="M2.5 3.8L5 6.3l2.5-2.5"/></svg></span>'+
+              '<span class="wc-b wc-max" aria-hidden="true"><svg class="g-std" viewBox="0 0 10 10"><rect x="2.5" y="2.5" width="5" height="5"/></svg><svg class="g-breeze" viewBox="0 0 10 10"><path d="M2.5 6.2L5 3.7l2.5 2.5"/></svg></span>'+
+              '<button type="button" class="wc-b wc-close" id="settingsClose"><svg class="g-std" viewBox="0 0 10 10"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg><svg class="g-breeze" viewBox="0 0 10 10"><path d="M2.8 2.8l4.4 4.4M7.2 2.8L2.8 7.2"/></svg></button>'+
+            '</span></div>'+
           '<div class="settings-body">'+
             '<div class="settings-row" id="settingsLayoutRow"><span class="settings-label-wrap"><label class="settings-row-label" id="settingsModeLabel" for="settingsLayoutSelect"></label>'+
               '<button type="button" class="settings-help-btn" id="themeGuideBtn" aria-label="Layout guide" title="Layout guide">?</button>'+
@@ -543,9 +589,14 @@
             '<button type="button" class="bios-popup-opt" id="biosOptAero" data-val="aero"></button>'+
             '<button type="button" class="bios-popup-opt" id="biosOptBreeze" data-val="breeze"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptLuna" data-val="luna"></button>'+
+          '<button type="button" class="bios-popup-opt" id="biosOptRoyale" data-val="royale"></button>'+
+          '<button type="button" class="bios-popup-opt" id="biosOptZune" data-val="zune"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptFlat" data-val="flat"></button>'+
+          '<button type="button" class="bios-popup-opt" id="biosOptFlatMetro" data-val="flatmetro"></button>'+
+          '<button type="button" class="bios-popup-opt" id="biosOptFluent" data-val="fluent"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptAdwaita" data-val="adwaita"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptAqua" data-val="aqua"></button>'+
+          '<button type="button" class="bios-popup-opt" id="biosOptBrushed" data-val="brushed"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptMica" data-val="mica"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptOxygen" data-val="oxygen"></button>'+
           '<button type="button" class="bios-popup-opt" id="biosOptSequoia" data-val="sequoia"></button>'+
@@ -579,8 +630,8 @@
     const themeGuideBtn=settingsOverlay.querySelector('#themeGuideBtn');
     if(themeGuideBtn)themeGuideBtn.addEventListener('click',()=>{if(window.miniwinOpenThemeGuide)window.miniwinOpenThemeGuide(themeGuideBtn);});
     settingsLayoutSel.innerHTML=
-      '<optgroup label="Retro Layout"><option value="retro">Retro</option><option value="oldretro">OldRetro</option><option value="luna">Luna</option><option value="aqua">Old Aqua</option><option value="platinum-lavender">Platinum Lavender</option><option value="platinum-lime">Platinum Lime</option><option value="platinum-magenta">Platinum Magenta</option><option value="system6">System 6</option><option value="nextstep">NeXTSTEP</option><option value="os2">OS/2</option><option value="beos">BeOS</option></optgroup>'+
-      '<optgroup label="Modern Layout"><option value="modern">Modern</option><option value="modern-aqua">Mid Aqua</option><option value="modern-aqua-yosemite">Modern Aqua</option><option value="material">Material</option><option value="plastik">Plastik</option><option value="modern-glass">Modern Glass</option><option value="aero">Aero</option><option value="breeze">Breeze</option><option value="flat">Flat</option><option value="adwaita">Adwaita</option><option value="mica">Mica</option><option value="oxygen">Oxygen</option><option value="sequoia">Sequoia</option><option value="liquid">Liquid Glass</option></optgroup>';
+      '<optgroup label="Retro Layout"><option value="retro">Retro</option><option value="oldretro">OldRetro</option><option value="luna">Luna</option><option value="royale">Royale</option><option value="zune">Zune</option><option value="aqua">Old Aqua</option><option value="brushed">Brushed Metal</option><option value="platinum-lavender">Platinum Lavender</option><option value="platinum-lime">Platinum Lime</option><option value="platinum-magenta">Platinum Magenta</option><option value="system6">System 6</option><option value="nextstep">NeXTSTEP</option><option value="os2">OS/2</option><option value="beos">BeOS</option></optgroup>'+
+      '<optgroup label="Modern Layout"><option value="modern">Modern</option><option value="modern-aqua">Mid Aqua</option><option value="modern-aqua-yosemite">Modern Aqua</option><option value="material">Material</option><option value="plastik">Plastik</option><option value="modern-glass">Modern Glass</option><option value="aero">Aero</option><option value="breeze">Breeze</option><option value="flat">Flat</option><option value="flatmetro">Flat Metro</option><option value="fluent">Fluent</option><option value="adwaita">Adwaita</option><option value="mica">Mica</option><option value="oxygen">Oxygen</option><option value="sequoia">Sequoia</option><option value="liquid">Liquid Glass</option></optgroup>';
     const langSel=settingsOverlay.querySelector('#settingsLangSelect');
     langSel.innerHTML=(window.miniwinLanguages||[]).map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
     langSel.addEventListener('change',()=>{if(typeof window.setLanguage==='function')window.setLanguage(langSel.value)});
@@ -605,12 +656,17 @@
     biosOptAeroEl=settingsOverlay.querySelector('#biosOptAero');
     biosOptBreezeEl=settingsOverlay.querySelector('#biosOptBreeze');
     biosOptLunaEl=settingsOverlay.querySelector('#biosOptLuna');
+    biosOptRoyaleEl=settingsOverlay.querySelector('#biosOptRoyale');
+    biosOptZuneEl=settingsOverlay.querySelector('#biosOptZune');
     biosOptAquaEl=settingsOverlay.querySelector('#biosOptAqua');
+    biosOptBrushedEl=settingsOverlay.querySelector('#biosOptBrushed');
     biosOptMicaEl=settingsOverlay.querySelector('#biosOptMica');
     biosOptOxygenEl=settingsOverlay.querySelector('#biosOptOxygen');
     biosOptSequoiaEl=settingsOverlay.querySelector('#biosOptSequoia');
     biosOptLiquidEl=settingsOverlay.querySelector('#biosOptLiquid');
     biosOptFlatEl=settingsOverlay.querySelector('#biosOptFlat');
+    biosOptFlatMetroEl=settingsOverlay.querySelector('#biosOptFlatMetro');
+    biosOptFluentEl=settingsOverlay.querySelector('#biosOptFluent');
     biosOptAdwaitaEl=settingsOverlay.querySelector('#biosOptAdwaita');
     biosOptModernEl=settingsOverlay.querySelector('#biosOptModern');
     biosOptModernAquaEl=settingsOverlay.querySelector('#biosOptModernAqua');
@@ -627,7 +683,7 @@
       if(isOldRetroNow()){if(touchLike())openExitPrompt();} /* desktop: clicking outside does nothing */
       else closeSettings();
     });
-    settingsOverlay.querySelectorAll('.settings-close').forEach(b=>b.addEventListener('click',()=>{
+    settingsOverlay.querySelectorAll('.settings-close,#settingsClose').forEach(b=>b.addEventListener('click',()=>{
       if(isOldRetroNow())openExitPrompt();else closeSettings();
     }));
     /* keyboard users confirm with Enter (handled in openExitPrompt); only touch taps count as clicks here */
@@ -651,15 +707,27 @@
     biosOptAeroEl.addEventListener('click',()=>applyBiosSelection('aero'));
     biosOptBreezeEl.addEventListener('click',()=>applyBiosSelection('breeze'));
     biosOptLunaEl.addEventListener('click',()=>applyBiosSelection('luna'));
+    biosOptRoyaleEl.addEventListener('click',()=>applyBiosSelection('royale'));
+    biosOptZuneEl.addEventListener('click',()=>applyBiosSelection('zune'));
     biosOptFlatEl.addEventListener('click',()=>applyBiosSelection('flat'));
+    biosOptFlatMetroEl.addEventListener('click',()=>applyBiosSelection('flatmetro'));
+    biosOptFluentEl.addEventListener('click',()=>applyBiosSelection('fluent'));
     biosOptAdwaitaEl.addEventListener('click',()=>applyBiosSelection('adwaita'));
     biosOptLunaEl.addEventListener('mouseenter',()=>setBiosHighlight('luna'));
+    biosOptRoyaleEl.addEventListener('mouseenter',()=>setBiosHighlight('royale'));
+    biosOptZuneEl.addEventListener('mouseenter',()=>setBiosHighlight('zune'));
     biosOptLunaEl.addEventListener('focus',()=>setBiosHighlight('luna'));
+    biosOptRoyaleEl.addEventListener('focus',()=>setBiosHighlight('royale'));
+    biosOptZuneEl.addEventListener('focus',()=>setBiosHighlight('zune'));
     biosOptFlatEl.addEventListener('mouseenter',()=>setBiosHighlight('flat'));
+    biosOptFlatMetroEl.addEventListener('mouseenter',()=>setBiosHighlight('flatmetro'));
+    biosOptFluentEl.addEventListener('mouseenter',()=>setBiosHighlight('fluent'));
     biosOptFlatEl.addEventListener('focus',()=>setBiosHighlight('flat'));
+    biosOptFlatMetroEl.addEventListener('focus',()=>setBiosHighlight('flatmetro'));
+    biosOptFluentEl.addEventListener('focus',()=>setBiosHighlight('fluent'));
     biosOptAdwaitaEl.addEventListener('mouseenter',()=>setBiosHighlight('adwaita'));
     biosOptAdwaitaEl.addEventListener('focus',()=>setBiosHighlight('adwaita'));
-    for(const v of ['aqua','mica','oxygen','sequoia','liquid']){
+    for(const v of ['aqua','brushed','mica','oxygen','sequoia','liquid']){
       const el=biosOptEl(v);
       el.addEventListener('click',()=>applyBiosSelection(v));
       el.addEventListener('mouseenter',()=>setBiosHighlight(v));
