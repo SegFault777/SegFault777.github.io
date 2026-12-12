@@ -534,6 +534,23 @@
    "p": "Rich and three-dimensional, with a strong modern macOS feel.",
    "c": "The many effects can cost performance, and contrast changes with the background."
   }
+ },
+  "neobrutalism": {
+  "n": "Neobrutalism",
+  "ko": {
+   "m": "굵은 검정 테두리와 번짐 없는 딱딱한 그림자, 원색 블록으로 구조를 드러내는 화면.",
+   "f": "모든 면에 3px 검정 테두리와 흐림 없는 오프셋 그림자를 주고, 카드마다 노랑·분홍·청록·파랑·주황 원색 블록을 번갈아 씁니다. 제목은 굵은 산세리프로 크게 세우고, 버튼은 누르면 그림자만큼 아래로 눌리는 움직임을 보입니다. 배경은 크림색 모눈입니다.",
+   "d": "자동으로 고르지 않습니다. 설정에서 레이아웃을 직접 고릅니다.",
+   "p": "정보 구조가 한눈에 보이고, 색과 선이 뚜렷해 시선을 빠르게 끕니다.",
+   "c": "강한 색과 굵은 선이 많아 화면이 시끄럽게 느껴질 수 있고, 장식이 많아 긴 글을 읽기는 불편할 수 있습니다."
+  },
+  "en": {
+   "m": "Thick black outlines and hard, unblurred shadows over blocks of primary colour, which make the structure of the page plain.",
+   "f": "Every surface has a 3 px black outline and a hard offset shadow with no blur. Cards alternate between yellow, pink, cyan, blue and orange blocks, headings are heavy sans-serif, and buttons press down by their shadow when clicked. The page is cream with a faint grid, and yellow marks the primary action.",
+   "d": "Not chosen automatically. Pick it under Settings, Layout.",
+   "p": "The structure and the actions are easy to find at a glance, and the strong colours keep the page lively.",
+   "c": "Many strong colours and thick lines can feel loud, and long passages of text are tiring to read."
+  }
  }
 };
   MW.themeGuideText = { TEXT, L };

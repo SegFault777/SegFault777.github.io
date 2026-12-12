@@ -424,6 +424,20 @@
     "glass": true,
     "terrain": false,
     "help": null
+  },
+  {
+    "key": "neobrutalism",
+    "label": "Neobrutalism",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "neobrutalism-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": null
   }
 ];
 })();

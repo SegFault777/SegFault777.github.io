@@ -2,14 +2,18 @@
    Colours are sampled from the reference Start screen: background #001941, tiles #00869c #8f0098 #094cb4 #2574eb #003382
    #003585 #5133af #d14824 #008d00 #8c0095 #00829a #323232, text white, accent #2574eb and #d14824.
    Flat means: solid colour, sharp corners, no shadow, no gradient, thin light type (Segoe UI Light).
-   Windows follow the Windows 8.1 desktop (reference/flatmetro/README.md): an active window has a light-blue frame and
+   Windows follow the Windows 8.1 desktop: an active window has a light-blue frame and
    title bar (#75aadc) with a centred dark title, a white face, small minimise and maximise boxes at the top right that turn #16499a under the pointer,
    and a red (#c75050) close box that turns #da5a53 under the pointer. Lists and selects follow the Windows 8
    combo box: white, a thin grey border and a light-blue (#cbe8f6) highlight. Tiles on the home page stay coloured.
    The Start-screen wallpaper photograph is not reproduced. Every rule is scoped to html body.flatmetro-mode so the
    other Modern looks, which share body.modern-mode, are not affected. */
 
-html body.flatmetro-mode{background:#001941;color-scheme:dark}
+/* color-scheme belongs on the root, not the body: with only the body dark, Chromium paints an embedded
+   page (the MiniWin frame over the home page) with an opaque white canvas, which hides the page behind the
+   settings layer. The root value keeps the frame canvas transparent. */
+html body.flatmetro-mode{background:#001941}
+html.flatmetro-mode{color-scheme:dark}
 html body.flatmetro-mode{
   background:#001941;color:#ffffff;
   font-family:"Segoe UI Light","Segoe UI",Tahoma,Verdana,sans-serif;font-weight:300;
@@ -78,8 +82,8 @@ html body.flatmetro-mode .note{background:#094cb4;color:#ffffff;border:0;border-
 html body.flatmetro-mode .rule{background:rgba(255,255,255,.3)}
 html body.flatmetro-mode footer{color:#ffffff;border-top-color:rgba(255,255,255,.25);background:transparent}
 
-/* ---- window caption buttons (reference: the Windows 8.1 Explorer window, its top-right corner; photo 6 in
-   reference/flatmetro/README.md). Measured there: the title bar is 27 px high with a 1 px #5b93d1 line under it; the
+/* ---- window caption buttons (measured on the Windows 8.1 Explorer window, its top-right corner).
+   Measured there: the title bar is 27 px high with a 1 px #5b93d1 line under it; the
    close box is 45 x 18 px at the top edge, 7 px in from the outer right edge; the minimise and maximise boxes are
    27 x 18 px and sit next to each other and next to the close box. The glyphs are drawn at the measured pixel positions:
    minimise is an 8 x 2 px bar, maximise is a 10 x 8 px outline with a 2 px top edge and 1 px on the other sides.

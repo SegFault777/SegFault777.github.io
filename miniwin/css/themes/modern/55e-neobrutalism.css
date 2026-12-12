@@ -1,0 +1,211 @@
+/* Neobrutalism (Modern side): thick black outlines and hard offset shadows with no blur, saturated primary colour
+   blocks on a cream page, and heavy structural sans-serif headings. Every line and shadow is pure black (#000).
+   Every rule is scoped to html body.neobrutalism-mode, except the layout-list entry (button.th-neobrutalism), which
+   uses fixed colours so it previews the look anywhere. */
+
+/* ---- tokens and page ---- */
+html body.neobrutalism-mode{
+  --nb-ink:#000000;
+  --nb-paper:#ffffff;
+  --nb-cream:#fff4d6;
+  --nb-yellow:#ffd60a;
+  --nb-pink:#ff6fb8;
+  --nb-cyan:#5ce1d6;
+  --nb-blue:#2f4bff;
+  --nb-orange:#ff8a3d;
+  --nb-line:3px;
+  background-color:var(--nb-cream);
+  background-image:linear-gradient(rgba(0,0,0,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,0,0,.08) 1px,transparent 1px);
+  background-size:32px 32px;
+  color:var(--nb-ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+html body.neobrutalism-mode ::selection{background:var(--nb-yellow);color:var(--nb-ink)}
+html body.neobrutalism-mode :focus-visible{outline:3px solid var(--nb-blue);outline-offset:3px}
+html body.neobrutalism-mode ::-webkit-scrollbar{width:14px;height:14px}
+html body.neobrutalism-mode ::-webkit-scrollbar-track{background:var(--nb-cream);border-left:var(--nb-line) solid var(--nb-ink)}
+html body.neobrutalism-mode ::-webkit-scrollbar-thumb{background:var(--nb-ink);border:3px solid var(--nb-cream)}
+html body.neobrutalism-mode ::-webkit-scrollbar-thumb:hover{background:var(--nb-blue)}
+html body.neobrutalism-mode ::-webkit-scrollbar-corner{background:var(--nb-cream)}
+
+/* ---- header bar, logo and navigation ---- */
+html body.neobrutalism-mode .top{background:var(--nb-paper);border-bottom:var(--nb-line) solid var(--nb-ink);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode .logo{color:var(--nb-ink);font-weight:900;letter-spacing:-.03em}
+html body.neobrutalism-mode .logo span{color:var(--nb-ink);background:var(--nb-yellow);border:2px solid var(--nb-ink);padding:0 .18em;box-shadow:2px 2px 0 var(--nb-ink)}
+html body.neobrutalism-mode .nav a,
+html body.neobrutalism-mode .lang-btn{color:var(--nb-ink);font-weight:800;font-size:14px;letter-spacing:-.01em;background:transparent;border:var(--nb-line) solid transparent;border-radius:0;box-shadow:none;padding:6px 10px;transition:transform .08s,box-shadow .08s,background-color .08s}
+html body.neobrutalism-mode .nav a:hover,
+html body.neobrutalism-mode .nav a:focus-visible,
+html body.neobrutalism-mode .lang-btn:hover,
+html body.neobrutalism-mode .lang-btn:focus-visible,
+html body.neobrutalism-mode .lang.open .lang-btn{background:var(--nb-yellow);border-color:var(--nb-ink);box-shadow:3px 3px 0 var(--nb-ink);transform:translate(-2px,-2px)}
+html body.neobrutalism-mode .nav a.active{background:var(--nb-pink);border-color:var(--nb-ink);box-shadow:3px 3px 0 var(--nb-ink)}
+html body.neobrutalism-mode .lang-menu,
+html body.neobrutalism-mode .lang.open .lang-menu{background:var(--nb-paper);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:6px 6px 0 var(--nb-ink);backdrop-filter:none;-webkit-backdrop-filter:none;transform:none;transition:none}
+html body.neobrutalism-mode .lang-menu button{color:var(--nb-ink);font-weight:700;border-radius:0}
+html body.neobrutalism-mode .lang-menu button:hover,
+html body.neobrutalism-mode .lang-menu button.active{background:var(--nb-yellow);color:var(--nb-ink)}
+html body.neobrutalism-mode .lang-menu .check{color:var(--nb-ink)}
+html body.neobrutalism-mode header.top nav.nav.open{background:var(--nb-paper);border:var(--nb-line) solid var(--nb-ink);box-shadow:6px 6px 0 var(--nb-ink)}
+html body.neobrutalism-mode header.top nav.nav.open a:not(.active){border-bottom:2px solid var(--nb-ink)}
+html body.neobrutalism-mode header.top nav.nav.open a:last-child{border-bottom:0}
+
+/* the Retro / Modern switch in the header and in the settings window */
+html body.neobrutalism-mode .style-switch{height:38px;min-height:38px;padding:0 9px;gap:7px;margin-right:6px;background:var(--nb-paper);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:3px 3px 0 var(--nb-ink)}
+html body.neobrutalism-mode .style-switch .style-label{font:900 10px/1 'Pretendard',sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--nb-ink)}
+html body.neobrutalism-mode .style-toggle{width:40px;height:22px;padding:0;border:2px solid var(--nb-ink);border-radius:0;background:var(--nb-paper);box-shadow:none}
+html body.neobrutalism-mode .style-toggle[aria-pressed="true"]{background:var(--nb-yellow)}
+html body.neobrutalism-mode .style-toggle span{top:3px;left:3px;width:12px;height:12px;border:0;border-radius:0;background:var(--nb-ink);box-shadow:none}
+html body.neobrutalism-mode .style-toggle[aria-pressed="true"] span{left:21px}
+html body.neobrutalism-mode #settingsOverlay .style-toggle span{top:3px;left:3px;width:12px;height:12px;border:0;border-radius:0;background:var(--nb-ink);box-shadow:none}
+html body.neobrutalism-mode #settingsOverlay .style-toggle[aria-pressed="true"] span{left:21px}
+
+/* the gear button and the phone menu icon */
+html body.neobrutalism-mode .settings-btn,
+html body.neobrutalism-mode .nav-toggle{color:var(--nb-ink);background:var(--nb-paper);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:3px 3px 0 var(--nb-ink);transition:transform .08s,box-shadow .08s,background-color .08s}
+html body.neobrutalism-mode .settings-btn:hover,
+html body.neobrutalism-mode .settings-btn:focus-visible,
+html body.neobrutalism-mode .nav-toggle:hover{background:var(--nb-yellow);color:var(--nb-ink)}
+html body.neobrutalism-mode .settings-btn:active,
+html body.neobrutalism-mode .nav-toggle:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--nb-ink)}
+
+/* ---- page sections: hero, headings and labels ---- */
+html body.neobrutalism-mode .hero{background:transparent}
+html body.neobrutalism-mode .hero h1,
+html body.neobrutalism-mode .hero h1 span{color:var(--nb-ink);-webkit-text-fill-color:var(--nb-ink);background:none;font-weight:900;letter-spacing:-.05em;line-height:.9;text-transform:none;text-shadow:6px 6px 0 var(--nb-pink)}
+html body.neobrutalism-mode .hero p{color:#1a1a1a;font-weight:500;text-shadow:none}
+html body.neobrutalism-mode .hero p strong{background:var(--nb-yellow);border:2px solid var(--nb-ink);padding:0 .18em;box-shadow:3px 3px 0 var(--nb-ink);font-weight:900;color:var(--nb-ink)}
+html body.neobrutalism-mode .slogan{color:var(--nb-ink);font-weight:900;font-size:1.25rem}
+html body.neobrutalism-mode .tag{display:inline-block;background:var(--nb-yellow);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:4px 4px 0 var(--nb-ink);font:800 12px/1 'Pretendard',sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:7px 10px;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode .eyebrow{display:inline-block;background:var(--nb-blue);color:#ffffff;border:2px solid var(--nb-ink);box-shadow:3px 3px 0 var(--nb-ink);padding:3px 8px;font:800 12px/1.4 'Pretendard',sans-serif;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+html body.neobrutalism-mode .head h2{color:var(--nb-ink);font:900 clamp(30px,4.2vw,46px)/1.02 'Pretendard',sans-serif;letter-spacing:-.04em;text-shadow:none}
+html body.neobrutalism-mode .head p{color:#1a1a1a;font-weight:500;font-size:17px;line-height:1.6}
+html body.neobrutalism-mode .hero-grid > .monitor-stage .monitor,
+html body.neobrutalism-mode .monitor-stage .monitor,
+html body.neobrutalism-mode .monitor-stage .monitor img,
+html body.neobrutalism-mode .monitor-stage .image-credit,
+html body.neobrutalism-mode .hero-grid > :first-child{transform:none !important}
+html body.neobrutalism-mode .monitor{background:var(--nb-paper);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:10px 10px 0 var(--nb-ink);padding:12px;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode .monitor img{border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:none}
+html body.neobrutalism-mode .image-credit{color:var(--nb-ink);font:800 11px/1.4 'Pretendard',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+html body.neobrutalism-mode main a:not(.btn){color:var(--nb-ink);text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:var(--nb-pink);text-underline-offset:4px}
+html body.neobrutalism-mode main a:not(.btn):hover{background:var(--nb-yellow)}
+html body.neobrutalism-mode code{background:var(--nb-paper);border:2px solid var(--nb-ink);padding:0 5px;font-weight:700;color:var(--nb-ink);box-shadow:2px 2px 0 var(--nb-ink)}
+
+/* ---- buttons ---- */
+html body.neobrutalism-mode .btn{background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:4px 4px 0 var(--nb-ink);font-weight:800;text-shadow:none;transform:none;transition:transform .08s,box-shadow .08s,background-color .08s}
+html body.neobrutalism-mode .btn:hover{background:var(--nb-cyan);color:var(--nb-ink);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--nb-ink)}
+html body.neobrutalism-mode .btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--nb-ink)}
+html body.neobrutalism-mode .btn.primary{background:var(--nb-yellow);color:var(--nb-ink);border-color:var(--nb-ink)}
+html body.neobrutalism-mode .btn.primary:hover{background:var(--nb-pink);color:var(--nb-ink)}
+html body.neobrutalism-mode .btn:focus-visible{outline:3px solid var(--nb-blue);outline-offset:3px}
+
+/* ---- panels: window frames with a coloured title bar ---- */
+html body.neobrutalism-mode .panel:not(.card){background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:8px 8px 0 var(--nb-ink);backdrop-filter:none;-webkit-backdrop-filter:none;overflow:visible}
+html body.neobrutalism-mode .panel:not(.card) .panel-head{background:var(--nb-yellow);color:var(--nb-ink);border:0;border-bottom:var(--nb-line) solid var(--nb-ink);border-radius:0;font:900 13px/1.2 'Pretendard',sans-serif;letter-spacing:.02em;text-transform:uppercase;padding:9px 100px 9px 12px;min-height:40px;box-sizing:border-box;box-shadow:none}
+html body.neobrutalism-mode .panel:not(.card) strong,
+html body.neobrutalism-mode .panel:not(.card) h3,
+html body.neobrutalism-mode .panel:not(.card) h4{color:var(--nb-ink)}
+html body.neobrutalism-mode .panel:not(.card) p,
+html body.neobrutalism-mode .panel:not(.card) small{color:#1a1a1a}
+html body.neobrutalism-mode .panel:not(.card).terminal{background:#000000;border:var(--nb-line) solid var(--nb-ink);box-shadow:8px 8px 0 var(--nb-ink)}
+html body.neobrutalism-mode .terminal pre{color:#ffffff;background:#000000}
+
+/* window caption buttons: white boxes with a black outline; the close box turns pink */
+html body.neobrutalism-mode .wc{gap:4px;right:10px}
+html body.neobrutalism-mode .wc-b{width:26px;height:22px;box-sizing:border-box;background:var(--nb-paper);color:var(--nb-ink);border:2px solid var(--nb-ink);border-radius:0;box-shadow:2px 2px 0 var(--nb-ink)}
+html body.neobrutalism-mode .wc-b svg{stroke-width:1.8}
+html body.neobrutalism-mode .wc-b:hover{background:var(--nb-ink);color:var(--nb-paper)}
+html body.neobrutalism-mode .wc-close:hover{background:var(--nb-pink);color:var(--nb-ink)}
+html body.neobrutalism-mode .wc-b:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--nb-ink)}
+
+/* ---- cards: coloured blocks that alternate across each grid ---- */
+html body.neobrutalism-mode .card{background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:6px 6px 0 var(--nb-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+2){background:var(--nb-yellow)}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+3){background:var(--nb-pink)}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+4){background:var(--nb-cyan)}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+5){background:var(--nb-blue);color:#ffffff}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+6){background:var(--nb-orange)}
+html body.neobrutalism-mode .grid > .card:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--nb-ink)}
+html body.neobrutalism-mode .card h3{color:inherit;font:900 20px/1.2 'Pretendard',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+html body.neobrutalism-mode .card p{color:inherit;font-weight:600;font-size:14.5px;line-height:1.65;opacity:1}
+html body.neobrutalism-mode .badge{display:inline-block;background:var(--nb-ink);color:var(--nb-paper);border:2px solid var(--nb-ink);border-radius:0;font:900 11px/1 'Pretendard',sans-serif;letter-spacing:.08em;padding:4px 7px;margin-bottom:14px;box-shadow:none;backdrop-filter:none}
+html body.neobrutalism-mode .grid > .card:nth-child(6n+5) .badge{background:var(--nb-paper);color:var(--nb-ink)}
+html body.neobrutalism-mode .theme-guide-detail{background:var(--nb-paper);color:var(--nb-ink)}
+
+/* the key figures in a panel: thick dividers between the cells */
+html body.neobrutalism-mode .fact{border-color:var(--nb-ink);border-style:solid;border-width:0 var(--nb-line) 0 0}
+html body.neobrutalism-mode .fact:last-child{border-right-width:0}
+html body.neobrutalism-mode .fact strong{color:var(--nb-ink);font:900 26px/1.1 'Pretendard',sans-serif;letter-spacing:-.03em}
+html body.neobrutalism-mode .fact small{color:#1a1a1a;font-weight:600}
+
+/* notes, rules and the footer */
+html body.neobrutalism-mode .note{background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-left:14px solid var(--nb-pink);border-radius:0;box-shadow:5px 5px 0 var(--nb-ink);font-weight:600;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode .rule{background:var(--nb-ink);border:0;height:6px}
+html body.neobrutalism-mode footer{color:var(--nb-ink);background:transparent;border-top:var(--nb-line) solid var(--nb-ink);font-weight:600;backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* requirement tables on the MiniWin page */
+html body.neobrutalism-mode .req-card{background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:6px 6px 0 var(--nb-ink);padding:18px 20px}
+html body.neobrutalism-mode .req-grid > .req-card:nth-child(even){background:var(--nb-cyan)}
+html body.neobrutalism-mode .req-card h3{color:var(--nb-ink);font:900 16px/1.2 'Pretendard',sans-serif;letter-spacing:.02em;text-transform:uppercase}
+html body.neobrutalism-mode .req-card th,
+html body.neobrutalism-mode .req-card td{color:var(--nb-ink);border-bottom:2px solid var(--nb-ink);font-weight:600}
+html body.neobrutalism-mode .req-card th{font-weight:900}
+html body.neobrutalism-mode .req-card tr:last-child th,
+html body.neobrutalism-mode .req-card tr:last-child td{border-bottom:0}
+
+/* the demo screen: a black frame with a hard shadow; its start button gets a pink shadow, since a black one would not show */
+html body.neobrutalism-mode .demo-cover .btn{box-shadow:5px 5px 0 var(--nb-pink)}
+html body.neobrutalism-mode .demo-screen{border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:10px 10px 0 var(--nb-ink);background:#000000}
+html body.neobrutalism-mode .demo-screen:focus-visible{outline:3px solid var(--nb-yellow);outline-offset:4px}
+
+/* ---- Theme Test view: its plain buttons follow the same rules as .btn ---- */
+html body.neobrutalism-mode #themeTest h2{color:var(--nb-ink);font-weight:900;letter-spacing:-.02em}
+html body.neobrutalism-mode #themeTest button{color:var(--nb-ink);background:var(--nb-paper);font:800 14px/1.2 'Pretendard',sans-serif;border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:4px 4px 0 var(--nb-ink);padding:9px 16px;cursor:pointer;transition:transform .08s,box-shadow .08s,background-color .08s}
+html body.neobrutalism-mode #themeTest button:hover{background:var(--nb-cyan);transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--nb-ink)}
+html body.neobrutalism-mode #themeTest button:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--nb-ink)}
+html body.neobrutalism-mode #themeTest button.primary{background:var(--nb-yellow)}
+html body.neobrutalism-mode #themeTest button.primary:hover{background:var(--nb-pink)}
+html body.neobrutalism-mode #themeTest button:disabled{background:#e9e4d2;color:#6b6b6b;border-color:#6b6b6b;box-shadow:none;transform:none;cursor:not-allowed}
+html body.neobrutalism-mode #themeTest code{background:var(--nb-yellow);border:2px solid var(--nb-ink);padding:0 5px;font-weight:700;color:var(--nb-ink);box-shadow:2px 2px 0 var(--nb-ink)}
+
+/* ---- the MiniWin settings window (drawn in the frame, or over the home page) ---- */
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-panel,
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{background:var(--nb-paper);color:var(--nb-ink);border:var(--nb-line) solid var(--nb-ink);border-radius:0;box-shadow:8px 8px 0 var(--nb-ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{width:min(440px,100%);max-height:min(86vh,640px);padding:0;overflow-y:auto}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{width:min(380px,100%);max-height:80vh;overflow-y:auto;padding:0}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-head,
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-head{background:var(--nb-pink);color:var(--nb-ink);border:0;border-bottom:var(--nb-line) solid var(--nb-ink);border-radius:0;font:900 15px/1.2 'Pretendard',sans-serif;letter-spacing:-.01em;padding:10px 104px 10px 16px;min-height:50px;box-sizing:border-box;box-shadow:none}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-body{padding:16px;background:var(--nb-paper);color:var(--nb-ink)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-row{margin-bottom:16px}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-row-label,
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-kp-state{color:var(--nb-ink);font:800 14px/1.3 'Pretendard',sans-serif}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .style-switch{background:transparent;border:0;box-shadow:none;height:auto;min-height:0;padding:0;margin:0}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .style-toggle{width:40px;height:22px;padding:0;border:2px solid var(--nb-ink);border-radius:0;background:var(--nb-paper);box-shadow:none}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .style-toggle[aria-pressed="true"]{background:var(--nb-yellow)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn{width:24px;height:24px;min-width:24px;min-height:24px;padding:0;border:2px solid var(--nb-ink);border-radius:0;background:var(--nb-yellow);color:var(--nb-ink);font:900 12px/1 'Pretendard',sans-serif;box-shadow:2px 2px 0 var(--nb-ink)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn:hover{background:var(--nb-cyan)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--nb-ink)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{color:var(--nb-ink);background:var(--nb-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23000000' stroke-width='2.4'/%3E%3C/svg%3E") no-repeat right 9px center;border:var(--nb-line) solid var(--nb-ink);border-radius:0;height:36px;padding:0 30px 0 9px;font:800 13px/1 'Pretendard',sans-serif;box-shadow:3px 3px 0 var(--nb-ink);-webkit-appearance:none;appearance:none}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:hover,
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:focus{background-color:var(--nb-yellow)}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:focus-visible{outline:3px solid var(--nb-blue);outline-offset:3px}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel{background:#fff8d6;color:var(--nb-ink);border:2px solid var(--nb-ink);border-radius:0;box-shadow:none;font:500 13px/1.6 'Pretendard',sans-serif;margin:12px 16px;padding:10px 12px}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel dt{color:var(--nb-ink);font-weight:900}
+html body.neobrutalism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card .settings-diff-panel{margin:12px}
+
+/* ---- dropdown lists (the Layout menu and the language menu) ---- */
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu{background:var(--nb-paper) !important;color:var(--nb-ink) !important;border:var(--nb-line) solid var(--nb-ink) !important;border-radius:0 !important;box-shadow:6px 6px 0 var(--nb-ink) !important;padding:6px !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important}
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu .sel-group{color:var(--nb-ink);opacity:1;font:900 11px/1.2 'Pretendard',sans-serif;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--nb-ink);margin:0 4px 4px;padding:6px 6px 4px}
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]){background:transparent !important;border:2px solid transparent !important;border-radius:0 !important;box-shadow:none !important;color:var(--nb-ink) !important;font:700 13px/1.3 'Pretendard',sans-serif !important;padding:5px 9px !important;margin:0 !important;text-align:left}
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover,
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]).active,
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):focus-visible{background:var(--nb-yellow) !important;border-color:var(--nb-ink) !important;color:var(--nb-ink) !important;box-shadow:3px 3px 0 var(--nb-ink) !important;outline:none}
+html body.neobrutalism-mode:not(.oldretro-mode) .sel-menu.sel-menu .check{color:var(--nb-ink) !important;font-weight:900}
+
+/* the layout list's own entry for this look: fixed colours, so it previews the look in any layout */
+html body .sel-menu.sel-menu button.th-neobrutalism{background:transparent !important;border:2px solid transparent !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;padding:5px 9px !important;color:#000000 !important;font-family:'Pretendard',-apple-system,system-ui,sans-serif !important;font-size:13px !important;font-weight:800 !important;width:100%;text-align:left !important}
+html body .sel-menu.sel-menu button.th-neobrutalism.active,
+html body .sel-menu.sel-menu button.th-neobrutalism:hover,
+html body .sel-menu.sel-menu button.th-neobrutalism:focus-visible{background:#ffd60a !important;border-color:#000000 !important;box-shadow:3px 3px 0 #000000 !important;color:#000000 !important}
+html body .sel-menu.sel-menu button.th-neobrutalism .check{color:#000000 !important}

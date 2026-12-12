@@ -1,7 +1,7 @@
 /* Neumorphism (soft UI): surfaces in one colour that look raised (a light shadow on the top left, a dark one on the
    bottom right) or pressed (an inset shadow: the active navigation item, inputs, the terminal, hovered list items).
-   One blue accent (#538ec9, reference photo 2) and one red for alerts and the close box (#f96666, photo 4).
-   Colours, shadows and radii: reference/neumorphism/README.md. Every rule is scoped to html body.neumorphism-mode,
+   One blue accent (#538ec9) and one red for alerts and the close box (#f96666).
+   Every rule is scoped to html body.neumorphism-mode,
    except the layout-list entry (button.th-neumorphism), which uses fixed colours so it previews the look anywhere. */
 
 html body.neumorphism-mode{
@@ -125,8 +125,8 @@ html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-s
 }
 html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:focus-visible{outline:2px solid var(--nm-accent);outline-offset:3px}
 
-/* ---- dropdown lists: a raised panel; items are pills, the hovered item is pressed in, the current item is blue
-   (photo 2). The layout list's entry for this look (th-neumorphism) keeps its own colours wherever it is shown. ---- */
+/* ---- dropdown lists: a raised panel; items are pills, the hovered item is pressed in, the current item is blue.
+   The layout list's entry for this look (th-neumorphism) keeps its own colours wherever it is shown. ---- */
 html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu{
   background:var(--nm-face) !important;color:var(--nm-ink) !important;border:0 !important;border-radius:22px !important;box-shadow:var(--nm-raise) !important;
   padding:10px !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important;

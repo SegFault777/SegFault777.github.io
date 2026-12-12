@@ -4,7 +4,9 @@
    under the last bar. */
 body.shell { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
 /* a flex item honours z-index: the bars carry none, so the settings layer sits above them */
-body.shell > header.top { position:static !important; flex:0 0 auto; z-index:auto !important; }
+/* relative, not static: the phone menu (site.css) is positioned from its bar, so the bar must be its containing block.
+   It stays a flex item in the normal flow, so the layout is the same. */
+body.shell > header.top { position:relative !important; flex:0 0 auto; z-index:auto !important; }
 body.shell > header.md-bar { display:none; }             /* the second bar belongs to the MiniDAW view */
 body.minidaw-open > header.md-bar { display:block; }
 

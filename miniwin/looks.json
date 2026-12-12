@@ -31,6 +31,7 @@
     { "key": "mica", "label": "Mica", "side": "modern", "classes": ["mica-mode"] },
     { "key": "oxygen", "label": "Oxygen", "side": "modern", "classes": ["oxygen-mode"] },
     { "key": "sequoia", "label": "Sequoia", "side": "modern", "classes": ["sequoia-mode"] },
-    { "key": "liquid", "label": "Liquid Glass", "side": "modern", "classes": ["liquid-mode"], "glass": true }
+    { "key": "liquid", "label": "Liquid Glass", "side": "modern", "classes": ["liquid-mode"], "glass": true },
+    { "key": "neobrutalism", "label": "Neobrutalism", "side": "modern", "classes": ["neobrutalism-mode"] }
   ]
 }
