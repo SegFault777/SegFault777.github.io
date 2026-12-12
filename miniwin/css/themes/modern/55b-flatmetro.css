@@ -2,9 +2,10 @@
    Colours are sampled from the reference Start screen: background #001941, tiles #00869c #8f0098 #094cb4 #2574eb #003382
    #003585 #5133af #d14824 #008d00 #8c0095 #00829a #323232, text white, accent #2574eb and #d14824.
    Flat means: solid colour, sharp corners, no shadow, no gradient, thin light type (Segoe UI Light).
-   Windows follow the Windows 8 desktop: an active window has a light-blue title bar (#6badf7) with dark text, a white
-   face, a thin blue frame, the minimise and maximise boxes in the frame colour, and a wide (2:1) red (#c75050) close box
-   that is red all the time. Tiles on the home page stay coloured.
+   Windows follow the Windows 8.1 desktop (reference/flatmetro/README.md): an active window has a light-blue frame and
+   title bar (#75aadc) with a centred dark title, a white face, small minimise and maximise boxes at the top right that turn #16499a under the pointer,
+   and a red (#c75050) close box that turns #da5a53 under the pointer. Lists and selects follow the Windows 8
+   combo box: white, a thin grey border and a light-blue (#cbe8f6) highlight. Tiles on the home page stay coloured.
    The Start-screen wallpaper photograph is not reproduced. Every rule is scoped to html body.flatmetro-mode so the
    other Modern looks, which share body.modern-mode, are not affected. */
 
@@ -48,10 +49,11 @@ html body.flatmetro-mode .eyebrow{color:#2574eb}
 html body.flatmetro-mode .tag{background:#094cb4;color:#ffffff;border:0;border-radius:0}
 html body.flatmetro-mode .image-credit{color:#ffffff}
 html body.flatmetro-mode .monitor{background:#003382;border:0;border-radius:0;box-shadow:none}
-html body.flatmetro-mode .panel:not(.card){background:#ffffff;border:1px solid #6badf7;border-radius:0;box-shadow:none;color:#1e1e1e}
+html body.flatmetro-mode .panel:not(.card){background:#ffffff;border:4px solid #75aadc;border-top-width:0;border-radius:0;box-shadow:none;color:#000000}
 html body.flatmetro-mode .panel:not(.card) .panel-head{
-  background:#6badf7;color:#0c3f6e;border:0;border-radius:0;font:400 14px "Segoe UI",Tahoma,sans-serif;
-  text-shadow:none;padding:4px 8px;min-height:30px;
+  background:#75aadc;color:#000000;border:0;border-radius:0;font:400 13px "Segoe UI",Tahoma,sans-serif;
+  text-transform:none;letter-spacing:0;text-shadow:none;text-align:center;
+  height:28px;min-height:28px;line-height:27px;padding:0 102px;box-sizing:border-box;border-bottom:1px solid #5b93d1;
 }
 /* each card is a tile in one of the Start-screen colours, in turn */
 html body.flatmetro-mode .card{border:0;border-radius:0;box-shadow:none;color:#ffffff;background:#00869c}
@@ -75,31 +77,36 @@ html body.flatmetro-mode .terminal pre{color:#ffffff}
 html body.flatmetro-mode .note{background:#094cb4;color:#ffffff;border:0;border-left:4px solid #d14824;border-radius:0}
 html body.flatmetro-mode .rule{background:rgba(255,255,255,.3)}
 html body.flatmetro-mode footer{color:#ffffff;border-top-color:rgba(255,255,255,.25);background:transparent}
-html body.flatmetro-mode .lang-menu{background:#003382;border:0;border-radius:0;box-shadow:none}
-html body.flatmetro-mode .lang-menu button{color:#ffffff}
-html body.flatmetro-mode .lang-menu button:hover,html body.flatmetro-mode .lang-menu button.active{background:#2574eb;color:#ffffff}
 
-/* ---- window caption buttons: flat glyphs, colour only on hover ---- */
-html body.flatmetro-mode .panel-head{padding-right:96px}
-html body.flatmetro-mode .wc{right:6px;gap:0}
+/* ---- window caption buttons (reference: the Windows 8.1 Explorer window, its top-right corner; photo 6 in
+   reference/flatmetro/README.md). Measured there: the title bar is 27 px high with a 1 px #5b93d1 line under it; the
+   close box is 45 x 18 px at the top edge, 7 px in from the outer right edge; the minimise and maximise boxes are
+   27 x 18 px and sit next to each other and next to the close box. The glyphs are drawn at the measured pixel positions:
+   minimise is an 8 x 2 px bar, maximise is a 10 x 8 px outline with a 2 px top edge and 1 px on the other sides.
+   At rest the glyphs are #262727. Under the pointer the minimise and maximise boxes turn #16499a with white glyphs,
+   and the close box turns #da5a53. ---- */
+html body.flatmetro-mode .wc{top:0;right:3px;bottom:auto;height:18px;transform:none;gap:0}
 html body.flatmetro-mode .wc-b{
-  width:34px;height:28px;border:0;border-radius:0;color:#282828;background:#6badf7;box-shadow:none;
+  position:relative;width:27px;height:18px;border:0;border-radius:0;color:#262727;background:#75aadc;box-shadow:none;
   display:inline-flex;align-items:center;justify-content:center;cursor:default;
 }
-html body.flatmetro-mode .wc-b svg{width:10px;height:10px;stroke-width:1.6}
-html body.flatmetro-mode .wc-b:hover{background:#6badf7}
-html body.flatmetro-mode .wc-close{width:56px;height:28px;background:#c75050;color:#ffffff}
-html body.flatmetro-mode .wc-close:hover{background:#c75050;color:#ffffff}
+html body.flatmetro-mode .wc-min svg,html body.flatmetro-mode .wc-max svg{display:none}
+html body.flatmetro-mode .wc-min::before{content:"";position:absolute;left:10px;top:10px;width:8px;height:2px;background:currentColor}
+html body.flatmetro-mode .wc-max::before{content:"";position:absolute;left:9px;top:4px;width:10px;height:8px;box-sizing:border-box;border-style:solid;border-color:currentColor;border-width:2px 1px 1px 1px}
+html body.flatmetro-mode .wc-b:hover{background:#16499a;color:#ffffff}
+html body.flatmetro-mode .wc-close{width:45px;background:#c75050;color:#ffffff}
+html body.flatmetro-mode .wc-close svg{width:13px;height:13px;stroke-width:0.9;transform:translate(1px,-1px)}
+html body.flatmetro-mode .wc-close:hover,html body.flatmetro-mode .wc-close:focus-visible{background:#da5a53;color:#ffffff}
 
 /* ---- settings window: dark tile face, blue title, flat close ---- */
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{
-  width:min(440px,100%);max-height:min(86vh,640px);padding:0;background:#ffffff;color:#1e1e1e;
-  font-family:"Segoe UI",Tahoma,sans-serif;border:1px solid #6badf7;border-radius:0;box-shadow:none;
+  width:min(440px,100%);max-height:min(86vh,640px);padding:0;background:#ffffff;color:#000000;
+  font-family:"Segoe UI",Tahoma,sans-serif;border:4px solid #75aadc;border-top-width:0;border-radius:0;box-shadow:none;
 }
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-head,
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-help-head{
-  background:#6badf7;color:#0c3f6e;border:0;border-radius:0;padding:4px 8px;min-height:30px;
-  font:400 14px "Segoe UI",Tahoma,sans-serif;letter-spacing:0;text-shadow:none;
+  background:#75aadc;color:#000000;border:0;border-radius:0;padding:0 102px;height:28px;min-height:28px;box-sizing:border-box;border-bottom:1px solid #5b93d1;
+  font:400 13px "Segoe UI",Tahoma,sans-serif;letter-spacing:0;text-shadow:none;text-align:center;line-height:27px;
 }
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-body{padding:14px 16px;background:#ffffff;color:#1e1e1e}
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-row{margin-bottom:14px}
@@ -110,11 +117,15 @@ html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn
   background:#e6f2fc;color:#0c3f6e;font:400 12px "Segoe UI",sans-serif;box-shadow:none;
 }
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{
-  color:#1e1e1e;background:#ffffff;border:1px solid #6badf7;border-radius:0;height:26px;padding:0 22px 0 6px;font:13px "Segoe UI",sans-serif;box-shadow:none;
+  color:#000000;background:#ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23000000' stroke-width='1.2'/%3E%3C/svg%3E") no-repeat right 8px center;
+  border:1px solid #abadb3;border-radius:0;height:26px;padding:0 26px 0 7px;font:400 13px "Segoe UI",sans-serif;box-shadow:none;
+  -webkit-appearance:none;appearance:none;
 }
+html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:hover{border-color:#7eb4ea}
+html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:focus{border-color:#3399ff}
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{
-  width:min(380px,100%);max-height:80vh;overflow-y:auto;background:#ffffff;color:#1e1e1e;
-  font-family:"Segoe UI",Tahoma,sans-serif;border:1px solid #6badf7;border-radius:0;box-shadow:none;
+  width:min(380px,100%);max-height:80vh;overflow-y:auto;background:#ffffff;color:#000000;
+  font-family:"Segoe UI",Tahoma,sans-serif;border:4px solid #75aadc;border-top-width:0;border-radius:0;box-shadow:none;
 }
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel{
   background:#f0f0f0;color:#1e1e1e;border:0;border-radius:0;font:13px "Segoe UI",sans-serif;margin:12px;padding:10px 12px;
@@ -138,16 +149,34 @@ html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionTog
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
 html body.flatmetro-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:37px}
 
-/* ---- the layout list: navy panel, blue highlight ---- */
-html body.flatmetro-mode .sel-menu.sel-menu{background:#003382 !important;color:#ffffff !important;border:0 !important;border-radius:0 !important;box-shadow:none !important}
-html body .sel-menu.sel-menu button.th-flatmetro{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#ffffff !important}
-html body .sel-menu.sel-menu button.th-flatmetro.active{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#ffffff !important}
-html body .sel-menu.sel-menu button.th-flatmetro:hover,html body .sel-menu.sel-menu button.th-flatmetro:focus-visible{background:#2574eb !important;color:#ffffff !important;outline:none}
-html body .sel-menu.sel-menu button.th-flatmetro .check{color:#ffffff !important}
+/* ---- dropdown lists (reference: the Windows 8 combo box and its menu): a white list with a thin grey edge; the item under
+   the pointer and the current item are light blue (#cbe8f6) with a blue edge (#26a0da); group captions are small grey
+   text over a separator (#d7d7d7). The layout list's other entries keep the look they name. ---- */
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu{background:#ffffff !important;color:#000000 !important;border:1px solid #acacac !important;border-radius:0 !important;box-shadow:none !important;padding:2px !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu .sel-group{color:#6d6d6d;border-bottom:1px solid #d7d7d7;font:400 12px "Segoe UI",Tahoma,sans-serif;letter-spacing:0;margin:0 4px 2px;padding:6px 6px 3px 6px}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]){background:transparent !important;border:1px solid transparent !important;border-radius:0 !important;box-shadow:none !important;color:#000000 !important;font:400 13px "Segoe UI",Tahoma,sans-serif !important;padding:3px 8px !important;margin:0 !important}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover,
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]).active,
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):focus-visible{background:#cbe8f6 !important;border-color:#26a0da !important;color:#000000 !important;outline:none}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu .check{color:#000000 !important}
+html body .sel-menu.sel-menu button.th-flatmetro{background:transparent !important;border:1px solid transparent !important;border-radius:0 !important;box-shadow:none !important;color:#000000 !important;font-family:"Segoe UI",Tahoma,sans-serif !important;font-weight:400 !important;padding:3px 8px !important;margin:0 !important}
+html body .sel-menu.sel-menu button.th-flatmetro.active,
+html body .sel-menu.sel-menu button.th-flatmetro:hover,
+html body .sel-menu.sel-menu button.th-flatmetro:focus-visible{background:#cbe8f6 !important;border-color:#26a0da !important;color:#000000 !important;box-shadow:none !important;outline:none}
+html body .sel-menu.sel-menu button.th-flatmetro .check{color:#000000 !important}
+
+/* Opening slide (Windows 8.1 combo boxes): the list unrolls from the edge of its select, downwards when it opens below
+   the select and upwards when it opens above it. settings-select.js sets data-dir and restarts .sel-anim on each open.
+   Reduced motion (html.reduce-motion, or prefers-reduced-motion) turns it off. */
+@keyframes fm-drop-down{from{opacity:0;transform:translateY(-10px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+@keyframes fm-drop-up{from{opacity:0;transform:translateY(10px);clip-path:inset(100% 0 0 0)}to{opacity:1;transform:translateY(0);clip-path:inset(0 0 0 0)}}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu.sel-anim[data-dir="down"]{animation:fm-drop-down .24s cubic-bezier(.2,.7,.3,1)}
+html body.flatmetro-mode:not(.oldretro-mode) .sel-menu.sel-menu.sel-anim[data-dir="up"]{animation:fm-drop-up .24s cubic-bezier(.2,.7,.3,1)}
+@media (prefers-reduced-motion:reduce){html body.flatmetro-mode .sel-menu.sel-menu.sel-anim{animation:none !important}}
 
 /* ---- Text inside the white Windows 8 windows: dark, so it is never white on white ---- */
 /* The terminal window keeps its black face (the window rule above would turn it white). */
-html body.flatmetro-mode .panel:not(.card).terminal{background:#000000;border-color:#000000}
+html body.flatmetro-mode .panel:not(.card).terminal{background:#000000;border-color:#75aadc}
 html body.flatmetro-mode .panel:not(.card).terminal pre{color:#ffffff}
 html body.flatmetro-mode .panel:not(.card) strong,
 html body.flatmetro-mode .panel:not(.card) h3,

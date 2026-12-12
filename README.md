@@ -27,7 +27,7 @@ Open `http://localhost:8000/index.html`.
 ## Deploying
 
 In the repository settings, set **Pages** to serve the `main` branch from the root. Pushing to `main` updates the
-site. All stylesheet and script URLs carry a `?v=` value (currently `1.1`); bump it when a file changes so browsers
+site. All stylesheet and script URLs carry a `?v=` value (currently `1.2`); bump it when a file changes so browsers
 reload it.
 
 ## What is on the page
@@ -206,7 +206,7 @@ needs no build step except running `tools/build_css_bundles.py` after editing a 
 
 ## Version
 
-Website version **1.1**. The OS version is in the MiniWin repository.
+Website version **1.2**. The OS version is in the MiniWin repository.
 
 ## License
 

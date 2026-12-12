@@ -11,7 +11,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8000').rstrip('/
 INIT = "try{localStorage.setItem('miniwin-language','ko');localStorage.setItem('miniwin-style','luna');localStorage.setItem('miniwin-reduce-motion','1');}catch(e){}"
 PROBE = r"""
 (scope) => {
-  const root = scope === 'frame' ? document.querySelector('header.top') : document.querySelector('#minidaw .md-bar');
+  const root = scope === 'frame' ? document.querySelector('header.top') : document.querySelector('.md-bar');
   const pick = (sel) => { const el = root.querySelector(sel) || (sel === 'root' ? root : null); if (!el) return null;
     const r = el.getBoundingClientRect(), s = getComputedStyle(el);
     return { x: Math.round(r.x), y: Math.round(r.y - root.getBoundingClientRect().y), w: Math.round(r.width), h: Math.round(r.height),

@@ -39,6 +39,8 @@
 
   function openSettings(onlySettings) {
     if (onlySettings) { document.documentElement.classList.add(SETTINGS_ONLY); document.body.classList.add(SETTINGS_ONLY); }
+    var open = document.getElementById("settingsOverlay");
+    if (open && !open.hidden) return;             /* already open: keep it, only the mode above changed */
     try { window.miniwinOpenSettings(); } catch (e) {}
     var ov = document.getElementById("settingsOverlay");
     if (!ov) return;
@@ -50,6 +52,7 @@
       }
     });
     overlayMO.observe(ov, { attributes: true, attributeFilter: ["hidden"] });
+    parentWin.postMessage({ miniwin: "settingsOpened" }, "*");
   }
 
   window.addEventListener("miniwin-style-change", sendState);

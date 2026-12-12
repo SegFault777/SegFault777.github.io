@@ -1,8 +1,9 @@
 /* Start-up of the home page. The order is the order the listeners were registered in before the split: keep it. */
 (function () {
   var Site = window.Site;
+  Site.shell.init();           /* the page shell: body class, header height */
   Site.bridge.init();          /* handshake with the MiniWin frame, messages from it */
-  Site.router.init();          /* nav links, Home button, back/forward, first view on load */
+  Site.router.init();          /* nav links, back/forward, first view on load */
   Site.i18n.init();            /* language changes made in another tab */
   Site.mobileNav.init();       /* phone menu */
   Site.i18n.applyMainLang();   /* translate the page now */

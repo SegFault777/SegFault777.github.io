@@ -6,12 +6,12 @@
   var navToggle = document.getElementById("navToggle");
 
   function keepClasses(cls) {
-    return (cls || "").split(/\s+/).filter(function (c) { return c && c !== "ms-settings-only" && c !== "miniwin-open" && c !== "themetest-open" && c !== "minidaw-open"; }).join(" ");
+    return (cls || "").split(/\s+/).filter(function (c) { return c && c !== "ms-settings-only" && c !== "miniwin-open" && c !== "themetest-open" && c !== "minidaw-open" && c !== "in-frame" && c !== "shell"; }).join(" ");
   }
 
   function applyBodyClasses(state) {
     document.documentElement.className = keepClasses(state.html);
-    document.body.className = (keepClasses(state.body) + (S.miniwinOpen ? " miniwin-open" : "") + (S.themeTestOpen ? " themetest-open" : "") + (S.minidawOpen ? " minidaw-open" : "")).replace(/\s+/g, " ").trim();
+    document.body.className = (keepClasses(state.body) + (S.miniwinOpen ? " miniwin-open" : "") + (S.themeTestOpen ? " themetest-open" : "") + (S.minidawOpen ? " minidaw-open" : "") + " shell").replace(/\s+/g, " ").trim();
     Site.oldretroHome.sync();
     if (Site.minidawReveal) Site.minidawReveal.refresh();
     syncToggleColor();

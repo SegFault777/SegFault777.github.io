@@ -34,7 +34,7 @@ with sync_playwright() as p:
     page = ctx.new_page(); page.route('**/*', lambda r: r.continue_() if '127.0.0.1' in r.request.url else r.abort())
     page.goto(BASE + '/index.html#minidaw', wait_until='load')
     page.wait_for_function("!document.documentElement.classList.contains('look-pending')"); page.wait_for_timeout(1200)
-    print('MiniDAW nav:', json.dumps(page.evaluate(JS, {'sel': '#minidaw .md-bar nav'}), ensure_ascii=False, indent=1))
+    print('MiniDAW nav:', json.dumps(page.evaluate(JS, {'sel': '.md-bar nav'}), ensure_ascii=False, indent=1))
     page.goto(BASE + '/index.html#miniwin', wait_until='load')
     page.wait_for_function("!document.documentElement.classList.contains('look-pending')"); page.wait_for_timeout(1500)
     fr = page.frames[1]; fr.wait_for_function("!document.documentElement.classList.contains('look-pending')")

@@ -1,30 +1,10 @@
-/* Styles of the home page shell (index.html): the MiniWin iframe view, the settings-over-home layer, the MiniDAW and
-   Theme Test views, the phone menu and the home logo. Linked after miniwin/css/main.css so these rules keep the same
+/* Content styles of the home page views (index.html): the MiniDAW and Theme Test views, the phone menu and the home logo.
+   The page shell (bars, scroll boxes, settings layer, view switching) is in shell.css. Linked after miniwin/css/main.css so these rules keep the same
    priority they had as an inline <style>. */
   /* MiniWin view: sits under the header in normal flow, so the header is never covered */
-  body.miniwin-open { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
-  body.miniwin-open > header.top { position:static !important; flex:0 0 auto; }
-  #miniwinView { display:none; }
-  #miniwinView.open { display:flex; flex:1 1 auto; min-height:0; background:#000; }
-  #miniwinView.open iframe { flex:1 1 auto; width:100%; height:100%; border:0; display:block; }
-  body.miniwin-open main { display:none; }
-  /* Settings over the home page: a transparent layer that only the settings window draws in */
-  #miniwinView.settings-only { display:block; position:fixed; inset:0; z-index:500; background:transparent; }
-  #miniwinView.settings-only iframe { width:100%; height:100%; border:0; display:block; background:transparent; }
-  #miniwinView.hidden-frame iframe { }
-  .back-home { position:fixed; right:12px; bottom:12px; z-index:6; padding:6px 10px; cursor:pointer; font:inherit; }
   #mainStyleSwitch { display:inline-flex; align-items:center; }
-  #themeTest { display:none; max-width:900px; margin:0 auto; padding:64px 24px 48px; }
-  body.themetest-open #themeTest { display:block; }
-  #minidaw { display:none; }   /* full width, like the MiniWin page: the same .wrap and the same start x */
-  body.minidaw-open #minidaw { display:block; }
-  #minidaw { padding-top:0; padding-bottom:75vh; }  /* room at the end so every section heading can reach the bar line */
-  #minidaw .md-bar { position:relative; z-index:40; width:100%; color:inherit; }
-  /* the MiniWin header lets its nav show overflow from 861px up (rule: body > header.top .nav); this bar is not a direct child of body */
-  @media (min-width:861px){ #minidaw .md-bar .nav { overflow:visible; } }
-  #minidaw .md-bar.is-fixed { position:fixed; }
-  body.themetest-open #home { display:none; }
-  body.minidaw-open #home { display:none; }
+  #themeTest { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }   /* the 900px column is inside the full-width scroll box */
+  #minidaw { padding-top:0; padding-bottom:0; }  /* the page ends with its footer, like MiniWin (the last section is marked active at the end) */
   #themeTest section { min-height:0; padding:0; }
   #themeTest .hero { padding:8px 0 16px; }
   #themeTest .tt-section { margin:22px 0; }

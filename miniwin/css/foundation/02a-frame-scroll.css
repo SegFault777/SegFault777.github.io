@@ -1,0 +1,6 @@
+/* Embedded in the MiniDAW page: the MiniWin header stays at the top of the frame, and only the page below it scrolls,
+   so the frame's scrollbar starts under the header. The standalone MiniWin page is unchanged (no in-frame class). */
+html.in-frame, html.in-frame body { height:100%; overflow:hidden; }
+html.in-frame body { display:flex; flex-direction:column; }
+html.in-frame body > header.top { position:static !important; flex:0 0 auto; }
+html.in-frame .page-scroll { position:relative; flex:1 1 auto; min-height:0; overflow-y:auto; }

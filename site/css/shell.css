@@ -1,0 +1,23 @@
+/* The page shell of the home page, shared by every view (Home, MiniWin, MiniDAW, Theme Test). js/core/shell.js sets the
+   body classes used here; the views keep their content styles in site.css. In short: the bars stay at the top, the
+   settings layer starts under the header, and only the box of the view on screen scrolls, so every scrollbar starts
+   under the last bar. */
+body.shell { height:100vh; height:100dvh; display:flex; flex-direction:column; overflow:hidden; }
+/* a flex item honours z-index: the bars carry none, so the settings layer sits above them */
+body.shell > header.top { position:static !important; flex:0 0 auto; z-index:auto !important; }
+body.shell > header.md-bar { display:none; }             /* the second bar belongs to the MiniDAW view */
+body.minidaw-open > header.md-bar { display:block; }
+
+/* the views: only the one on screen is shown, and its box is the one that scrolls */
+#home, #minidaw, #themeTest, #miniwinView { display:none; }
+body.shell:not(.miniwin-open):not(.minidaw-open):not(.themetest-open) #home,
+body.minidaw-open #minidaw,
+body.themetest-open #themeTest { display:block; flex:1 1 auto; min-height:0; overflow-y:auto; }
+/* MiniWin: the frame fills the space under the header; its own page scrolls inside it (css/foundation/02a-frame-scroll.css) */
+#miniwinView.open { display:flex; flex:1 1 auto; min-height:0; background:#000; }
+#miniwinView.open iframe { flex:1 1 auto; width:100%; height:100%; border:0; display:block; }
+
+/* Settings over a page (any view but MiniWin): a transparent layer under the header; only the window draws in it.
+   Over MiniWin the window is drawn in the frame instead. */
+#miniwinView.settings-only { display:block; position:fixed; left:0; right:0; bottom:0; top:var(--site-header-h, 54px); z-index:1000; background:transparent; }
+#miniwinView.settings-only iframe { width:100%; height:100%; border:0; display:block; background:transparent; }

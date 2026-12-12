@@ -4,7 +4,6 @@
   var Site = window.Site;
   var S = Site.state;
   var frame = document.getElementById("miniwinFrame");
-  var view = document.getElementById("miniwinView");
   var slot = document.getElementById("mainStyleSwitch");
   var ready = false, queue = [];
   var loadedSheets = {};
@@ -69,10 +68,10 @@
       Site.themeSync.applyBodyClasses(m);
       applySheets(m.sheets);
       renderSwitch(m);
+    } else if (m.miniwin === "settingsOpened") {
+      Site.shell.settingsOpened();
     } else if (m.miniwin === "settingsClosed") {
-      /* hide our layer first, then let MiniWin drop its settings-only mode: no frame of MiniWin shows */
-      view.classList.remove("settings-only");
-      send({ miniwin: "clearSettingsOnly" });
+      Site.shell.settingsClosed();
     }
   }
 

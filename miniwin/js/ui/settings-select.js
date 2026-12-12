@@ -51,6 +51,7 @@
     const roomBelow=pr.bottom-(r.bottom+4)-6;
     const roomAbove=(r.top-4)-pr.top-6;
     const useBelow=roomBelow>=roomAbove;
+    m.dataset.dir=useBelow?'down':'up';
     const room=useBelow?roomBelow:roomAbove;
     const H=Math.round(Math.max(80,Math.min(H0,room)));
     m.style.cssText='';
@@ -67,11 +68,14 @@
     m.style.setProperty('top',Math.round(top)+'px','important');
   }
 
+  /* restarts the opening slide of the Flat Metro skin; the skin plays it only while .sel-anim is set */
+  function replayDrop(){const m=ensureMenu();m.classList.remove('sel-anim');void m.offsetWidth;m.classList.add('sel-anim');}
+
   function open(sel){
     if(!sel.isConnected) return;
     owner=sel;
     try{sel.scrollIntoView({block:'center',inline:'nearest'});}catch(e){}
-    build(sel);place(sel);
+    build(sel);place(sel);replayDrop();
     sel.setAttribute('aria-expanded','true');
   }
   function close(){

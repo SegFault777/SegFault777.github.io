@@ -4,7 +4,16 @@
   const header=document.querySelector('body > header.top');
   if(!links.length||!sections.length)return;
 
-  const getOffset=()=> (header?.getBoundingClientRect().height || 0) + 10;
+  // The element that scrolls: the document, or the .page-scroll box below the header when the page is in a frame
+  // (css/foundation/02a-frame-scroll.css). Positions are read from it.
+  const doc=document.scrollingElement||document.documentElement;
+  const box=document.documentElement.classList.contains('in-frame')?document.querySelector('.page-scroll'):null;
+  const scroller=box||doc;
+  const onDoc=scroller===doc;
+  const viewH=()=>onDoc?window.innerHeight:scroller.clientHeight;
+  const top0=()=>onDoc?0:scroller.getBoundingClientRect().top;
+  // A sticky header covers the top of the document; a box below the header does not need that space.
+  const getOffset=()=>(onDoc&&header?header.getBoundingClientRect().height:0)+10;
   const modern=()=>document.body.classList.contains('modern-mode');
   const setActive=id=>links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+id));
 
@@ -13,14 +22,14 @@
   let raf=0;
   const updateActive=()=>{
     raf=0;
-    const probe=window.scrollY + getOffset() + Math.min(window.innerHeight*0.18, 140);
+    const probe=scroller.scrollTop + getOffset() + Math.min(viewH()*0.18, 140);
     let current=sections[0];
     for(const section of sections){
       if(section.offsetTop <= probe) current=section;
       else break;
     }
     // When the very bottom is reached, always keep the final section active.
-    if(window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2){
+    if(scroller.scrollTop + viewH() >= scroller.scrollHeight - 2){
       current=sections[sections.length-1];
     }
     setActive(current.id);
@@ -30,9 +39,9 @@
   const goTo=(id,updateHash=true)=>{
     const target=document.getElementById(id);
     if(!target)return;
-    const y=Math.max(0,target.getBoundingClientRect().top + window.scrollY - getOffset());
+    const y=Math.max(0,target.getBoundingClientRect().top - top0() + scroller.scrollTop - getOffset());
     const motionOff=!!(window.miniwinReduceMotion&&window.miniwinReduceMotion());
-    window.scrollTo({top:y,behavior:modern()&&!motionOff?'smooth':'auto'});
+    scroller.scrollTo({top:y,behavior:modern()&&!motionOff?'smooth':'auto'});
     setActive(id);
     if(updateHash) history.replaceState(null,'','#'+id);
   };
@@ -46,7 +55,7 @@
     goTo(id,true);
   }));
 
-  window.addEventListener('scroll',scheduleActive,{passive:true});
+  (onDoc?window:scroller).addEventListener('scroll',scheduleActive,{passive:true});
   window.addEventListener('resize',scheduleActive,{passive:true});
   window.addEventListener('load',scheduleActive,{once:true});
 
