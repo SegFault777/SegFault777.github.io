@@ -1,0 +1,153 @@
+/* Neumorphism (soft UI): surfaces in one colour that look raised (a light shadow on the top left, a dark one on the
+   bottom right) or pressed (an inset shadow: the active navigation item, inputs, the terminal, hovered list items).
+   One blue accent (#538ec9, reference photo 2) and one red for alerts and the close box (#f96666, photo 4).
+   Colours, shadows and radii: reference/neumorphism/README.md. Every rule is scoped to html body.neumorphism-mode,
+   except the layout-list entry (button.th-neumorphism), which uses fixed colours so it previews the look anywhere. */
+
+html body.neumorphism-mode{
+  --nm-bg:#f2f3f7;--nm-a:#e8ebf2;--nm-b:#f2f3f7;--nm-dark:#c3cad9;--nm-light:#ffffff;
+  --nm-accent:#538ec9;--nm-danger:#f96666;--nm-ink:#3e4c5c;--nm-ink-strong:#2f3d50;
+  --nm-face:linear-gradient(135deg,var(--nm-a),var(--nm-b));
+  --nm-raise:8px 8px 16px var(--nm-dark),-8px -8px 16px var(--nm-light);
+  --nm-raise-big:20px 20px 30px var(--nm-dark),-20px -20px 30px var(--nm-light);
+  --nm-raise-sm:4px 4px 8px var(--nm-dark),-4px -4px 8px var(--nm-light);
+  --nm-inset:inset 4px 4px 8px var(--nm-dark),inset -4px -4px 8px var(--nm-light);
+  background:var(--nm-bg);color:var(--nm-ink);color-scheme:light;
+}
+html body.neumorphism-mode :focus-visible{outline:2px solid var(--nm-accent);outline-offset:3px}
+
+/* ---- top bar and navigation: the bar is the page colour; the active item is pressed in ---- */
+html body.neumorphism-mode .top{background:var(--nm-bg);border-bottom:0;box-shadow:0 10px 16px -14px var(--nm-dark)}
+html body.neumorphism-mode .logo{color:var(--nm-ink-strong)}
+html body.neumorphism-mode .nav a{background:transparent;border:0;border-radius:999px;box-shadow:none;color:var(--nm-ink);transition:box-shadow .2s,color .2s}
+html body.neumorphism-mode .nav a:hover{box-shadow:var(--nm-inset);color:var(--nm-accent)}
+html body.neumorphism-mode .nav a.active{background:var(--nm-bg);box-shadow:var(--nm-inset);color:var(--nm-accent)}
+
+/* ---- header toggle and the settings switches: a pressed track with a raised round knob; on = blue track ---- */
+html body.neumorphism-mode .top .style-toggle,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle{
+  width:46px;height:22px;padding:0;border:0 !important;border-radius:999px !important;background:var(--nm-bg) !important;box-shadow:var(--nm-inset) !important;
+}
+html body.neumorphism-mode .top .style-toggle span,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle span,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle span{
+  top:2px;left:2px;width:18px;height:18px;border:0 !important;border-radius:50% !important;background:var(--nm-bg) !important;box-shadow:var(--nm-raise-sm) !important;
+}
+html body.neumorphism-mode .top .style-toggle[aria-pressed="true"],
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"],
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:var(--nm-accent) !important;box-shadow:none !important}
+html body.neumorphism-mode .top .style-toggle[aria-pressed="true"] span,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:26px}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsKpSwitch,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay #settingsMotionSwitch{background:transparent;border:0;box-shadow:none;height:auto;padding:0;margin:0}
+
+/* ---- home page: big soft headings, raised monitor and tags, pill buttons ---- */
+html body.neumorphism-mode .hero{background:transparent}
+html body.neumorphism-mode .hero h1,html body.neumorphism-mode .hero h1 span{color:var(--nm-ink-strong);-webkit-text-fill-color:var(--nm-ink-strong);background:none;text-shadow:none}
+html body.neumorphism-mode .hero p,html body.neumorphism-mode .head p{color:var(--nm-ink);text-shadow:none}
+html body.neumorphism-mode .head h2{color:var(--nm-ink-strong);text-shadow:none}
+html body.neumorphism-mode .eyebrow{color:var(--nm-accent)}
+html body.neumorphism-mode .tag{background:var(--nm-bg);color:var(--nm-accent);border:0;border-radius:999px;box-shadow:var(--nm-inset)}
+html body.neumorphism-mode .badge{background:var(--nm-bg);color:var(--nm-ink-strong);border:0;border-radius:999px;box-shadow:var(--nm-raise-sm)}
+html body.neumorphism-mode .monitor{background:var(--nm-face);border:0;border-radius:32px;box-shadow:var(--nm-raise-big)}
+html body.neumorphism-mode .image-credit{color:var(--nm-ink)}
+html body.neumorphism-mode .btn{background:var(--nm-bg);color:var(--nm-ink-strong);border:0;border-radius:999px;box-shadow:var(--nm-raise);font-weight:600;transition:box-shadow .2s,color .2s}
+html body.neumorphism-mode .btn:hover{color:var(--nm-accent);box-shadow:var(--nm-raise-sm)}
+html body.neumorphism-mode .btn:active{box-shadow:var(--nm-inset)}
+html body.neumorphism-mode .btn.primary{background:var(--nm-accent);color:#ffffff;box-shadow:6px 6px 12px rgba(83,142,201,.35),-6px -6px 12px var(--nm-light)}
+html body.neumorphism-mode .btn.primary:hover{color:#ffffff;background:#4a84bd;box-shadow:6px 6px 12px rgba(83,142,201,.35),-6px -6px 12px var(--nm-light)}
+html body.neumorphism-mode .btn.primary:active{box-shadow:inset 3px 3px 6px rgba(40,80,130,.35)}
+html body.neumorphism-mode .note{background:var(--nm-bg);color:var(--nm-ink);border:0;border-left:4px solid var(--nm-accent);border-radius:18px;box-shadow:var(--nm-inset)}
+html body.neumorphism-mode .rule{background:var(--nm-dark)}
+html body.neumorphism-mode footer{color:var(--nm-ink);border-top-color:transparent;background:transparent}
+
+/* cards: raised tiles (no per-tile colours) */
+html body.neumorphism-mode .card{background:var(--nm-face);border:0;border-radius:24px;box-shadow:var(--nm-raise);color:var(--nm-ink)}
+html body.neumorphism-mode .card h3,html body.neumorphism-mode .fact strong{color:var(--nm-ink-strong);font-weight:600}
+html body.neumorphism-mode .card p,html body.neumorphism-mode .fact small{color:var(--nm-ink)}
+html body.neumorphism-mode .fact{border-color:transparent}
+
+/* ---- windows: a raised face with a soft large shadow; the title sits on the face; round caption buttons ---- */
+html body.neumorphism-mode .panel:not(.card){background:var(--nm-face);border:0;border-radius:28px;box-shadow:var(--nm-raise-big);color:var(--nm-ink);overflow:visible}
+html body.neumorphism-mode .panel:not(.card) .panel-head{
+  background:transparent;color:var(--nm-ink-strong);border:0;border-radius:28px 28px 0 0;
+  font:600 15px/1.2 "Pretendard",-apple-system,sans-serif;text-transform:none;letter-spacing:0;text-shadow:none;text-align:left;
+  padding:18px 124px 10px 22px;min-height:0;box-sizing:border-box;
+}
+html body.neumorphism-mode .panel:not(.card) strong,html body.neumorphism-mode .panel:not(.card) h3,html body.neumorphism-mode .panel:not(.card) h4{color:var(--nm-ink-strong)}
+html body.neumorphism-mode .panel:not(.card) p,html body.neumorphism-mode .panel:not(.card) small{color:var(--nm-ink)}
+html body.neumorphism-mode .panel:not(.card) .badge{color:var(--nm-ink-strong);background:var(--nm-bg)}
+html body.neumorphism-mode .wc{top:50%;right:16px;bottom:auto;height:auto;transform:translateY(-50%);gap:10px}
+html body.neumorphism-mode .wc-b{
+  width:26px;height:26px;border:0;border-radius:50%;background:var(--nm-face);color:var(--nm-ink);box-shadow:var(--nm-raise-sm);
+  display:inline-flex;align-items:center;justify-content:center;cursor:default;transition:box-shadow .2s,color .2s;
+}
+html body.neumorphism-mode .wc-b svg{width:10px;height:10px;stroke-width:1.6}
+html body.neumorphism-mode .wc-b:hover{box-shadow:var(--nm-inset);color:var(--nm-accent)}
+html body.neumorphism-mode .wc-close{color:var(--nm-danger)}
+html body.neumorphism-mode .wc-close:hover{box-shadow:var(--nm-inset);color:var(--nm-danger)}
+/* the terminal window is pressed into the face: an inset panel with dark text */
+html body.neumorphism-mode .panel:not(.card).terminal{background:var(--nm-bg);box-shadow:var(--nm-inset);border-radius:24px}
+html body.neumorphism-mode .terminal pre{color:var(--nm-ink-strong)}
+
+/* ---- settings window and its help card: the same raised face; pressed inputs and the diff panel ---- */
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-panel,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{
+  background:var(--nm-face);color:var(--nm-ink);border:0;border-radius:28px;box-shadow:var(--nm-raise-big);font-family:"Pretendard",-apple-system,sans-serif;
+}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{width:min(440px,100%);max-height:min(86vh,640px);padding:0}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{width:min(380px,100%);max-height:80vh;overflow-y:auto}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-head,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-head{
+  background:transparent;color:var(--nm-ink-strong);border:0;border-radius:28px 28px 0 0;padding:18px 124px 10px 22px;height:auto;min-height:0;box-sizing:border-box;
+  font:600 15px/1.2 "Pretendard",-apple-system,sans-serif;letter-spacing:0;text-shadow:none;text-align:left;
+}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-body{padding:6px 22px 22px;background:transparent;color:var(--nm-ink)}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-row{margin-bottom:16px}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-row-label,
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-kp-state{color:var(--nm-ink);font:500 14px "Pretendard",-apple-system,sans-serif}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn{
+  width:26px;height:26px;min-width:26px;min-height:26px;padding:0;border:0;border-radius:50%;background:var(--nm-bg);color:var(--nm-accent);
+  box-shadow:var(--nm-raise-sm);font:600 12px "Pretendard",sans-serif;
+}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel{
+  background:var(--nm-bg);color:var(--nm-ink);border:0;border-radius:18px;box-shadow:var(--nm-inset);margin:12px;padding:10px 12px;font:13px "Pretendard",sans-serif;
+}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel dt{color:var(--nm-accent)}
+
+/* the two settings selects: a pressed pill with a dark chevron */
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{
+  color:var(--nm-ink-strong);background:var(--nm-bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%232f3d50' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;
+  border:0;border-radius:999px;height:34px;padding:0 34px 0 16px;font:500 13px "Pretendard",-apple-system,sans-serif;box-shadow:var(--nm-inset);
+  -webkit-appearance:none;appearance:none;
+}
+html body.neumorphism-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select:focus-visible{outline:2px solid var(--nm-accent);outline-offset:3px}
+
+/* ---- dropdown lists: a raised panel; items are pills, the hovered item is pressed in, the current item is blue
+   (photo 2). The layout list's entry for this look (th-neumorphism) keeps its own colours wherever it is shown. ---- */
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu{
+  background:var(--nm-face) !important;color:var(--nm-ink) !important;border:0 !important;border-radius:22px !important;box-shadow:var(--nm-raise) !important;
+  padding:10px !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;transition:none !important;
+}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu .sel-group{color:var(--nm-ink);opacity:.7;border-bottom:0;font:600 12px "Pretendard",sans-serif;letter-spacing:0;margin:4px 8px 6px;padding:4px 8px}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]){
+  background:transparent !important;border:0 !important;border-radius:999px !important;box-shadow:none !important;color:var(--nm-ink) !important;
+  font:500 13px "Pretendard",-apple-system,sans-serif !important;padding:8px 16px !important;margin:3px 0 !important;transition:box-shadow .2s,color .2s,background-color .2s;
+}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover{box-shadow:var(--nm-inset) !important;color:var(--nm-accent) !important}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]).active{background:var(--nm-accent) !important;color:#ffffff !important;box-shadow:4px 4px 8px rgba(83,142,201,.35),-2px -2px 6px var(--nm-light) !important}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu .check{color:#ffffff !important}
+
+html body .sel-menu.sel-menu button.th-neumorphism{background:transparent !important;border:0 !important;border-radius:999px !important;box-shadow:none !important;color:#3e4c5c !important;font-family:"Pretendard",-apple-system,sans-serif !important;font-weight:500 !important;padding:8px 16px !important;margin:3px 0 !important}
+html body .sel-menu.sel-menu button.th-neumorphism:hover{box-shadow:inset 4px 4px 8px #c3cad9,inset -4px -4px 8px #ffffff !important;color:#538ec9 !important}
+html body .sel-menu.sel-menu button.th-neumorphism.active{background:#538ec9 !important;color:#ffffff !important;box-shadow:none !important}
+html body .sel-menu.sel-menu button.th-neumorphism .check{color:#ffffff !important}
+
+/* opening: a short soft fade and scale from the edge of the select (JS: .sel-anim + data-dir, see settings-select.js) */
+@keyframes nm-pop-down{from{opacity:0;transform:translateY(-10px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes nm-pop-up{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu.sel-anim[data-dir="down"]{animation:nm-pop-down .26s cubic-bezier(.2,.8,.2,1)}
+html body.neumorphism-mode:not(.oldretro-mode) .sel-menu.sel-menu.sel-anim[data-dir="up"]{animation:nm-pop-up .26s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){html body.neumorphism-mode .sel-menu.sel-menu.sel-anim{animation:none !important}}

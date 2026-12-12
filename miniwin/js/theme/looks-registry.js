@@ -342,6 +342,20 @@
     "help": null
   },
   {
+    "key": "neumorphism",
+    "label": "Neumorphism",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "neumorphism-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": "Neumorphism"
+  },
+  {
     "key": "adwaita",
     "label": "Adwaita",
     "side": "modern",

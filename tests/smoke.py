@@ -20,7 +20,7 @@ with sync_playwright() as p:
         snap.open_settings(page)
         opts = snap.layout_options(page) or []
         selected = page.evaluate("document.getElementById('settingsLayoutSelect').value")
-        ok = not errors and len(opts) == 30 and selected == (style if ol == '0' else 'oldretro')
+        ok = not errors and len(opts) == 31 and selected == (style if ol == '0' else 'oldretro')
         failed += 0 if ok else 1
         print('OK  ' if ok else 'FAIL', style, ol, '| labels:', st['labels'], '| selected:', selected, '| errors:', errors)
         ctx.close()

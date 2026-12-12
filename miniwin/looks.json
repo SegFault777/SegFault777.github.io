@@ -26,6 +26,7 @@
     { "key": "flat", "label": "Flat", "side": "modern", "classes": ["flat-mode"] },
     { "key": "flatmetro", "label": "Flat Metro", "side": "modern", "classes": ["flatmetro-mode"], "help": "FlatMetro" },
     { "key": "fluent", "label": "Fluent", "side": "modern", "classes": ["fluent-mode"] },
+    { "key": "neumorphism", "label": "Neumorphism", "side": "modern", "classes": ["neumorphism-mode"], "help": "Neumorphism" },
     { "key": "adwaita", "label": "Adwaita", "side": "modern", "classes": ["adwaita-mode"] },
     { "key": "mica", "label": "Mica", "side": "modern", "classes": ["mica-mode"] },
     { "key": "oxygen", "label": "Oxygen", "side": "modern", "classes": ["oxygen-mode"] },

@@ -416,6 +416,23 @@
    "c": "Without shadows or texture it can feel plain to anyone used to older Windows styles."
   }
  },
+  "neumorphism": {
+  "n": "Neumorphism",
+  "ko": {
+   "m": "같은 색 면이 빛과 그림자로 솟아오르거나 눌린 듯 보이는 부드러운 화면.",
+   "f": "배경과 같은 색의 면에 밝은 그림자(왼쪽 위)와 어두운 그림자(오른쪽 아래)를 줘서 입체처럼 보이게 한 뉴모피즘 스타일입니다. 모서리는 둥글고, 눌린 칸은 안쪽 그림자로 표현합니다. 강조색은 파란색, 경고색은 빨간색입니다.",
+   "d": "자동으로 고르지 않습니다. 설정에서 레이아웃을 직접 고릅니다.",
+   "p": "부드럽고 차분한 인상이며, 버튼과 창이 화면에서 떠 있는 듯 보입니다.",
+   "c": "그림자 대비가 약해서 경계가 잘 안 보일 수 있고, 글자 대비도 낮아서 읽기 불편할 수 있습니다."
+  },
+  "en": {
+   "m": "A soft screen of one colour, with surfaces that look raised or pressed by light and shadow.",
+   "f": "A Neumorphism style: the surfaces take the page colour with a light shadow at the top left and a dark one at the bottom right, so they look raised. The corners are rounded, and pressed controls use an inset shadow. Blue is the accent, red is for alerts.",
+   "d": "Not chosen automatically. Pick it under Settings, Layout.",
+   "p": "Soft and calm, and the buttons and windows look as if they float above the page.",
+   "c": "The shadows have little contrast, so edges can be hard to see, and the low text contrast can make reading tiring."
+  }
+ },
  "flat": {
   "n": "Flat",
   "ko": {
