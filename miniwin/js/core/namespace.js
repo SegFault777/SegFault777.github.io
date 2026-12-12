@@ -5,7 +5,7 @@
   const MW = (window.MiniWin = window.MiniWin || {});
 
   /* the ?v= value on every stylesheet/script URL; bump it (and the HTML/CSS manifests) when a file changes */
-  MW.VERSION = '1.0';
+  MW.VERSION = '1.1';
 
   /* localStorage that never throws (private mode, blocked storage, file://) */
   MW.store = {

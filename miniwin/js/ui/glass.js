@@ -5,7 +5,7 @@
    (Safari / Firefox) simply keep the blur + saturate + rim-light version. */
 (()=>{
   const body=document.body,root=document.documentElement;
-  const glassOn=()=>body.classList.contains('modern-glass-mode')||body.classList.contains('liquid-mode');
+  const glassOn=()=>window.MiniWin.looks.hasFlagOn('glass',body.classList);
   const SEL='.top,.panel,.monitor,.nav a,.btn,.style-switch,.settings-btn,.tag,.badge,.note,.settings-panel,.settings-help-card,.style-toggle span';
   let ok=false;
   try{ok=!!(window.CSS&&CSS.supports&&CSS.supports('backdrop-filter','url(#x) blur(2px)'))}catch(e){}

@@ -34,7 +34,7 @@
      OldRetro is a sub-state of Retro, not Modern. */
   try{
     const savedStyle=localStorage.getItem('miniwin-style')||(typeof window.miniwinPlatformStyle==='function'?window.miniwinPlatformStyle():'retro');
-    if((savedStyle==='retro'||savedStyle==='luna'||savedStyle==='royale'||savedStyle==='zune'||savedStyle==='aqua'||savedStyle==='brushed') && localStorage.getItem('miniwin-oldretro')==='1'){
+    if(window.MiniWin.looks.isRetroFlavour(savedStyle) && localStorage.getItem('miniwin-oldretro')==='1'){
       enterOldRetro({skipBoot:true});
     }
   }catch(e){}

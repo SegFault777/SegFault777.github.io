@@ -4,7 +4,8 @@
    .panel-head and .btn classes, so it takes the look of the current layout. Texts: theme-help-data.js. */
 (() => {
   const { TEXT, L } = window.MiniWin.themeGuideText;
-  const ORDER = ["retro", "oldretro", "luna", "royale", "zune", "aqua", "brushed", "system6", "nextstep", "os2", "beos", "platinum-lavender", "platinum-lime", "platinum-magenta", "modern", "modern-aqua", "modern-aqua-yosemite", "material", "plastik", "modern-glass", "aero", "breeze", "flat", "flatmetro", "fluent", "adwaita", "mica", "oxygen", "sequoia", "liquid"];
+  const guideName = key => (L[key] && L[key].n) || window.MiniWin.looks.label(key);
+  const ORDER = window.MiniWin.looks.ORDER;   /* every layout in menu order (looks.json) */
 
   let overlay=null, opener=null, current=null;
   const gx=(key,fb)=>{const d=(window.I18N&&window.I18N[window.miniwinLanguage||''])||{};const v=d[key];return (typeof v==='string'&&v)?v:fb};
@@ -35,7 +36,7 @@
     body.appendChild(hint);
     const grid=el('div','theme-guide-grid');
     ORDER.forEach(key=>{
-      const b=el('button','btn theme-guide-pick',L[key].n);
+      const b=el('button','btn theme-guide-pick',guideName(key));
       b.type='button';
       b.dataset.key=key;
       b.addEventListener('click',()=>show(key));
@@ -66,7 +67,7 @@
 
   function show(key,silent){
     current=key;
-    const r=overlay._refs, t=T(), d=L[key], v=d[lang()];
+    const r=overlay._refs, t=T(), d=L[key]||{n:guideName(key)}, v=d[lang()]||{};
     r.grid.querySelectorAll('.theme-guide-pick').forEach(b=>{const on=b.dataset.key===key;b.classList.toggle('primary',on);b.setAttribute('aria-pressed',on?'true':'false')});
     r.detail.innerHTML='';
     r.detail.appendChild(el('h3',null,d.n));
@@ -74,7 +75,7 @@
     [['motif','m',v.m],['feature','f',v.f],['device','d',v.d],['pro','p',v.p],['con','c',v.c]].forEach(([k,f,fb])=>{
       const p=el('p',null);
       p.appendChild(el('strong',null,gx('gl_'+k,t[k])+': '));
-      p.appendChild(document.createTextNode(gx('gl_'+lk+'_'+f,fb)));
+      p.appendChild(document.createTextNode(gx('gl_'+lk+'_'+f,fb||'')));
       r.detail.appendChild(p);
     });
     r.detail.hidden=false;

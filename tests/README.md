@@ -1,0 +1,50 @@
+# tests/
+
+Tools for checking the MiniWin site. Python 3 and Playwright for Python are needed for the browser tools:
+
+    pip install playwright && python3 -m playwright install chromium
+
+Serve the site root first (the folder that holds `index.html`), in a second terminal:
+
+    python3 -m http.server 8000
+
+## Tools
+
+| Script | What it checks | Run |
+|---|---|---|
+| `check_build.py` | CSS bundles and `looks-registry.js` are up to date (no browser) | `python3 tests/check_build.py` |
+| `smoke.py` | Five layouts load without JavaScript errors; labels and the dropdown value are right | `python3 tests/smoke.py http://127.0.0.1:8000` |
+| `demo_new_look.py` | The README's "Adding a layout" steps, end to end, on a temporary copy | `python3 tests/demo_new_look.py` and `... --no-guide` |
+| `neon_check.py` | One look (`neon-test`) in the Layout menu, BIOS popup, layout guide, header and background (used by the demo) | `python3 tests/neon_check.py http://127.0.0.1:8000` |
+| `snap.py` | Captures every layout's UI state: classes, labels, dropdown, BIOS items and help, guide, and what each switch does | `python3 tests/snap.py http://127.0.0.1:8000 out/site.json` |
+| `compare.py` | Compares two `snap.py` captures and separates the intended differences from regressions | `python3 tests/compare.py before.json after.json` |
+| `textcmp.py` | Text metrics (section padding, eyebrow, heading, paragraph) of MiniDAW against MiniWin, at two widths and three looks | `python3 tests/textcmp.py http://127.0.0.1:8000` |
+| `shots.py` | Screenshots of the first section of MiniDAW and MiniWin, for a visual check | `python3 tests/shots.py http://127.0.0.1:8000 out/shot` |
+| `layout_parity.py` | MiniDAW and MiniWin boxes: same left edge, width and top within the section (3 widths, 3 looks) | `python3 tests/layout_parity.py http://127.0.0.1:8000` |
+| `style_audit.py` | Computed styling of every class that both pages use (colours, borders, shadows, fonts, spacing); also the root backgrounds | `python3 tests/style_audit.py http://127.0.0.1:8000` |
+| `tag_audit.py` | The same for bare HTML tags (h1, h2, p, a, strong, footer...) in the hero, first section and footer | `python3 tests/tag_audit.py http://127.0.0.1:8000` |
+| `scrollbar_audit.py` | Which scrollbar rules apply to each page, and crops of both scrollbars at 2x | `python3 tests/scrollbar_audit.py http://127.0.0.1:8000` |
+| `window_audit.py` | Every window (panel), title bar and window body, by computed style, with a crop of one window | `python3 tests/window_audit.py http://127.0.0.1:8000` |
+| `bar_audit.py` | The sub-bar: its box, the logo, the nav and the links (position, size, padding) | `python3 tests/bar_audit.py http://127.0.0.1:8000` |
+| `nav_audit.py` | Which CSS rules set the nav's overflow on each page, and whether their media queries apply | `python3 tests/nav_audit.py http://127.0.0.1:8000` |
+| `structure_audit.py` | The sections of both pages in order, with headings and heights, to see which components each page has | `python3 tests/structure_audit.py http://127.0.0.1:8000` |
+| `measure_text.py` | Prints the computed text styles of the MiniDAW and MiniWin headings (debugging aid for `textcmp.py`) | `python3 tests/measure_text.py http://127.0.0.1:8000` |
+
+Output files go to `tests/out/` (ignored by git).
+
+The browser tools run Chromium with scrollbars shown (headless Chromium hides them by default), so the scrollbar and window checks see what a visitor sees.
+
+## Before and after a change
+
+To check that a refactor changes nothing unintended:
+
+1. Serve the original site on one port and the changed site on another (for example, a copy of the commit before the change, and the working tree).
+2. `python3 tests/snap.py http://127.0.0.1:8001 out/before.json` and the same for the changed site into `out/after.json`. Run them one after another, not at the same time, so the timing stays stable.
+3. `python3 tests/compare.py out/before.json out/after.json`. The output lists regressions first; the intended differences are listed separately.
+
+A full capture takes about 25 minutes (about 200 page loads). `compare.py` only needs the two JSON files.
+
+## Known limits
+
+- The captures wait for each look's CSS bundle to load before reading the page. If a machine is slow, a capture can still be taken too early; rerun it when `compare.py` reports differences in fonts or background colours only.
+- Playwright blocks requests to other hosts, so the Google Fonts and jsDelivr files are not loaded. Text may look different from a real browser, but the same fallback fonts are used on both sides of a comparison.

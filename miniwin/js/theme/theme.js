@@ -4,7 +4,7 @@
      window.miniwinPlatformStyle()          window.miniwinPlatformDefault()
      window.miniwinReduceMotion()           window.miniwinSetReduceMotion(on)
    Events: 'miniwin-style-change' and 'miniwin-motion-change' (window). The parent page is told with
-   postMessage({miniwin:'theme'}). Depends on core/namespace.js and theme/{looks,platform,motion,reveal,preferences}.js. */
+   postMessage({miniwin:'theme'}). Depends on core/namespace.js and theme/{looks-registry,looks,platform,motion,reveal,preferences}.js. */
 (() => {
   const toggle = document.getElementById('styleToggle');
   if (!toggle) return;
@@ -51,18 +51,15 @@
 
   /* body/html classes of the look: modern-mode, luna-mode, platinum-mode, ... */
   const applyModeClasses = m => {
-    const active = new Set();
-    if (L.isModern(m)) active.add('modern-mode');
-    if (L.isPlatinum(m)) active.add('platinum-mode');
-    if (L.LOOK_CLASS[m]) active.add(L.LOOK_CLASS[m]);
+    const active = new Set(L.modeClasses(m));
     L.MODE_CLASSES.forEach(c => {
       root.classList.toggle(c, active.has(c));
       body.classList.toggle(c, active.has(c));
     });
     /* the accent of the Platinum variant: lime and magenta add a class to the body (lavender is the base) */
-    L.PLATINUM_ACCENTS.forEach(c => body.classList.toggle(c, m === c));
+    L.PLATINUM_ACCENTS.forEach(c => body.classList.toggle(c, L.accent(m) === c));
     /* the Modern Aqua terrain wallpaper for this macOS release (body.wp-*) */
-    const wallpaper = m === 'modern-aqua-yosemite' ? P.wallpaperKey() : null;
+    const wallpaper = L.hasFlag('terrain', m) ? P.wallpaperKey() : null;
     L.WALLPAPER_CLASSES.forEach(k => body.classList.toggle('wp-' + k, k === wallpaper));
   };
 
@@ -108,7 +105,7 @@
   P.hintsReady.then(() => {
     const key = P.detect();
     if (key === P.current()) {   /* the same family, but the exact macOS release may now be known (wallpaper) */
-      if (body.classList.contains('modern-aqua-yosemite-mode')) apply(savedOrDefault(), false);
+      if (L.hasFlagOn('terrain', body.classList)) apply(savedOrDefault(), false);
       return;
     }
     P.setCurrent(key);
@@ -123,7 +120,7 @@
   /* Glass looks: the pointer position drives the specular highlight of the surface under it. */
   const SPECULAR_TARGETS = '.panel,.monitor,.btn,.nav a,.lang-btn,.top,.settings-panel,.style-switch';
   document.addEventListener('pointermove', e => {
-    const glass = body.classList.contains('modern-glass-mode') || body.classList.contains('liquid-mode');
+    const glass = L.hasFlagOn('glass', body.classList);
     if (!glass || body.classList.contains('reduce-motion')) return;
     const el = e.target.closest && e.target.closest(SPECULAR_TARGETS);
     if (!el) return;

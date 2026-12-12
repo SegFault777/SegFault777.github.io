@@ -49,6 +49,7 @@ body:not(.modern-mode) *::-webkit-scrollbar-button:active {
 html:not(.modern-mode)::-webkit-scrollbar-track,
 body:not(.modern-mode)::-webkit-scrollbar-track,
 body:not(.modern-mode) *::-webkit-scrollbar-track {
+  background-color: #fff;   /* the classic 9x track is a white and silver dither; the transparent pixels must not show the page behind */
   image-rendering: optimizeSpeed;
   image-rendering: pixelated;
   image-rendering: optimize-contrast;

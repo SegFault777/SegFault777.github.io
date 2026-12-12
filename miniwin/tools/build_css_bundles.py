@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Build one stylesheet per MiniWin look (css/bundles/<look>.css).
+"""Build the MiniWin look files: one stylesheet per look (css/bundles/<look>.css) and the look registry
+(js/theme/looks-registry.js). Both come from looks.json, the one list of looks; the registry is what the scripts read.
+
+To add a look, see README.md ('Adding a layout'): add it to looks.json, add its CSS and @import, run this script.
 
 Why: css/main.css @imports 55 files (~380 KB) on every visit, one after another, whatever look is
 chosen. Most of that is other looks' rules. Each look needs only the rules that can match its body
@@ -18,7 +21,7 @@ themes/modern); css/main.css lists them in cascade order and is the only place t
 Run:  python3 tools/build_css_bundles.py   (from the miniwin/ folder). Re-run after editing any css/**/*.css.
 Use  --check  to verify that the committed bundles are up to date without writing anything.
 """
-import os, re, sys
+import json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)                      # miniwin/
@@ -29,19 +32,123 @@ OUT = os.path.join(CSS, 'bundles')
 MAIN = open(os.path.join(CSS, 'main.css'), encoding='utf-8').read()
 ORDER = re.findall(r'@import url\("([^"?]+)', MAIN)
 
-# look -> the body classes that identify it (class names without the dot)
-LOOKS = {
-    'retro': set(), 'modern': set(),
-    'luna': {'luna-mode'}, 'royale': {'royale-mode'}, 'zune': {'zune-mode'}, 'aqua': {'aqua-mode'}, 'brushed': {'brushed-mode'}, 'system6': {'system6-mode'}, 'nextstep': {'nextstep-mode'},
-    'os2': {'os2-mode'}, 'beos': {'beos-mode'},
-    'platinum-lavender': {'platinum-mode'},
-    'platinum-lime': {'platinum-mode', 'platinum-lime'},
-    'platinum-magenta': {'platinum-mode', 'platinum-magenta'},
-    'modern-aqua': {'modern-aqua-mode'}, 'modern-aqua-yosemite': {'modern-aqua-yosemite-mode'},
-    'material': {'material-mode'}, 'plastik': {'plastik-mode'}, 'modern-glass': {'modern-glass-mode'},
-    'aero': {'aero-mode'}, 'breeze': {'breeze-mode'}, 'flat': {'flat-mode'}, 'flatmetro': {'flatmetro-mode'}, 'fluent': {'fluent-mode'}, 'adwaita': {'adwaita-mode'},
-    'mica': {'mica-mode'}, 'oxygen': {'oxygen-mode'}, 'sequoia': {'sequoia-mode'}, 'liquid': {'liquid-mode'},
-}
+# The looks come from looks.json (the one list of looks). A look's bundle keeps every rule whose selectors need one
+# of the look's identifying classes (identity() below), so each bundle holds only the rules that can match it.
+REGISTRY_PATH = os.path.join(ROOT, 'looks.json')
+REGISTRY_JS = os.path.join(ROOT, 'js', 'theme', 'looks-registry.js')
+GUIDE_JS = os.path.join(ROOT, 'js', 'ui', 'theme-help-data.js')
+
+KEY_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+CLASS_RE = re.compile(r'^[a-z0-9]+(?:-[a-z0-9]+)*$')
+HELP_RE = re.compile(r'^[A-Za-z0-9]+$')
+SIDES = ('retro', 'modern')
+KINDS = ('look', 'oldretro')
+# added by the registry itself (the side and the Platinum family), so a look never lists them
+RESERVED_CLASSES = ('modern-mode', 'platinum-mode')
+FIELDS = ('key', 'label', 'side', 'kind', 'platinum', 'classes', 'accent', 'glass', 'terrain', 'help')
+
+
+def identity(e):
+    """The body classes that identify a look: the Platinum family class, its own classes and its accent class.
+    These also decide which rules go into its bundle (the modern side class is not one of them)."""
+    return (['platinum-mode'] if e['platinum'] else []) + e['classes'] + ([e['accent']] if e['accent'] else [])
+
+
+def load_registry():
+    """Read looks.json and return the entries in menu order. Stops with every problem listed if the file is not valid."""
+    with open(REGISTRY_PATH, encoding='utf-8') as fh:
+        raw_list = json.load(fh)['looks']
+    errors, entries, seen, owner = [], [], set(), {}
+    for raw in raw_list:
+        e = {
+            'key': raw.get('key', ''),
+            'label': raw.get('label', ''),
+            'side': raw.get('side', ''),
+            'kind': raw.get('kind', 'look'),
+            'platinum': bool(raw.get('platinum', False)),
+            'classes': list(raw.get('classes', [])),
+            'accent': raw.get('accent') or None,
+            'glass': bool(raw.get('glass', False)),
+            'terrain': bool(raw.get('terrain', False)),
+            'help': raw.get('help') or None,
+        }
+        where = 'looks.json, ' + repr(e['key'])
+        if not KEY_RE.match(e['key']):
+            errors.append(where + ': the key must be lowercase words joined by "-"')
+        if e['key'] in seen:
+            errors.append(where + ': duplicate key')
+        seen.add(e['key'])
+        if not e['label']:
+            errors.append(where + ': label is empty')
+        if e['side'] not in SIDES:
+            errors.append(where + ': side must be "retro" or "modern"')
+        if e['kind'] not in KINDS:
+            errors.append(where + ': kind must be "look" or "oldretro"')
+        if e['platinum'] and e['side'] != 'retro':
+            errors.append(where + ': a Platinum look belongs to the retro side')
+        if e['help'] and not HELP_RE.match(e['help']):
+            errors.append(where + ': help must be letters and digits only')
+        for c in e['classes'] + ([e['accent']] if e['accent'] else []):
+            if not CLASS_RE.match(c):
+                errors.append(f'{where}: {c!r} is not a valid class name')
+            if c in RESERVED_CLASSES:
+                errors.append(f'{where}: {c!r} is added by the registry itself, do not list it')
+        if e['kind'] == 'oldretro' and identity(e):
+            errors.append(where + ': the OldRetro mode has no classes of its own')
+        if e['kind'] == 'look' and not identity(e) and e['key'] not in ('retro', 'modern'):
+            errors.append(where + ': a look needs at least one class to be recognised')
+        for c in identity(e):
+            if c != 'platinum-mode' and owner.get(c, e['key']) != e['key']:
+                errors.append(f"{where}: class {c!r} already belongs to {owner[c]!r}")
+            owner.setdefault(c, e['key'])
+        entries.append(e)
+    if errors:
+        sys.exit('\n'.join(['looks.json is not valid:'] + ['  ' + x for x in errors]))
+    return entries
+
+
+def css_source_text():
+    """Every source stylesheet (not the generated bundles), in one string."""
+    return ''.join(open(os.path.join(CSS, f), encoding='utf-8').read() for f in ORDER)
+
+
+def check_registry(entries):
+    """Warnings for what a new look usually forgets. They do not stop the build."""
+    warnings = []
+    css = css_source_text()
+    guide = open(GUIDE_JS, encoding='utf-8').read() if os.path.exists(GUIDE_JS) else ''
+    guide_keys = set(re.findall(r'^\s*"([a-z0-9-]+)"\s*:\s*\{', guide, re.M))
+    for e in entries:
+        k = e['key']
+        if e['kind'] == 'look' and k not in ('retro', 'modern'):
+            for c in identity(e):
+                if c != 'platinum-mode' and not re.search(r'\.' + re.escape(c) + r'(?![\w-])', css):
+                    warnings.append(f'{k}: no stylesheet uses .{c}, so the look changes nothing')
+            if not re.search(r'\.th-' + re.escape(k) + r'(?![\w-])', css):
+                warnings.append(f'{k}: no dropdown style for it (add button.th-{k} to its CSS)')
+        if k not in guide_keys:
+            warnings.append(f'{k}: no layout guide text in js/ui/theme-help-data.js')
+    if os.path.isdir(OUT):
+        for name in sorted(os.listdir(OUT)):
+            if name.endswith('.css') and name[:-4] not in LOOKS and name != ALL + '.css':
+                warnings.append(f'css/bundles/{name} belongs to no look any more (delete it)')
+    return warnings
+
+
+def registry_js(entries):
+    """The generated js/theme/looks-registry.js: the same entries, as data the scripts read."""
+    rows = [{f: e[f] for f in FIELDS} for e in entries]
+    return ('/* GENERATED from looks.json by tools/build_css_bundles.py -- do not edit; change looks.json and rebuild. */\n'
+            '(() => {\n'
+            '  const MW = (window.MiniWin = window.MiniWin || {});\n'
+            '  /* every look and the OldRetro mode, in menu order (js/theme/looks.js derives the rest from this) */\n'
+            '  MW.lookRegistry = ' + json.dumps(rows, ensure_ascii=False, indent=2) + ';\n'
+            '})();\n')
+
+
+ENTRIES = load_registry()
+# look -> the body classes that identify it (the OldRetro mode is not a look and has no bundle)
+LOOKS = {e['key']: set(identity(e)) for e in ENTRIES if e['kind'] == 'look'}
 THEME_CLASSES = set().union(*LOOKS.values())
 # 'all' is not a look: it is every rule in cascade order, one file instead of main.css's 55 chained @imports
 # (used by the home page, which shows whichever look MiniWin has chosen).
@@ -241,12 +348,27 @@ def build(look, nodes=None):
 HEADER = '/* MiniWin look: {} -- generated by tools/build_css_bundles.py, do not edit */\n'
 
 
+def read_text(path):
+    return open(path, encoding='utf-8').read() if os.path.exists(path) else None
+
+
 def main():
     check = '--check' in sys.argv[1:]
+    for w in check_registry(ENTRIES):
+        print('warning:', w, file=sys.stderr)
+    stale = []
+    registry = registry_js(ENTRIES)
+    if check:
+        if read_text(REGISTRY_JS) != registry:
+            stale.append('js/theme/looks-registry.js')
+    else:
+        with open(REGISTRY_JS, 'w', encoding='utf-8') as fh:
+            fh.write(registry)
+        print('wrote js/theme/looks-registry.js')
     nodes = load_nodes()
     if not check:
         os.makedirs(OUT, exist_ok=True)
-    total, stale = 0, []
+    total = 0
     for look in list(LOOKS) + [ALL]:
         text = build(look, nodes)
         if text.count('{') != text.count('}'):
@@ -254,8 +376,7 @@ def main():
         out = HEADER.format(look) + text
         path = os.path.join(OUT, look + '.css')
         if check:
-            current = open(path, encoding='utf-8').read() if os.path.exists(path) else None
-            if current != out:
+            if read_text(path) != out:
                 stale.append(look)
             continue
         with open(path, 'w', encoding='utf-8') as fh:
@@ -264,8 +385,8 @@ def main():
         print(f'{look:22s} {len(text.encode()):7d} bytes')
     if check:
         if stale:
-            sys.exit('stale bundles (run tools/build_css_bundles.py): ' + ', '.join(stale))
-        print('all bundles are up to date')
+            sys.exit('stale (run python3 tools/build_css_bundles.py): ' + ', '.join(stale))
+        print('all bundles and the look registry are up to date')
         return
     print('total', total)
 

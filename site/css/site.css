@@ -16,17 +16,13 @@
   #mainStyleSwitch { display:inline-flex; align-items:center; }
   #themeTest { display:none; max-width:900px; margin:0 auto; padding:64px 24px 48px; }
   body.themetest-open #themeTest { display:block; }
-  #minidaw { display:none; max-width:900px; margin:0 auto; padding:64px 24px 48px; }
+  #minidaw { display:none; }   /* full width, like the MiniWin page: the same .wrap and the same start x */
   body.minidaw-open #minidaw { display:block; }
   #minidaw { padding-top:0; padding-bottom:75vh; }  /* room at the end so every section heading can reach the bar line */
-  #minidaw section { padding:90px 0; }
-  #minidaw .md-bar { position:relative; z-index:40; width:100vw; margin-left:calc(50% - 50vw); color:inherit; }
+  #minidaw .md-bar { position:relative; z-index:40; width:100%; color:inherit; }
+  /* the MiniWin header lets its nav show overflow from 861px up (rule: body > header.top .nav); this bar is not a direct child of body */
+  @media (min-width:861px){ #minidaw .md-bar .nav { overflow:visible; } }
   #minidaw .md-bar.is-fixed { position:fixed; }
-  #minidaw .hero { padding:8px 0 16px; }
-  #minidaw h2 { margin:26px 0 10px; font-size:1.25rem; }
-  #minidaw ul { margin:8px 0 0; padding-left:20px; line-height:1.6; }
-  #minidaw li { margin:6px 0; }
-  #minidaw p { line-height:1.6; }
   body.themetest-open #home { display:none; }
   body.minidaw-open #home { display:none; }
   #themeTest section { min-height:0; padding:0; }
@@ -52,7 +48,7 @@
       background:none; border:0; font-size:22px; line-height:1; cursor:pointer; border-radius:8px; }
     header.top .nav-toggle { opacity:1 !important; }
     .settings-btn { min-width:44px; min-height:44px; }
-    section.hero .wrap { padding-left:16px; padding-right:16px; }
+    section.hero:not(#md-home) .wrap { padding-left:16px; padding-right:16px; }   /* MiniDAW's hero lines up with MiniWin's, which has no such padding */
     section.hero .actions .btn { min-height:44px; }
   }
   @media (max-width:420px){ header.top .style-switch .style-label { display:none; } }

@@ -27,7 +27,7 @@ Open `http://localhost:8000/index.html`.
 ## Deploying
 
 In the repository settings, set **Pages** to serve the `main` branch from the root. Pushing to `main` updates the
-site. All stylesheet and script URLs carry a `?v=` value (currently `1.0`); bump it when a file changes so browsers
+site. All stylesheet and script URLs carry a `?v=` value (currently `1.1`); bump it when a file changes so browsers
 reload it.
 
 ## What is on the page
@@ -63,7 +63,7 @@ x86 emulator, with **32 MB of RAM** and 8 MB of video memory.
 
 ## Layouts (themes)
 
-The site has **24 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
+The site has **29 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
 one in **Settings → Layout**, or switch between Retro and Modern with the header toggle.
 
 **Retro family:** Retro, OldRetro, Luna (Windows XP), Royale (Windows XP "Royale" colour scheme; not a default, chosen in Settings), Zune (the dark Windows XP "Zune" theme; not a default, chosen in Settings), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
@@ -153,17 +153,28 @@ The interface text (navigation, section titles, buttons, the demo's labels and t
 
 ## Adding a layout
 
-Replace `NEWKEY` with your key. Paths are inside `miniwin/`.
+Every layout is one entry in `looks.json`. The Layout menu, the BIOS popup, the layout guide and the header labels are all
+built from that list, so a new layout needs no change to any script. Replace `NEWKEY` with your key (lowercase words joined
+by `-`, for example `my-look`). Paths are inside `miniwin/`.
 
-1. **`js/theme/looks.js`**: add the key to `RETRO`, `PLATINUM` or `MODERN`; add its body class to `LOOK_CLASS` and
-   `MODE_CLASSES`; add a header label to `RETRO_LABELS` / `MODERN_LABELS`.
-   **`js/theme/platform.js`**: add a `DEFAULTS` entry if an OS should use it.
-2. **`js/oldretro/settings.js`**: add an `<option value="NEWKEY">` to the Layout list and handle it in `currentLayout`.
-3. **`css/themes/retro/` or `css/themes/modern/`**: create `NN-newkey.css` and add an `@import` for it to `css/main.css`
-   at the position that gives it the right priority. Use selectors specific enough to beat the layouts before it, such
-   as `html body.modern-mode.NEWKEY-mode`. Add the look to `LOOKS` in `tools/build_css_bundles.py`.
-4. Style the dropdown entry `button.th-NEWKEY` (see `css/components/42-select-menus.css`).
-5. Run `python3 tools/build_css_bundles.py` (from `miniwin/`) to regenerate `css/bundles/`; `--check` verifies them.
+1. **Style it.** Create `css/themes/retro/NN-newkey.css` (or `themes/modern/`). Require the look's body class in every
+   selector, for example `html body.modern-mode.NEWKEY-mode .panel { ... }`, so the rules only apply to this look.
+2. **Import it.** Add an `@import` for the file to `css/main.css`. The order of the imports is the cascade order, so put
+   the line where the file should have its priority.
+3. **Register it.** Add an entry to `looks.json`, for example
+   `{ "key": "NEWKEY", "label": "My Look", "side": "modern", "classes": ["NEWKEY-mode"] }`. `side` is `retro` or `modern`
+   (the side of the header toggle). The fields are described in the `comment` at the top of the file.
+4. **Describe it (recommended).** Add the layout guide texts for `NEWKEY` (motif, features, devices, pros, cons) in
+   Korean and English to `js/ui/theme-help-data.js`. A look without them still gets a button, with its name only.
+5. **Dropdown style (recommended).** Add `button.th-NEWKEY` rules to its own CSS file, as the other looks do.
+6. **Build.** From `miniwin/`, run `python3 tools/build_css_bundles.py`. It regenerates `js/theme/looks-registry.js` and
+   `css/bundles/NEWKEY.css`, and it prints a warning for anything left out in steps 4 and 5. Commit the generated files
+   with your change. `python3 tools/build_css_bundles.py --check` verifies that they are up to date.
+
+Optional, for a look that should behave like the glass looks: set `"glass": true` (the pointer highlight and the glass
+refraction apply) or `"terrain": true` (the macOS terrain wallpaper applies). A look that needs its own BIOS help text
+uses the key `biosHelp<help>` in `js/oldretro/settings-text.js`, where `help` is `"help"` in `looks.json` or the key in
+PascalCase.
 
 ## Files
 
@@ -176,25 +187,26 @@ site/js/data/              texts of the home page and the MiniDAW view
 site/js/main.js            starts the modules in order
 assets/                    SegFault777 logo (black and white copies)
 miniwin/index.html         the MiniWin site (also shown in the iframe)
+miniwin/looks.json          the list of looks: the one place a layout is registered (see Adding a layout)
 miniwin/css/main.css       cascade manifest: the import order is the priority order
 miniwin/css/<group>/       foundation, typography, components, settings, motion, themes/retro, themes/modern, pages
 miniwin/css/bundles/       one generated stylesheet per look plus all.css (every rule, used by the home page); tools/build_css_bundles.py, committed
 miniwin/js/core/           namespace, i18n, section navigation, bridge to the parent page
-miniwin/js/theme/          looks list, platform detection, motion, reveal, preferences, look controller
+miniwin/js/theme/          looks.js (helpers), looks-registry.js (generated), platform detection, motion, reveal, preferences, look controller
 miniwin/js/oldretro/       OldRetro text shell, settings texts, settings and BIOS window, start-up
 miniwin/js/ui/             layout guide, settings dropdowns, Modern text stagger, glass refraction, demo, logo fit
 miniwin/i18n/              one translation file per language
 miniwin/assets/            os-image.img (section 06), screenshots, logos
 miniwin/vendor/v86/        optional local copy of the v86 emulator
-miniwin/tools/             build_css_bundles.py
+miniwin/tools/             build_css_bundles.py: builds the bundles and looks-registry.js, checks looks.json
 ```
 
 All scripts are classic (non-module) files that share the `window.MiniWin` / `window.Site` namespaces, so the site still
-needs no build step except regenerating the CSS bundles after editing a stylesheet.
+needs no build step except running `tools/build_css_bundles.py` after editing a stylesheet or `looks.json`.
 
 ## Version
 
-Website version **1.0**. The OS version is in the MiniWin repository.
+Website version **1.1**. The OS version is in the MiniWin repository.
 
 ## License
 
