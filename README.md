@@ -27,7 +27,7 @@ Open `http://localhost:8000/index.html`.
 ## Deploying
 
 In the repository settings, set **Pages** to serve the `main` branch from the root. Pushing to `main` updates the
-site. All stylesheet and script URLs carry a `?v=` value (currently `1.11`); bump it when a file changes so browsers
+site. All stylesheet and script URLs carry a `?v=` value (currently `1.22`); bump it when a file changes so browsers
 reload it.
 
 ## What is on the page
@@ -61,10 +61,47 @@ x86 emulator, with **32 MB of RAM** and 8 MB of video memory.
 - The kernel is built with the compiler's default `-m32` target, which emits CMOV (a P6 instruction). The emulated
   CPU therefore has to be P6-class.
 
+## Utility
+
+The Utility tab holds small tools that run in the browser. The search box above the cards filters them: a tool is shown when every word typed appears in its name, its text or its keywords (English and Korean).
+
+| Tool | Id | Purpose |
+|---|---|---|
+| GitHub Random Pages | `githubrandom` | Random public GitHub repository links |
+| GitHub Repository Inspector | `githubinspector` | Stars, languages, license, release, last commit and README of a repository |
+| Hex / Binary Viewer | `hexviewer` | Hex and ASCII view of a file, values at an offset, search and copy; disk images also show MBR partitions |
+| Base Converter | `baseconverter` | One number as binary, octal, decimal, hexadecimal and ASCII, and as 8, 16, 32 and 64-bit signed and unsigned values with two's complement |
+| Mini Translator | `minitranslator` | A short text translated between English, Korean, Japanese and more, with history and saved translations. The text is sent to the MyMemory translation service; the history stays in the browser. |
+| Mini AI | `miniai` | A chat with a model from Gemini, Claude, GPT, Grok, DeepSeek or Qwen, with your own API key: the model, the thinking level, the temperature, the output length and the system instructions, and the tokens of every reply. Requests go straight to the provider (a proxy can be set for the providers that block browser calls). |
+| Theme Playground | `themeplayground` | Make a theme of this site from CSS and JavaScript files, or import a theme zip; export a theme as a zip |
+
+The Base Converter reads the prefixes `0x`, `0o` and `0b`, a plain number as decimal, and text in single quotes as ASCII (`'A'` is 65). Its range is 64 bits, from -2^63 to 2^64-1, and its arithmetic is exact (BigInt). A value that does not fit a width shows its low bits, as a C cast does, and the card says so. Its code is `site/js/views/base-converter.js` and the search is `site/js/views/utility-search.js`; their texts are the `bc*`, `utSearch*` and `utNone` keys of `site/js/data/main-i18n.js`. These texts exist in English, Korean and the Korean munhwaeo variant; other languages show English, as the Hex / Binary Viewer does.
+
+### Themes (Theme Playground)
+
+A theme is a set of files. Nothing has to be named in a fixed way, and the files are recognised by their type:
+
+- `.css` files are applied to the site, in the order the `css` list of `theme.json` gives, then the other `.css` files in path order.
+- `.js` files run on the page, in the same way (the `js` list). A theme imported from a zip asks for approval before its JavaScript runs, and asks again after that JavaScript changes. A theme made in the playground is trusted.
+- Images and fonts (`png`, `jpg`, `gif`, `webp`, `svg`, `ico`, `woff`, `woff2`, `ttf`, `otf`) are assets. A CSS `url()` that names one, or `PlaygroundTheme.asset('path')` in JavaScript, gives its address.
+- `theme.json` is optional: `{ "name": "...", "description": "...", "css": [...], "js": [...] }`. Without it, the zip's file name is the theme's name.
+- Every other file is kept with the theme and listed, but not applied.
+- A zip made by zipping a folder works: the folder becomes the root. Names that leave the theme (`../`) and system files are left out, and the report says so.
+- Limits: 500 files and 30 MB unpacked. Zip64 and encrypted files are refused.
+- Each CSS file is applied as its own style, so a CSS `@import` of another file in the theme is not resolved; list the files in the `css` order of `theme.json` instead. A `url()` must not contain spaces.
+
+The site's own styles use stronger selectors (such as `html body.adwaita-mode`), so a theme rule needs `!important` or a more specific selector to win. Themes are kept in this browser (IndexedDB, which may be unavailable from `file://`); the active theme's id is in localStorage. A theme styles the whole site, the MiniWin window included. Once it is applied (Apply), it is listed in **Settings → Layout** under *Site themes*, and can be chosen there again. Choosing a built-in layout, or the header switch, turns it off. The theme's CSS reaches MiniWin as text by message, so MiniWin's own look shows wherever the theme does not restyle it. A theme with JavaScript reloads the page when it is turned on or off, since a running script cannot be taken back.
+
+### Window parts
+
+A window is a `.panel` with a title bar (`.panel-head`), and its controls are `.wc-b.wc-min`, `.wc-b.wc-max` and `.wc-b.wc-close` (MiniWin's own glyphs are the `svg.g-std` and `svg.g-breeze` inside them). The theme's CSS styles MiniWin's windows and controls as well as the site's. **Add window parts** in the Theme Playground writes `windows.css` (the control and window styles) and `windows.js` (an example window).
+
+In a theme's script, `PlaygroundTheme.window({ title, status, body, buttons, parent })` makes a window with working controls and returns it. `buttons` adds controls of your own, each `{ text, title, onClick }`. Such a window is made by the script, so it shows on the site's pages; MiniWin runs the theme's CSS only, so a window that a script draws does not appear inside MiniWin.
+
 ## Layouts (themes)
 
 The site has **32 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
-one in **Settings → Layout**, or switch between Retro and Modern with the header toggle.
+one in **Settings → Layout**, or switch between Retro and Modern with the header toggle. Themes applied in the Theme Playground are listed there too, under *Site themes*. The OldRetro setup screen lists the built-in layouts only.
 
 **Retro family:** Retro, OldRetro, Luna (Windows XP), Royale (Windows XP "Royale" colour scheme; not a default, chosen in Settings), Zune (the dark Windows XP "Zune" theme; not a default, chosen in Settings), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
 Platinum Lime, Platinum Magenta (Mac OS 9). NeXTSTEP uses exact colours sampled from a NeXTSTEP 3.x screen,
@@ -182,10 +219,10 @@ PascalCase.
 ## Files
 
 ```
-index.html                 home page shell (markup only): Home, MiniDAW, Theme Test, Utility (GitHub Random Pages), the MiniWin iframe
+index.html                 home page shell (markup only): Home, MiniDAW, Theme Test, Utility (its tools and search box), the MiniWin iframe
 site/css/site.css          styles of the home page shell
-site/js/core/              state, bridge to the iframe, theme sync, router, language, phone menu, gear button
-site/js/views/             OldRetro home screen, logo ink, MiniDAW bar, GitHub Random Pages
+site/js/core/              state, bridge to the iframe, theme sync, router, language, phone menu, gear button, site theme and zip reading
+site/js/views/             OldRetro home screen, logo ink, MiniDAW bar, the Utility tools and their search box
 site/js/data/              texts of the home page and the MiniDAW view
 site/js/main.js            starts the modules in order
 assets/                    SegFault777 logo (black and white copies)
@@ -209,7 +246,7 @@ needs no build step except running `tools/build_css_bundles.py` after editing a 
 
 ## Version
 
-Website version **1.11**. The OS version is in the MiniWin repository.
+Website version **1.22**. The OS version is in the MiniWin repository.
 
 ## License
 

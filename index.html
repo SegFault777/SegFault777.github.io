@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.15">
-<link rel="stylesheet" href="site/css/shell.css?v=1.15">
-<link rel="stylesheet" href="site/css/site.css?v=1.15">
+<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.22">
+<link rel="stylesheet" href="site/css/shell.css?v=1.22">
+<link rel="stylesheet" href="site/css/site.css?v=1.22">
 </head>
 <body>
 <header class="top"><div class="wrap topbar">
@@ -211,21 +211,48 @@
     <p data-tt="utIntro">Small tools that run in the browser.</p>
   </div></section>
   <section><div class="wrap">
+    <div class="ut-search">
+      <label class="ut-search-label" for="utSearch" data-tt="utSearchLabel">Search utilities</label>
+      <div class="gr-chipbox">
+        <input id="utSearch" type="search" autocomplete="off" spellcheck="false" data-tt-ph="utSearchPh" placeholder="e.g. binary, hex, GitHub">
+      </div>
+    </div>
+    <p id="utEmpty" class="gr-note ut-empty" hidden></p>
     <div class="grid">
-      <article class="panel card ut-card">
+      <article class="panel card ut-card" data-keywords="github random repository link page 깃허브 깃헙 무작위 임의 저장소 링크 랜덤">
         <span class="badge">GITHUB</span>
         <h3><a class="ut-link" href="#githubrandom" data-view="githubrandom" data-tt="grCardTitle">GitHub Random Pages</a></h3>
         <p data-tt="grCardDesc">Retrieves a random GitHub page link.</p>
       </article>
-      <article class="panel card ut-card">
+      <article class="panel card ut-card" data-keywords="github repository stars license readme release commit language 깃허브 저장소 스타 라이선스 리드미 릴리스 커밋 언어">
         <span class="badge">GITHUB</span>
         <h3><a class="ut-link" href="#githubinspector" data-view="githubinspector" data-tt="riCardTitle">GitHub Repository Inspector</a></h3>
         <p data-tt="riCardDesc">Shows a GitHub repository's stars, languages, license, latest release, last commit and README at a glance.</p>
       </article>
-      <article class="panel card ut-card">
+      <article class="panel card ut-card" data-keywords="hex hexadecimal binary bytes ascii offset mbr disk image file 16진수 2진수 헥스 바이트 파일 디스크 오프셋">
         <span class="badge">BINARY</span>
         <h3><a class="ut-link" href="#hexviewer" data-view="hexviewer" data-tt="hvCardTitle">Hex / Binary Viewer</a></h3>
         <p data-tt="hvCardDesc">Opens a file as hex and ASCII, with offsets, 8/16/32-bit values, search and copy. Disk images also show MBR partitions.</p>
+      </article>
+      <article class="panel card ut-card" data-keywords="base converter binary octal decimal hexadecimal ascii signed unsigned two's complement 2's complement bit 0x 진법 변환 진수 2진수 8진수 10진수 16진수 부호 보수 2의 보수 비트 문자">
+        <span class="badge">CONVERT</span>
+        <h3><a class="ut-link" href="#baseconverter" data-view="baseconverter" data-tt="bcCardTitle">Base Converter</a></h3>
+        <p data-tt="bcCardDesc">Converts one number into binary, octal, decimal, hexadecimal and ASCII, and shows its 8, 16, 32 and 64-bit signed and unsigned values and two's complement at once.</p>
+      </article>
+      <article class="panel card ut-card" data-keywords="theme playground css js zip import export custom style skin 테마 플레이그라운드 테마 만들기 zip 가져오기 내보내기 스타일 스킨">
+        <span class="badge">THEME</span>
+        <h3><a class="ut-link" href="#themeplayground" data-view="themeplayground" data-tt="tpCardTitle">Theme Playground</a></h3>
+        <p data-tt="tpCardDesc">Write a theme of this site in CSS and JavaScript, or import a theme zip. Every file in the zip is recognised by its type.</p>
+      </article>
+      <article class="panel card ut-card" data-keywords="mini translator translate translation text language english korean japanese chinese spanish french german russian 번역 번역기 미니 언어 영어 한국어 일본어 중국어 기록 저장 번역문">
+        <span class="badge">TRANSLATE</span>
+        <h3><a class="ut-link" href="#minitranslator" data-view="minitranslator" data-tt="mtCardTitle">Mini Translator</a></h3>
+        <p data-tt="mtCardDesc">Translates a short text between English, Korean, Japanese and more, with history and saved translations. The text is sent to a translation service.</p>
+      </article>
+      <article class="panel card ut-card" data-keywords="mini ai chat model token tokens gemini claude gpt grok deepseek qwen api key 모델 대화 채팅 토큰 추론 제미니 클로드 그록 딥시크 큐웬 지침 온도 프록시">
+        <span class="badge">AI</span>
+        <h3><a class="ut-link" href="#miniai" data-view="miniai" data-tt="maCardTitle">Mini AI</a></h3>
+        <p data-tt="maCardDesc">Chat with a model from Gemini, Claude, GPT, Grok, DeepSeek or Qwen with your own API key, and see the tokens of every reply.</p>
       </article>
     </div>
   </div></section>
@@ -340,6 +367,247 @@
   </div></section>
 </main>
 
+<main id="baseConverter">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="bcTag">UTILITY / BASE CONVERTER</span>
+    <h1 data-tt="bcTitle">Base Converter</h1>
+    <p data-tt="bcIntro">Type a number and see every form of it at once. The prefixes 0x, 0o and 0b are read as hexadecimal, octal and binary.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="bcBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="panel card bc-panel">
+      <div class="gr-fields">
+        <div class="gr-field bc-input">
+          <span id="bcInputLabel" data-tt="bcInputLabel">Number</span>
+          <div class="gr-chipbox">
+            <input id="bcInput" type="text" autocomplete="off" spellcheck="false" aria-labelledby="bcInputLabel" data-tt-ph="bcInputPh" placeholder="e.g. 0xFFFFFFFF, -1, 1010, 'A'" value="0xFFFFFFFF">
+          </div>
+        </div>
+        <div class="gr-field bc-mode">
+          <label for="bcMode" data-tt="bcModeLabel">Input as</label>
+          <select id="bcMode">
+            <option value="auto" data-tt="bcModeAuto">Auto (prefix or decimal)</option>
+            <option value="bin" data-tt="bcModeBin">Binary</option>
+            <option value="oct" data-tt="bcModeOct">Octal</option>
+            <option value="dec" data-tt="bcModeDec">Decimal</option>
+            <option value="hex" data-tt="bcModeHex">Hexadecimal</option>
+            <option value="ascii" data-tt="bcModeAscii">ASCII text</option>
+          </select>
+        </div>
+      </div>
+      <div class="bc-examples">
+        <span data-tt="bcExamples">Examples</span>
+        <button class="btn" type="button" data-ex="0xFFFFFFFF">0xFFFFFFFF</button>
+        <button class="btn" type="button" data-ex="-1">-1</button>
+        <button class="btn" type="button" data-ex="0b1010">0b1010</button>
+        <button class="btn" type="button" data-ex="'A'">'A'</button>
+      </div>
+      <p id="bcMsg" class="bc-msg" aria-live="polite"></p>
+      <div id="bcOut" class="bc-out"></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="themePlayground">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="tpTag">UTILITY / THEME PLAYGROUND</span>
+    <h1 data-tt="tpTitle">Theme Playground</h1>
+    <p data-tt="tpIntro">Make a theme from CSS and JavaScript, or import a theme zip. Once applied, a theme styles the whole site, MiniWin included, and is listed under Layout in Settings.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="tpBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <p id="tpMsg" class="tp-msg" aria-live="polite"></p>
+    <div class="tp-wrap">
+      <div class="panel card tp-panel" id="tpLibPanel">
+        <h3 class="ri-h" data-tt="tpLibrary">Themes</h3>
+        <div class="tp-toolbar">
+          <button id="tpNew" class="btn primary" type="button" data-tt="tpNew">New theme</button>
+          <label class="btn" for="tpImportFile" data-tt="tpImport">Import zip</label>
+          <input id="tpImportFile" type="file" accept=".zip,application/zip" hidden>
+        </div>
+        <p id="tpEmpty" class="gr-note" data-tt="tpEmpty">No themes yet. Create one, or import a theme zip.</p>
+        <ul id="tpList" class="tp-list"></ul>
+        <p class="gr-note" data-tt="tpDropNote">You can also drop a theme zip on the Themes panel.</p>
+      </div>
+      <div class="panel card tp-panel">
+        <p id="tpNone" class="gr-note" data-tt="tpNone">Choose a theme, or make a new one.</p>
+        <div id="tpEditor" class="tp-panel" hidden>
+          <div class="tp-editor-head">
+            <label class="tp-field"><span data-tt="tpNameLabel">Theme name</span>
+              <div class="gr-chipbox"><input id="tpName" type="text" autocomplete="off" spellcheck="false"></div></label>
+            <div class="tp-head-tags">
+              <span id="tpSource" class="tp-tag"></span>
+              <span id="tpUnsaved" class="tp-tag" data-tt="tpUnsaved" hidden>Unsaved changes</span>
+            </div>
+          </div>
+          <p id="tpNameWarn" class="gr-note" data-tt="tpBadJson" hidden>theme.json is not a valid JSON object, so the name cannot be changed here. Fix it in the editor.</p>
+          <div id="tpTrust" class="tp-banner" hidden>
+            <strong data-tt="tpTrustTitle">This theme runs JavaScript on this page</strong>
+            <p class="gr-note" data-tt="tpTrustText">An imported theme's JavaScript has full access to this page, including the site's saved settings. Run it only if you trust where it came from.</p>
+            <div class="tp-toolbar">
+              <button id="tpTrustYes" class="btn primary" type="button" data-tt="tpTrustYes">Trust and apply</button>
+              <button id="tpTrustNo" class="btn" type="button" data-tt="tpTrustNo">Cancel</button>
+            </div>
+          </div>
+          <div id="tpReport" class="tp-banner" hidden>
+            <p id="tpReportText" class="gr-note"></p>
+            <p id="tpReportNotes" class="gr-note" hidden></p>
+            <p id="tpReportNoMeta" class="gr-note" data-tt="tpReportNoMeta" hidden>There is no theme.json, so the name comes from the zip's file name.</p>
+            <div class="tp-toolbar"><button id="tpReportClose" class="btn" type="button" data-tt="tpReportClose">Close</button></div>
+          </div>
+          <p class="gr-note" data-tt="tpPreviewNote">While this view is open, CSS changes show on this page at once. JavaScript runs when the theme is applied.</p>
+          <p class="gr-note" data-tt="tpCssNote">The site's own styles use stronger selectors (such as html body.adwaita-mode). To override them, write !important or a more specific selector.</p>
+          <div class="tp-body">
+            <div class="tp-col">
+              <h3 class="ri-h" data-tt="tpFiles">Files</h3>
+              <ul id="tpFiles" class="tp-files"></ul>
+              <label class="tp-field"><span data-tt="tpNewFile">New file</span>
+                <div class="gr-chipbox"><input id="tpNewName" type="text" autocomplete="off" spellcheck="false" data-tt-ph="tpNewFilePh" placeholder="e.g. css/extra.css"></div></label>
+              <div class="tp-toolbar">
+                <button id="tpAddFile" class="btn" type="button" data-tt="tpAddFile">Add file</button>
+                <button id="tpDelFile" class="btn" type="button" data-tt="tpDeleteFile">Delete file</button>
+              </div>
+              <div class="tp-toolbar">
+                <button id="tpWinParts" class="btn" type="button" data-tt="tpWinParts">Add window parts</button>
+              </div>
+              <p class="gr-note" data-tt="tpWinNote">windows.css holds the window controls and window styles; windows.js makes an example window with PlaygroundTheme.window(). A window made by a script shows on this site's pages; MiniWin gets the CSS only.</p>
+            </div>
+            <div class="tp-col tp-col-main">
+              <textarea id="tpCode" class="tp-code" spellcheck="false" aria-label="File text"></textarea>
+              <div id="tpBinary" class="tp-binary" hidden>
+                <p id="tpBinText" class="gr-note"></p>
+                <img id="tpImg" alt="" hidden>
+              </div>
+            </div>
+          </div>
+          <div class="tp-toolbar">
+            <button id="tpSave" class="btn" type="button" data-tt="tpSave">Save</button>
+            <button id="tpApply" class="btn primary" type="button" data-tt="tpApply">Apply (reloads the page)</button>
+            <button id="tpOff" class="btn" type="button" data-tt="tpOff">Turn theme off</button>
+            <button id="tpExport" class="btn" type="button" data-tt="tpExport">Export zip</button>
+            <button id="tpDelete" class="btn" type="button" data-tt="tpDelete">Delete theme</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div></section>
+</main>
+
+<main id="miniTranslator">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="mtTag">UTILITY / MINI TRANSLATOR</span>
+    <h1 data-tt="mtTitle">Mini Translator</h1>
+    <p data-tt="mtIntro">A small translator: pick the languages, type, and the translation follows. The text is sent to the MyMemory translation service.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="mtBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="panel card mt-card">
+      <div class="mt-modes" role="group">
+        <button class="mt-mode is-on" type="button" aria-pressed="true" data-tt="mtModeText">Text</button>
+        <button class="mt-mode" type="button" disabled data-tt="mtModeImage">Image</button>
+        <button class="mt-mode" type="button" disabled data-tt="mtModeDoc">Document</button>
+      </div>
+      <div class="mt-langs">
+        <div class="mt-tabs" id="mtSrcTabs"></div>
+        <button id="mtSwap" class="mt-swap" type="button"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z"/></svg></button>
+        <div class="mt-tabs" id="mtDstTabs"></div>
+      </div>
+      <div class="mt-boxes">
+        <div class="mt-box mt-in">
+          <textarea id="mtInput" rows="6" spellcheck="false" data-tt-ph="mtInputPh" placeholder="Enter text to translate"></textarea>
+          <div class="mt-foot">
+            <span id="mtCount" class="mt-count"></span>
+            <button id="mtClear" class="btn" type="button" data-tt="mtClear">Clear</button>
+          </div>
+        </div>
+        <div class="mt-box mt-out">
+          <div id="mtOut" class="mt-result" aria-live="polite" data-ph="Translation"></div>
+          <div class="mt-foot">
+            <span id="mtRoute" class="mt-route"></span>
+            <span class="mt-foot-btns">
+              <button id="mtStar" class="btn" type="button" disabled>☆ Save</button>
+              <button id="mtCopy" class="btn" type="button" disabled data-tt="mtCopy">Copy</button>
+            </span>
+          </div>
+        </div>
+      </div>
+      <p id="mtMsg" class="mt-msg" aria-live="polite"></p>
+      <p class="gr-note" data-tt="mtNote">The text is sent to the MyMemory service. History and saved translations stay in this browser.</p>
+      <div class="mt-actions">
+        <div class="mt-action">
+          <button id="mtHistoryBtn" class="mt-round" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg></button>
+          <span data-tt="mtHistory">History</span>
+        </div>
+        <div class="mt-action">
+          <button id="mtSavedBtn" class="mt-round" type="button" aria-expanded="false"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg></button>
+          <span data-tt="mtSaved">Saved translations</span>
+        </div>
+      </div>
+      <div id="mtList" class="mt-list" hidden></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="miniAi">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="maTag">UTILITY / MINI AI</span>
+    <h1 data-tt="maTitle">Mini AI</h1>
+    <p data-tt="maIntro">Chat with a model from Gemini, Claude, GPT, Grok, DeepSeek or Qwen, using your own API key. Pick the model and the run settings on the right; each reply shows its tokens.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="maBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap ma-wrap">
+    <div class="panel card ma-chat">
+      <div class="ma-chat-top">
+        <span id="maModelLabel" class="ma-model-label"></span>
+        <button id="maClear" class="btn" type="button" data-tt="maClear">Clear chat</button>
+      </div>
+      <div id="maLog" class="ma-log" aria-live="polite">
+        <p id="maEmpty" class="ma-empty" data-tt="maEmpty">Pick a provider and model, add the API key, then type a message.</p>
+      </div>
+      <div class="ma-composer">
+        <textarea id="maInput" rows="3" spellcheck="false" data-tt-ph="maInputPh" placeholder="Type a message…"></textarea>
+        <div class="ma-composer-bar">
+          <span id="maEstimate" class="ma-estimate"></span>
+          <span class="ma-composer-btns">
+            <button id="maStop" class="btn" type="button" data-tt="maStop" hidden>Stop</button>
+            <button id="maRun" class="btn ma-run" type="button" data-tt="maRun">Run</button>
+          </span>
+        </div>
+      </div>
+      <p id="maMsg" class="ma-msg" aria-live="polite"></p>
+      <p class="gr-note" data-tt="maNote">Your messages go straight to the provider you pick. Nothing is stored on a server, and the chat is cleared when you leave the page. Ctrl+Enter sends.</p>
+    </div>
+    <aside class="panel card ma-settings">
+      <h2 class="ma-settings-title" data-tt="maRunSettings">Run settings</h2>
+      <label class="ma-field"><span data-tt="maProvider">Provider</span><select id="maProvider"></select></label>
+      <label class="ma-field"><span data-tt="maModel">Model</span><input id="maModel" list="maModels" type="text" spellcheck="false" autocomplete="off" data-tt-ph="maModelPh" placeholder="Model ID"><datalist id="maModels"></datalist></label>
+      <label class="ma-field"><span data-tt="maKey">API key</span>
+        <span class="ma-key-row"><input id="maKey" type="password" autocomplete="off" spellcheck="false"><button id="maKeyClear" class="btn" type="button" data-tt="maKeyClear">Forget key</button></span>
+      </label>
+      <p class="gr-note" data-tt="maKeyNote">Keys stay in this browser and are sent only to their own provider.</p>
+      <p id="maWarn" class="gr-note ma-warn" hidden></p>
+      <label class="ma-field"><span data-tt="maThinking">Thinking level</span><select id="maThinking"></select></label>
+      <p id="maTempNote" class="gr-note" hidden data-tt="maTempIgnored">This thinking level does not send the temperature.</p>
+      <label class="ma-field"><span data-tt="maTemperature">Temperature</span>
+        <span class="ma-range-row"><input id="maTemp" type="range" min="0" max="2" step="0.1"><output id="maTempOut"></output></span>
+      </label>
+      <label class="ma-field"><span data-tt="maMaxTokens">Output length (max tokens)</span><input id="maMaxTokens" type="number" min="1" max="65536" step="1"></label>
+      <label class="ma-field"><span data-tt="maSystem">System instructions</span><textarea id="maSystem" rows="3" data-tt-ph="maSystemPh" placeholder="Optional tone and style instructions"></textarea></label>
+      <details class="ma-adv">
+        <summary data-tt="maAdvanced">Advanced</summary>
+        <label class="ma-field"><span data-tt="maProxy">Proxy URL (optional)</span><input id="maProxy" type="text" spellcheck="false" autocomplete="off" placeholder="https://your-proxy.example/?url="></label>
+        <p class="gr-note" data-tt="maProxyHint">The request goes to this address, followed by the provider's address. Use a proxy you run yourself.</p>
+      </details>
+      <div class="ma-usage">
+        <h3 class="ma-usage-title" data-tt="maUsage">Tokens</h3>
+        <dl id="maUsage" class="ma-usage-list"></dl>
+      </div>
+    </aside>
+  </div></section>
+</main>
+
+
+
 <main id="githubRandom">
   <section class="hero"><div class="wrap">
     <span class="tag" data-tt="grTag">UTILITY / GITHUB RANDOM PAGES</span>
@@ -381,24 +649,32 @@
 </div>
 
 <!-- Home page scripts (classic, in this order): shared state and texts, then the modules, then main.js starts them. -->
-<script src="site/js/core/state.js?v=1.15"></script>
-<script src="site/js/core/shell.js?v=1.15"></script>
-<script src="site/js/data/main-i18n.js?v=1.15"></script>
-<script src="site/js/data/minidaw-i18n.js?v=1.15"></script>
-<script src="site/js/core/theme-sync.js?v=1.15"></script>
-<script src="site/js/views/oldretro-home.js?v=1.15"></script>
-<script src="site/js/core/bridge.js?v=1.15"></script>
-<script src="site/js/core/router.js?v=1.15"></script>
-<script src="site/js/core/lang.js?v=1.15"></script>
-<script src="site/js/core/mobile-nav.js?v=1.15"></script>
-<script src="site/js/core/settings-gear.js?v=1.15"></script>
-<script src="miniwin/js/ui/char-split.js?v=1.15"></script>
-<script src="site/js/views/minidaw-reveal.js?v=1.15"></script>
-<script src="site/js/views/github-random.js?v=1.15"></script>
-<script src="site/js/views/github-inspector.js?v=1.15"></script>
-<script src="site/js/views/hex-viewer.js?v=1.15"></script>
-<script src="site/js/main.js?v=1.15"></script>
-<script src="site/js/views/logo-ink.js?v=1.15"></script>
-<script src="site/js/views/minidaw-bar.js?v=1.15"></script>
+<script src="site/js/core/state.js?v=1.22"></script>
+<script src="site/js/core/shell.js?v=1.22"></script>
+<script src="site/js/data/main-i18n.js?v=1.22"></script>
+<script src="site/js/data/minidaw-i18n.js?v=1.22"></script>
+<script src="site/js/core/theme-sync.js?v=1.22"></script>
+<script src="site/js/views/oldretro-home.js?v=1.22"></script>
+<script src="site/js/core/bridge.js?v=1.22"></script>
+<script src="site/js/core/router.js?v=1.22"></script>
+<script src="site/js/core/lang.js?v=1.22"></script>
+<script src="site/js/core/mobile-nav.js?v=1.22"></script>
+<script src="site/js/core/settings-gear.js?v=1.22"></script>
+<script src="miniwin/js/ui/char-split.js?v=1.22"></script>
+<script src="site/js/views/minidaw-reveal.js?v=1.22"></script>
+<script src="site/js/views/github-random.js?v=1.22"></script>
+<script src="site/js/views/github-inspector.js?v=1.22"></script>
+<script src="site/js/views/hex-viewer.js?v=1.22"></script>
+<script src="site/js/views/utility-search.js?v=1.22"></script>
+<script src="site/js/views/base-converter.js?v=1.22"></script>
+<script src="site/js/core/theme-zip.js?v=1.22"></script>
+<script src="site/js/core/theme-model.js?v=1.22"></script>
+<script src="site/js/core/site-theme.js?v=1.22"></script>
+<script src="site/js/views/theme-playground.js?v=1.22"></script>
+<script src="site/js/views/mini-translator.js?v=1.22"></script>
+<script src="site/js/views/mini-ai.js?v=1.22"></script>
+<script src="site/js/main.js?v=1.22"></script>
+<script src="site/js/views/logo-ink.js?v=1.22"></script>
+<script src="site/js/views/minidaw-bar.js?v=1.22"></script>
 </body>
 </html>

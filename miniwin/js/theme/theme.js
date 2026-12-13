@@ -134,6 +134,8 @@
 
   /* The header Retro/Modern switch. */
   toggle.addEventListener('click', () => {
+    /* a site theme from the Layout menu is a layout of its own: the switch chooses a built-in one, so the theme goes */
+    if (typeof window.miniwinLeaveSiteTheme === 'function') window.miniwinLeaveSiteTheme();
     if (body.classList.contains('oldretro-mode')) {
       /* OldRetro -> Modern: keep OldRetro as the saved retro flavour */
       if (typeof window.miniwinExitOldRetro === 'function') window.miniwinExitOldRetro(true);

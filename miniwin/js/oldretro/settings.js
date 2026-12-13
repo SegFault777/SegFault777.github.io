@@ -3,6 +3,7 @@
    Depends on oldretro/shell.js and oldretro/settings-text.js. */
 (()=>{
   const MW=(window.MiniWin=window.MiniWin||{});
+  MW.siteTheme=MW.siteTheme||{themes:[],active:null};   /* the site's applied themes and the one on the page (bridge.js) */
   const body=document.body;
   const {reduceMotionNow,persistOldRetroDefault,enterOldRetro,exitOldRetro,SETTINGS_I18N}=MW.oldretro;
   let settingsMotionToggleEl=null,settingsMotionLabelEl=null,settingsMotionStateEl=null,biosMotionItemEl=null;
@@ -41,6 +42,7 @@
   /* the Layout dropdown shows the layout that is on screen right now */
   function currentLayout(){
     if(body.classList.contains('oldretro-mode'))return 'oldretro';
+    if(MW.siteTheme.active)return 'pg:'+MW.siteTheme.active;
     const look=MW.looks.lookOnScreen(body.classList);
     if(look)return look;
     return body.classList.contains('modern-mode')?'modern':'retro';
@@ -111,7 +113,20 @@
      System 6 ...) leaves OldRetro and forgets it as the saved retro flavour; a Modern look leaves OldRetro but keeps it
      saved, so the top toggle can return to OldRetro. Returns false when nothing changes. Used by the Layout menu and
      by the BIOS popup. */
+  /* the Layout list has the built-in layouts and the site's applied themes (value 'pg:<id>'). Choosing a theme shows it on
+     the page; choosing a built-in layout turns the theme off, as the header switch does. */
   function chooseLayout(val){
+    if(String(val).indexOf('pg:')===0)return chooseSiteTheme(String(val).slice(3));
+    const hadTheme=!!MW.siteTheme.active;
+    if(hadTheme&&typeof window.miniwinLeaveSiteTheme==='function')window.miniwinLeaveSiteTheme();
+    return chooseBuiltInLayout(val)||hadTheme;
+  }
+  function chooseSiteTheme(id){
+    if(!MW.siteTheme.themes.some(t=>t.id===id)||MW.siteTheme.active===id)return false;
+    if(typeof window.miniwinChooseSiteTheme==='function')window.miniwinChooseSiteTheme(id);
+    return true;
+  }
+  function chooseBuiltInLayout(val){
     const apply=window.miniwinApplyStyle;
     if(typeof apply!=='function')return false;
     const isOld=body.classList.contains('oldretro-mode');
@@ -136,6 +151,7 @@
     if(chooseLayout(val))syncSettingsToggle();
   }
   window.addEventListener('miniwin-style-change',()=>{syncSettingsToggle();syncGlassToggle();});
+  window.addEventListener('miniwin-site-theme-change',()=>{if(settingsLayoutSel){renderLayoutOptions();syncSettingsToggle();}});
 
   function renderSettingsText(){
     if(!settingsBuilt)return;
@@ -263,6 +279,21 @@
       MW.looks.ORDER.map(k=>MW.looks.entry(k)).filter(e=>e.side===side)
         .map(e=>'<option value="'+e.key+'">'+e.label+'</option>').join('')+
       '</optgroup>').join('');
+  }
+  /* the applied site themes (Theme Playground) follow the built-in groups, as one more group. Names come from the
+     user's theme, so the options are made with DOM calls, not with markup. */
+  function renderLayoutOptions(){
+    if(!settingsLayoutSel)return;
+    settingsLayoutSel.innerHTML=layoutOptgroups();
+    const themes=MW.siteTheme.themes||[];
+    if(!themes.length)return;
+    const group=document.createElement('optgroup');
+    group.label=settingsT().themeGroup||'Site themes';
+    themes.forEach(t=>{
+      const o=document.createElement('option');
+      o.value='pg:'+t.id;o.textContent=t.name;group.appendChild(o);
+    });
+    settingsLayoutSel.appendChild(group);
   }
 
   function setBiosHighlight(val){
@@ -491,7 +522,7 @@
     settingsLayoutSel=settingsOverlay.querySelector('#settingsLayoutSelect');
     const themeGuideBtn=settingsOverlay.querySelector('#themeGuideBtn');
     if(themeGuideBtn)themeGuideBtn.addEventListener('click',()=>{if(window.miniwinOpenThemeGuide)window.miniwinOpenThemeGuide(themeGuideBtn);});
-    settingsLayoutSel.innerHTML=layoutOptgroups();
+    renderLayoutOptions();
     const langSel=settingsOverlay.querySelector('#settingsLangSelect');
     langSel.innerHTML=(window.miniwinLanguages||[]).map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
     langSel.addEventListener('change',()=>{if(typeof window.setLanguage==='function')window.setLanguage(langSel.value)});

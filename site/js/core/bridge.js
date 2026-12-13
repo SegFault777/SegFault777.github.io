@@ -1,5 +1,6 @@
 /* Link to the MiniWin iframe: a queue that waits until MiniWin has loaded, the "ready" handshake, and the messages MiniWin
-   sends back (its html/body classes, its stylesheets, the Retro/Modern switch labels, "settings closed"). */
+   sends back (its html/body classes, its stylesheets, the Retro/Modern switch labels, "settings closed", a theme chosen
+   in its Layout menu). What the page sends MiniWin for the site theme is in site-theme.js (publish). */
 (function () {
   var Site = window.Site;
   var S = Site.state;
@@ -72,6 +73,8 @@
       Site.shell.settingsOpened();
     } else if (m.miniwin === "settingsClosed") {
       Site.shell.settingsClosed();
+    } else if (m.miniwin === "chooseSiteTheme") {
+      if (Site.siteTheme) Site.siteTheme.choose(m.id || null);   /* a theme's id, or null for a built-in layout */
     }
   }
 

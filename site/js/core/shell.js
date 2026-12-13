@@ -12,11 +12,12 @@
   /* the box that scrolls below the bars on each view (MiniWin scrolls inside its own frame, so it has none here) */
   var SCROLL_BOX = { home: "home", minidaw: "minidaw", themetest: "themeTest", utility: "utility", githubrandom: "githubRandom",
                      githubinspector: "githubInspector",
-                     hexviewer: "hexViewer" };
+                     hexviewer: "hexViewer", baseconverter: "baseConverter",
+                     themeplayground: "themePlayground", minitranslator: "miniTranslator", miniai: "miniAi" };
 
   function current() {
     return S.miniwinOpen ? "miniwin" : S.minidawOpen ? "minidaw" : S.themeTestOpen ? "themetest" :
-           S.githubRandomOpen ? "githubrandom" : S.githubInspectorOpen ? "githubinspector" : S.hexViewerOpen ? "hexviewer" : S.utilityOpen ? "utility" : "home";
+           S.githubRandomOpen ? "githubrandom" : S.githubInspectorOpen ? "githubinspector" : S.hexViewerOpen ? "hexviewer" : S.baseConverterOpen ? "baseconverter" : S.themePlaygroundOpen ? "themeplayground" : S.miniTranslatorOpen ? "minitranslator" : S.miniAiOpen ? "miniai" : S.utilityOpen ? "utility" : "home";
   }
 
   /* the element that scrolls on the view on screen (null on MiniWin) */
@@ -49,13 +50,17 @@
     S.githubRandomOpen = name === "githubrandom";
     S.githubInspectorOpen = name === "githubinspector";
     S.hexViewerOpen = name === "hexviewer";
+    S.baseConverterOpen = name === "baseconverter";
+    S.themePlaygroundOpen = name === "themeplayground";
+    S.miniTranslatorOpen = name === "minitranslator";
+    S.miniAiOpen = name === "miniai";
     if (S.minidawOpen && window.miniwinMdSync) requestAnimationFrame(window.miniwinMdSync);
     layer.classList.toggle("open", !!S.miniwinOpen);
     /* the settings window, if open, goes back into the frame on MiniWin; on any other view the layer shows it */
     if (S.miniwinOpen) Site.bridge.send({ miniwin: "clearSettingsOnly" });
     syncSettings();
     if (S.settingsOpen && !S.miniwinOpen) Site.bridge.send({ miniwin: "openSettings", onlySettings: true });
-    var navName = name === "githubrandom" || name === "githubinspector" || name === "hexviewer" ? "utility" : name;   /* the GitHub pages belong to the Utility tab */
+    var navName = name === "githubrandom" || name === "githubinspector" || name === "hexviewer" || name === "baseconverter" || name === "themeplayground" || name === "minitranslator" || name === "miniai" ? "utility" : name;   /* the utility pages belong to the Utility tab */
     navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-view") === navName); });
     syncClasses();
   }

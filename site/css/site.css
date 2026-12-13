@@ -50,9 +50,9 @@
 
   /* Utility view and GitHub Random Pages (index.html). The grid and its cards are the 02 grid of the MiniWin page
      (.grid > .panel.card with a badge, a title and text), so the look rules of each layout apply to them unchanged. */
-  #utility, #githubRandom, #githubInspector, #hexViewer { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
-  #utility section, #githubRandom section, #githubInspector section, #hexViewer section { min-height:0; padding:0; }
-  #utility .hero, #githubRandom .hero, #githubInspector .hero, #hexViewer .hero { padding:8px 0 16px; }
+  #utility, #githubRandom, #githubInspector, #hexViewer, #baseConverter, #themePlayground, #miniTranslator, #miniAi { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
+  #utility section, #githubRandom section, #githubInspector section, #hexViewer section, #baseConverter section, #themePlayground section, #miniTranslator section, #miniAi section { min-height:0; padding:0; }
+  #utility .hero, #githubRandom .hero, #githubInspector .hero, #hexViewer .hero, #baseConverter .hero, #themePlayground .hero, #miniTranslator .hero, #miniAi .hero { padding:8px 0 16px; }
   /* the card is the 02 card itself; its title link covers the whole card (stretched link), so the card keeps its look */
   #utility .ut-card { position:relative; cursor:pointer; }
   #utility .ut-link { color:inherit; text-decoration:none; }
@@ -179,3 +179,204 @@
   .hv-table th, .hv-table td { border:1px solid rgba(128,128,128,.3); padding:5px 8px; text-align:left; white-space:nowrap; }
   .hv-table .hv-dim { opacity:.5; }
   .hv-mbr { display:flex; flex-direction:column; gap:12px; min-width:0; }
+
+  /* Utility search: the box above the tool cards. A card that does not match is taken out of the grid (ut-hidden). */
+  #utility .ut-search { display:flex; flex-direction:column; gap:6px; max-width:420px; margin:0 0 22px; }
+  #utility .ut-search-label { font-size:.9rem; opacity:.8; }
+  #utility .ut-card.ut-hidden { display:none; }
+  #utility .ut-empty { margin:0 0 18px; }
+  #utility .ut-empty[hidden] { display:none; }
+
+  /* Base Converter (index.html, #baseConverter). The input row uses the gr-* look; the results are rows and small cards.
+     Every rule starts with #baseConverter, so the rules of the themes for buttons and headings do not reach them. */
+  #baseConverter .bc-panel { display:flex; flex-direction:column; gap:16px; min-width:0; overflow:hidden; }
+  #baseConverter .bc-mode { flex:0 1 240px; }
+  #baseConverter .bc-mode label { font-size:.9rem; opacity:.8; }
+  #baseConverter .bc-mode select { display:block; box-sizing:border-box; width:100%; font:inherit; padding:9px 10px; border-radius:6px;
+    border:1px solid rgba(128,128,128,.5); background:transparent; color:inherit; }
+  #baseConverter .bc-examples { display:flex; flex-wrap:wrap; align-items:center; gap:8px; font-size:.9rem; }
+  #baseConverter .bc-examples > span { opacity:.8; margin-right:4px; }
+  #baseConverter .bc-examples .btn { font-family:ui-monospace, Menlo, Consolas, "Courier New", monospace; font-size:.85rem; }
+  #baseConverter .bc-msg { margin:0; min-height:1.2em; font-size:.9rem; opacity:.85; overflow-wrap:anywhere; }
+  #baseConverter .bc-msg:empty { display:none; }
+  #baseConverter .bc-msg.bc-error { color:#c62828; opacity:1; }
+  #baseConverter .bc-out { display:flex; flex-direction:column; gap:14px; min-width:0; }
+  #baseConverter .bc-out:empty { display:none; }
+  #baseConverter .bc-out .ri-h { margin:6px 0 0; }
+  #baseConverter .bc-out > .gr-note { margin:0; }
+  #baseConverter .bc-rows { display:flex; flex-direction:column; min-width:0; border-top:1px solid rgba(128,128,128,.35); }
+  #baseConverter .bc-row { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; min-width:0; padding:6px 0;
+    border-bottom:1px dashed rgba(128,128,128,.3); }
+  #baseConverter .bc-label { flex:0 0 9.5em; min-width:0; font-size:.9rem; opacity:.75; }
+  #baseConverter .bc-val { flex:1 1 10em; min-width:0; max-width:100%; margin:0; padding:2px 0; border:0; border-radius:4px;
+    background:transparent; color:inherit; font-family:ui-monospace, Menlo, Consolas, "Courier New", monospace; font-size:.95rem;
+    line-height:1.5; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+  #baseConverter .bc-val:hover { background:rgba(128,128,128,.16); }
+  #baseConverter .bc-val:focus-visible { outline:2px solid currentColor; outline-offset:1px; }
+  #baseConverter .bc-none { flex:1 1 10em; min-width:0; opacity:.6; overflow-wrap:anywhere; }
+  #baseConverter .bc-sub { font-size:.85rem; opacity:.7; }
+  #baseConverter .bc-cards { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; min-width:0; }
+  #baseConverter .bc-card { display:flex; flex-direction:column; gap:2px; min-width:0; padding:12px 14px; border-radius:8px;
+    border:1px solid rgba(128,128,128,.35); }
+  #baseConverter .bc-card-title { margin:0 0 4px; font-size:1.05rem; font-weight:700; }
+  #baseConverter .bc-card .bc-row { padding:5px 0; }
+  /* inside a card the label sits above its value, so long binary strings and the two's complement keep their width */
+  #baseConverter .bc-card .bc-row { flex-direction:column; align-items:stretch; gap:0; }
+  #baseConverter .bc-card .bc-label { flex:0 0 auto; }
+  #baseConverter .bc-card .bc-val, #baseConverter .bc-card .bc-none { flex:0 0 auto; }
+  #baseConverter .bc-flag { margin:0 0 6px; font-size:.85rem; line-height:1.45; padding-left:8px; border-left:3px solid rgba(128,128,128,.6);
+    overflow-wrap:anywhere; }
+
+  /* Theme Playground (index.html, #themePlayground). Every rule starts with #themePlayground, so the rules of the themes
+     for buttons and headings do not reach it. A site theme may still restyle it, as it restyles the rest of the site. */
+  #themePlayground [hidden] { display:none !important; }
+  #themePlayground .tp-msg { margin:0 0 12px; min-height:1.2em; font-size:.9rem; opacity:.85; overflow-wrap:anywhere; }
+  #themePlayground .tp-msg:empty { display:none; }
+  #themePlayground .tp-msg.tp-error { color:#c62828; opacity:1; }
+  #themePlayground .tp-wrap { display:grid; grid-template-columns:minmax(200px, 250px) minmax(0, 1fr); gap:16px; align-items:start; }
+  @media (max-width:760px) { #themePlayground .tp-wrap { grid-template-columns:minmax(0, 1fr); } }
+  #themePlayground .tp-panel { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  #themePlayground .tp-drop-on { outline:2px dashed currentColor; outline-offset:-6px; }
+  #themePlayground .tp-toolbar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  #themePlayground .tp-list, #themePlayground .tp-files { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; min-width:0; }
+  #themePlayground .tp-item, #themePlayground .tp-file { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:4px 8px; min-width:0; padding:6px 8px; border-radius:6px; border:1px solid rgba(128,128,128,.3); }
+  #themePlayground .tp-list > li.tp-on, #themePlayground .tp-files > li.tp-on { border-color:currentColor; box-shadow:inset 0 0 0 1px currentColor; }
+  #themePlayground .tp-pick { flex:1 1 auto; min-width:0; padding:2px 0; border:0; background:transparent; color:inherit; font:inherit;
+    text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+  #themePlayground .tp-pick:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  #themePlayground .tp-tags, #themePlayground .tp-head-tags { display:flex; flex-wrap:wrap; gap:4px; justify-content:flex-end; }
+  #themePlayground .tp-tag { font-size:.75rem; padding:1px 8px; border-radius:999px; border:1px solid rgba(128,128,128,.5); white-space:nowrap; }
+  #themePlayground .tp-tag-on { font-weight:700; }
+  #themePlayground .tp-editor-head { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; }
+  #themePlayground .tp-field { display:flex; flex-direction:column; gap:6px; flex:1 1 220px; min-width:0; font-size:.9rem; }
+  #themePlayground .tp-field > span { opacity:.8; }
+  #themePlayground .tp-banner { display:flex; flex-direction:column; gap:8px; padding:12px 14px; min-width:0; border-radius:8px;
+    border:1px solid rgba(128,128,128,.5); }
+  #themePlayground .tp-banner p { margin:0; }
+  #themePlayground .tp-body { display:grid; grid-template-columns:minmax(160px, 200px) minmax(0, 1fr); gap:14px; align-items:start; min-width:0; }
+  @media (max-width:640px) { #themePlayground .tp-body { grid-template-columns:minmax(0, 1fr); } }
+  #themePlayground .tp-col { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  #themePlayground .tp-col > h3 { margin:0; }
+  #themePlayground .tp-code { display:block; width:100%; box-sizing:border-box; min-height:340px; resize:vertical; margin:0;
+    padding:10px 12px; border-radius:6px; border:1px solid rgba(128,128,128,.5); background:transparent; color:inherit;
+    font-family:ui-monospace, Menlo, Consolas, "Courier New", monospace; font-size:.9rem; line-height:1.5; tab-size:2;
+    white-space:pre; overflow:auto; }
+  #themePlayground .tp-code:focus { outline:2px solid currentColor; outline-offset:1px; }
+  #themePlayground .tp-binary .gr-note { margin:0; }
+  #themePlayground .tp-binary img { display:block; max-width:100%; max-height:260px; margin-top:8px; }
+
+  /* Mini Translator (index.html, #miniTranslator). Every rule starts with #miniTranslator, so the rules of the themes for
+     buttons and headings do not reach it. The boxes take the text colour; the output box is tinted. */
+  #miniTranslator .mt-card { display:flex; flex-direction:column; gap:16px; min-width:0; overflow:hidden; }
+  #miniTranslator .mt-modes { display:flex; flex-wrap:wrap; gap:8px; }
+  #miniTranslator .mt-mode { display:inline-flex; align-items:center; font:inherit; font-size:.9rem; padding:6px 14px; border-radius:999px;
+    border:1px solid rgba(128,128,128,.45); background:transparent; color:inherit; cursor:pointer; }
+  #miniTranslator .mt-mode.is-on { background:rgba(66,133,244,.2); border-color:rgba(66,133,244,.6); }
+  #miniTranslator .mt-mode:disabled { opacity:.45; cursor:default; }
+  #miniTranslator .mt-langs { display:grid; grid-template-columns:minmax(0, 1.2fr) auto minmax(0, 1fr); gap:8px; align-items:center; }
+  #miniTranslator .mt-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:2px; min-width:0; }
+  #miniTranslator .mt-tab { font:inherit; font-size:.85rem; padding:8px 7px 6px; border:0; border-bottom:2px solid transparent;
+    background:transparent; color:inherit; opacity:.7; cursor:pointer; }
+  #miniTranslator .mt-tab.is-on { opacity:1; border-bottom-color:#4285f4; color:#4285f4; }
+  #miniTranslator .mt-more { flex:0 1 auto; width:auto; max-width:5.5em; font:inherit; font-size:.85rem; padding:6px 2px; border:0; background:transparent; color:inherit; opacity:.8; cursor:pointer; }
+  #miniTranslator .mt-swap { display:grid; place-items:center; width:36px; height:36px; border-radius:50%; border:0; background:transparent; color:inherit; cursor:pointer; }
+  #miniTranslator .mt-swap:hover, #miniTranslator .mt-swap:focus-visible { background:rgba(128,128,128,.18); }
+  #miniTranslator .mt-boxes { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; min-width:0; }
+  #miniTranslator .mt-box { display:flex; flex-direction:column; min-width:0; min-height:220px; border:1px solid rgba(128,128,128,.4); border-radius:10px; overflow:hidden; }
+  #miniTranslator .mt-out { background:rgba(128,128,128,.12); }
+  #miniTranslator .mt-in textarea { flex:1 1 auto; box-sizing:border-box; width:100%; min-height:160px; resize:vertical; font:inherit; font-size:1.15rem; line-height:1.5;
+    padding:14px 16px; border:0; background:transparent; color:inherit; outline:none; }
+  #miniTranslator .mt-in textarea:focus-visible { box-shadow:inset 0 0 0 2px rgba(66,133,244,.6); }
+  #miniTranslator .mt-result { flex:1 1 auto; min-height:160px; padding:14px 16px; font-size:1.15rem; line-height:1.5; white-space:pre-wrap; overflow-wrap:anywhere; }
+  #miniTranslator .mt-result:empty::before { content:attr(data-ph); opacity:.5; }
+  #miniTranslator .mt-foot { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:6px 10px; min-height:44px; font-size:.85rem; }
+  #miniTranslator .mt-foot-btns { display:flex; gap:6px; margin-left:auto; }
+  #miniTranslator .mt-foot .btn { font-size:.85rem; padding:4px 10px; }
+  #miniTranslator .mt-foot .btn.is-on { font-weight:700; }
+  #miniTranslator .mt-count.mt-over { color:#c62828; opacity:1; }
+  #miniTranslator .mt-route { opacity:.7; }
+  #miniTranslator .mt-msg { margin:0; min-height:1.2em; font-size:.9rem; opacity:.85; overflow-wrap:anywhere; }
+  #miniTranslator .mt-msg:empty { display:none; }
+  #miniTranslator .mt-msg.mt-error { color:#c62828; opacity:1; }
+  #miniTranslator .mt-actions { display:flex; justify-content:center; gap:32px; padding-top:4px; }
+  #miniTranslator .mt-action { display:flex; flex-direction:column; align-items:center; gap:8px; font-size:.85rem; }
+  #miniTranslator .mt-round { display:grid; place-items:center; width:56px; height:56px; border-radius:50%; border:1px solid rgba(128,128,128,.45);
+    background:transparent; color:inherit; cursor:pointer; }
+  #miniTranslator .mt-round.is-on { background:rgba(66,133,244,.2); border-color:rgba(66,133,244,.6); }
+  #miniTranslator .mt-list { display:flex; flex-direction:column; gap:10px; min-width:0; padding-top:14px; border-top:1px solid rgba(128,128,128,.35); }
+  #miniTranslator .mt-list[hidden] { display:none; }
+  #miniTranslator .mt-list-title { margin:0; font-size:1rem; }
+  #miniTranslator .mt-items { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; min-width:0; }
+  #miniTranslator .mt-item { display:flex; align-items:stretch; gap:6px; border-bottom:1px solid rgba(128,128,128,.2); min-width:0; }
+  #miniTranslator .mt-item-main { flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; padding:10px 6px; text-align:left;
+    font:inherit; background:transparent; border:0; color:inherit; cursor:pointer; }
+  #miniTranslator .mt-item-main:hover, #miniTranslator .mt-item-main:focus-visible { background:rgba(128,128,128,.14); }
+  #miniTranslator .mt-item-text, #miniTranslator .mt-item-out { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  #miniTranslator .mt-item-out { opacity:.8; font-size:.95rem; }
+  #miniTranslator .mt-item-langs { font-size:.8rem; opacity:.6; }
+  #miniTranslator .mt-item-x { flex:0 0 auto; width:32px; border:0; background:transparent; color:inherit; opacity:.6; font-size:1.2rem; cursor:pointer; }
+  #miniTranslator .mt-item-x:hover { opacity:1; }
+  #miniTranslator .mt-list-clear { align-self:flex-start; }
+  @media (max-width:640px) {
+    #miniTranslator .mt-langs { grid-template-columns:minmax(0, 1fr); }
+    #miniTranslator .mt-swap { justify-self:center; transform:rotate(90deg); }
+  }
+
+  /* Mini AI (index.html, #miniAi). Every rule starts with #miniAi, so the rules of the themes for buttons and headings do
+     not reach it. The chat and the settings are two panels; on a phone the settings come after the chat. */
+  #miniAi .ma-wrap { display:grid; grid-template-columns:minmax(0, 1fr) 280px; gap:16px; align-items:start; min-width:0; }
+  @media (max-width:760px) { #miniAi .ma-wrap { grid-template-columns:minmax(0, 1fr); } }
+  #miniAi .ma-chat { display:flex; flex-direction:column; gap:12px; min-width:0; overflow:hidden; }
+  #miniAi .ma-chat-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  #miniAi .ma-model-label { font-size:.9rem; opacity:.8; overflow-wrap:anywhere; }
+  #miniAi .ma-log { display:flex; flex-direction:column; gap:14px; min-height:260px; max-height:58vh; overflow-y:auto; padding:4px 2px; min-width:0; }
+  #miniAi .ma-empty { margin:auto; text-align:center; font-size:.95rem; opacity:.6; }
+  #miniAi .ma-empty[hidden] { display:none; }
+  #miniAi .ma-row { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  #miniAi .ma-who { font-size:.8rem; opacity:.65; }
+  #miniAi .ma-user { align-items:flex-end; }
+  #miniAi .ma-user .ma-bubble { background:rgba(66,133,244,.14); }
+  #miniAi .ma-bubble { max-width:100%; min-width:0; padding:10px 12px; border-radius:10px; border:1px solid rgba(128,128,128,.3); }
+  #miniAi .ma-text { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.55; }
+  #miniAi .ma-think { margin:0 0 8px; font-size:.85rem; opacity:.85; }
+  #miniAi .ma-think summary { cursor:pointer; }
+  #miniAi .ma-think-text { margin:6px 0 0; white-space:pre-wrap; overflow-wrap:anywhere; font:inherit; font-size:.85rem; opacity:.8; }
+  #miniAi .ma-usage-row { margin-top:8px; font-size:.8rem; opacity:.65; font-variant-numeric:tabular-nums; }
+  #miniAi .ma-waiting { font-size:.9rem; opacity:.6; }
+  #miniAi .ma-note { margin:0; font-size:.85rem; opacity:.75; }
+  #miniAi .ma-warn { color:#b26a00; opacity:1; }
+  #miniAi .ma-composer { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  #miniAi .ma-composer textarea { box-sizing:border-box; width:100%; min-height:88px; resize:vertical; font:inherit; font-size:1rem; line-height:1.5;
+    padding:12px 14px; border-radius:10px; border:1px solid rgba(128,128,128,.45); background:transparent; color:inherit; }
+  #miniAi .ma-composer textarea:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+  #miniAi .ma-composer-bar { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+  #miniAi .ma-estimate { font-size:.85rem; opacity:.7; }
+  #miniAi .ma-composer-btns { display:flex; gap:8px; margin-left:auto; }
+  #miniAi .ma-run:disabled { opacity:.5; cursor:default; }
+  #miniAi .ma-msg { margin:0; min-height:1.2em; font-size:.9rem; opacity:.85; overflow-wrap:anywhere; }
+  #miniAi .ma-msg:empty { display:none; }
+  #miniAi .ma-msg.ma-error { color:#c62828; opacity:1; }
+  #miniAi .ma-settings { display:flex; flex-direction:column; gap:12px; min-width:0; }
+  #miniAi .ma-settings-title { margin:0; font-size:1.05rem; }
+  #miniAi .ma-field { display:flex; flex-direction:column; gap:5px; min-width:0; font-size:.88rem; }
+  #miniAi .ma-field > span:first-child { opacity:.8; }
+  #miniAi .ma-field input[type="text"], #miniAi .ma-field input[type="password"], #miniAi .ma-field input[type="number"],
+  #miniAi .ma-field select, #miniAi .ma-field textarea { box-sizing:border-box; width:100%; min-width:0; font:inherit; font-size:.9rem; padding:7px 9px;
+    border-radius:6px; border:1px solid rgba(128,128,128,.45); background:transparent; color:inherit; }
+  #miniAi .ma-field textarea { resize:vertical; }
+  #miniAi .ma-key-row { display:flex; gap:6px; align-items:center; min-width:0; }
+  #miniAi .ma-key-row input { flex:1 1 auto; min-width:0; }
+  #miniAi .ma-key-row .btn { flex:0 0 auto; font-size:.8rem; padding:4px 8px; }
+  #miniAi .ma-range-row { display:flex; align-items:center; gap:8px; }
+  #miniAi .ma-range-row input { flex:1 1 auto; min-width:0; }
+  #miniAi .ma-range-row output { min-width:2.2em; text-align:right; font-variant-numeric:tabular-nums; }
+  #miniAi .ma-adv { font-size:.88rem; }
+  #miniAi .ma-adv summary { cursor:pointer; opacity:.85; padding:4px 0; }
+  #miniAi .ma-adv .ma-field { margin-top:8px; }
+  #miniAi .ma-usage { border-top:1px solid rgba(128,128,128,.35); padding-top:12px; }
+  #miniAi .ma-usage-title { margin:0 0 8px; font-size:.95rem; }
+  #miniAi .ma-usage-list { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin:0; font-size:.88rem; font-variant-numeric:tabular-nums; }
+  #miniAi .ma-usage-list dt { opacity:.7; }
+  #miniAi .ma-usage-list dd { margin:0; text-align:right; }
+  #miniAi [hidden] { display:none !important; }   /* the buttons' own display rule would win over the hidden attribute */

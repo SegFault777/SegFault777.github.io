@@ -2,6 +2,9 @@
    Stylesheets marked data-no-forward (page-only styles) are not sent to the parent.
    Messages only: no page reads the other's document, so it also works when the site is opened from a file. */
 (function () {
+  var MW = (window.MiniWin = window.MiniWin || {});
+  /* the site's themes, as the main page sends them: the applied themes (for the Layout menu) and the one on the page */
+  MW.siteTheme = MW.siteTheme || { themes: [], active: null };
   if (window.parent === window) return;               /* MiniWin opened on its own: nothing to do */
   var parentWin = window.parent;
   var SETTINGS_ONLY = "ms-settings-only";
@@ -55,6 +58,33 @@
     parentWin.postMessage({ miniwin: "settingsOpened" }, "*");
   }
 
+  /* The site's theme (Theme Playground): its CSS is put in this document after MiniWin's own styles, so it styles MiniWin
+     too; its list of applied themes goes to the Layout menu (settings.js), which listens for the change event. */
+  function applySiteTheme(data) {
+    var st = MW.siteTheme;
+    st.themes = Array.isArray(data.themes) ? data.themes : [];
+    st.active = data.active || null;
+    document.querySelectorAll('style[data-site-theme]').forEach(function (n) { n.parentNode.removeChild(n); });
+    (Array.isArray(data.sheets) ? data.sheets : []).forEach(function (s) {
+      var style = document.createElement("style");
+      style.setAttribute("data-site-theme", String(s.path || ""));
+      style.textContent = String(s.css || "");
+      document.head.appendChild(style);
+    });
+    window.dispatchEvent(new CustomEvent("miniwin-site-theme-change"));
+  }
+
+  /* the Layout menu chose a theme (its id), or a built-in layout (leave): the page does the change and tells this frame back */
+  window.miniwinChooseSiteTheme = function (id) {
+    MW.siteTheme.active = id;
+    window.dispatchEvent(new CustomEvent("miniwin-site-theme-change"));
+    parentWin.postMessage({ miniwin: "chooseSiteTheme", id: id }, "*");
+  };
+  window.miniwinLeaveSiteTheme = function () {
+    if (!MW.siteTheme.active) return;
+    window.miniwinChooseSiteTheme(null);
+  };
+
   window.addEventListener("miniwin-style-change", sendState);
 
   /* Any change of MiniWin's own html/body classes (OldRetro on or off, reduce-motion, ...) is sent to the main page too. */
@@ -79,5 +109,6 @@
     else if (m === "state") sendState();
     else if (m === "clearSettingsOnly") { document.documentElement.classList.remove(SETTINGS_ONLY); document.body.classList.remove(SETTINGS_ONLY); }
     else if (m === "exitOldRetro") { if (typeof window.miniwinExitOldRetro === "function") window.miniwinExitOldRetro(); }
+    else if (m === "siteTheme") applySiteTheme(e.data);
   });
 })();

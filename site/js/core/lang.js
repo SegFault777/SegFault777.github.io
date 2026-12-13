@@ -35,6 +35,11 @@
     Site.oldretroHome.discard();   /* rebuilt in the new language */
     Site.oldretroHome.sync();
     if (Site.minidawReveal) Site.minidawReveal.resplit();   /* translating rewrote the MiniDAW text */
+    if (Site.baseConverter) Site.baseConverter.refresh();   /* its output is built in code: written again */
+    if (Site.utilitySearch) Site.utilitySearch.refresh();   /* the no-match line */
+    if (Site.themePlayground) Site.themePlayground.refresh();   /* its lists and notes are built in code */
+    if (Site.miniTranslator) Site.miniTranslator.refresh();   /* its labels, list and messages are built in code */
+    if (Site.miniAi) Site.miniAi.refresh();   /* its chat, settings and messages are built in code */
     document.documentElement.lang = mainLang() === "ko-kp" ? "ko" : mainLang();
   }
 
