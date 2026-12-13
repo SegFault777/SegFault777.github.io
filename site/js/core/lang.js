@@ -26,6 +26,11 @@
       var v = d[key] != null ? d[key] : md[key];
       if (v != null) el.textContent = v;
     });
+    document.querySelectorAll("[data-tt-ph]").forEach(function (el) {
+      var key = el.getAttribute("data-tt-ph");
+      var v = d[key] != null ? d[key] : md[key];
+      if (v != null) el.setAttribute("placeholder", v);
+    });
     if (run) run.textContent = d.run;
     Site.oldretroHome.discard();   /* rebuilt in the new language */
     Site.oldretroHome.sync();

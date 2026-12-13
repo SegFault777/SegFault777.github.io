@@ -8,9 +8,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
-<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.11">
-<link rel="stylesheet" href="site/css/shell.css?v=1.11">
-<link rel="stylesheet" href="site/css/site.css?v=1.11">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.12">
+<link rel="stylesheet" href="site/css/shell.css?v=1.12">
+<link rel="stylesheet" href="site/css/site.css?v=1.12">
 </head>
 <body>
 <header class="top"><div class="wrap topbar">
@@ -20,6 +22,7 @@
     <a href="#miniwin" data-view="miniwin">MiniWin</a>
     <a href="#minidaw" data-view="minidaw" id="miniDawLink">MiniDAW</a>
     <a href="#themetest" data-view="themetest" id="themeTestLink" data-tt="navTheme">Theme Test</a>
+    <a href="#utility" data-view="utility" data-tt="navUtility">Utility</a>
     <a class="gh-link" href="https://github.com/SegFault777" target="_blank" rel="noopener">GitHub</a>
   </nav>
   <div id="mainStyleSwitch"></div>
@@ -201,26 +204,74 @@
   </div></section>
 </main>
 
+<main id="utility">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="utTag">UTILITY</span>
+    <h1 data-tt="utTitle">Utility</h1>
+    <p data-tt="utIntro">Small tools that run in the browser.</p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="grid">
+      <article class="panel card ut-card">
+        <span class="badge">GITHUB</span>
+        <h3><a class="ut-link" href="#githubrandom" data-view="githubrandom" data-tt="grCardTitle">GitHub Random Pages</a></h3>
+        <p data-tt="grCardDesc">Retrieves a random GitHub page link.</p>
+      </article>
+    </div>
+  </div></section>
+</main>
+
+<main id="githubRandom">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="grTag">UTILITY / GITHUB RANDOM PAGES</span>
+    <h1 data-tt="grTitle">GitHub Random Pages</h1>
+    <p data-tt="grIntro">Retrieves a random GitHub page link.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="grBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="panel card gr-panel">
+      <div class="gr-fields">
+        <div class="gr-field">
+          <span id="grTopicLabel" data-tt="grTopicLabel">Topic (optional)</span>
+          <div id="grTopicBox" class="gr-chipbox">
+            <input id="grTopic" type="text" autocomplete="off" aria-labelledby="grTopicLabel" data-tt-ph="grTopicPh" placeholder="e.g. machine-learning">
+          </div>
+        </div>
+        <div class="gr-field">
+          <span id="grLangLabel" data-tt="grLangLabel">Language (optional)</span>
+          <div id="grLangBox" class="gr-chipbox">
+            <input id="grLang" type="text" autocomplete="off" list="grLangList" aria-labelledby="grLangLabel" data-tt-ph="grLangPh" placeholder="e.g. JavaScript">
+          </div>
+        </div>
+        <button id="grGo" class="btn primary" type="button" data-tt="grGet">Get link</button>
+      </div>
+      <datalist id="grLangList"></datalist>
+      <div id="grResult" aria-live="polite"></div>
+    </div>
+  </div></section>
+</main>
+
 <div id="miniwinView">
   <iframe id="miniwinFrame" title="MiniWin" src="miniwin/index.html"></iframe>
 </div>
 
 <!-- Home page scripts (classic, in this order): shared state and texts, then the modules, then main.js starts them. -->
-<script src="site/js/core/state.js?v=1.11"></script>
-<script src="site/js/core/shell.js?v=1.11"></script>
-<script src="site/js/data/main-i18n.js?v=1.11"></script>
-<script src="site/js/data/minidaw-i18n.js?v=1.11"></script>
-<script src="site/js/core/theme-sync.js?v=1.11"></script>
-<script src="site/js/views/oldretro-home.js?v=1.11"></script>
-<script src="site/js/core/bridge.js?v=1.11"></script>
-<script src="site/js/core/router.js?v=1.11"></script>
-<script src="site/js/core/lang.js?v=1.11"></script>
-<script src="site/js/core/mobile-nav.js?v=1.11"></script>
-<script src="site/js/core/settings-gear.js?v=1.11"></script>
-<script src="miniwin/js/ui/char-split.js?v=1.11"></script>
-<script src="site/js/views/minidaw-reveal.js?v=1.11"></script>
-<script src="site/js/main.js?v=1.11"></script>
-<script src="site/js/views/logo-ink.js?v=1.11"></script>
-<script src="site/js/views/minidaw-bar.js?v=1.11"></script>
+<script src="site/js/core/state.js?v=1.12"></script>
+<script src="site/js/core/shell.js?v=1.12"></script>
+<script src="site/js/data/main-i18n.js?v=1.12"></script>
+<script src="site/js/data/minidaw-i18n.js?v=1.12"></script>
+<script src="site/js/core/theme-sync.js?v=1.12"></script>
+<script src="site/js/views/oldretro-home.js?v=1.12"></script>
+<script src="site/js/core/bridge.js?v=1.12"></script>
+<script src="site/js/core/router.js?v=1.12"></script>
+<script src="site/js/core/lang.js?v=1.12"></script>
+<script src="site/js/core/mobile-nav.js?v=1.12"></script>
+<script src="site/js/core/settings-gear.js?v=1.12"></script>
+<script src="miniwin/js/ui/char-split.js?v=1.12"></script>
+<script src="site/js/views/minidaw-reveal.js?v=1.12"></script>
+<script src="site/js/views/github-random.js?v=1.12"></script>
+<script src="site/js/main.js?v=1.12"></script>
+<script src="site/js/views/logo-ink.js?v=1.12"></script>
+<script src="site/js/views/minidaw-bar.js?v=1.12"></script>
 </body>
 </html>

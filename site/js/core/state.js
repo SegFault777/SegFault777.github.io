@@ -3,5 +3,6 @@
 (function () {
   var Site = (window.Site = window.Site || {});
   Site.data = Site.data || {};
-  Site.state = { miniwinOpen: false, themeTestOpen: false, minidawOpen: false, settingsOpen: false };
+  Site.state = { miniwinOpen: false, themeTestOpen: false, minidawOpen: false, utilityOpen: false, githubRandomOpen: false,
+                 settingsOpen: false };
 })();

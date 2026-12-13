@@ -16,12 +16,12 @@ html body.modern-mode.modern-aqua-yosemite-mode{
   background-attachment:fixed;
 }
 /* the terrain wallpapers: one per macOS release, chosen by the theme script (body.wp-*) */
-html body.modern-mode.modern-aqua-yosemite-mode.wp-yosemite{--my-wallpaper:url("../../assets/wallpapers/yosemite.jpg")}
-html body.modern-mode.modern-aqua-yosemite-mode.wp-elcapitan{--my-wallpaper:url("../../assets/wallpapers/elcapitan.jpg")}
-html body.modern-mode.modern-aqua-yosemite-mode.wp-sierra{--my-wallpaper:url("../../assets/wallpapers/sierra.jpg")}
-html body.modern-mode.modern-aqua-yosemite-mode.wp-highsierra{--my-wallpaper:url("../../assets/wallpapers/highsierra.jpg")}
-html body.modern-mode.modern-aqua-yosemite-mode.wp-mojave{--my-wallpaper:url("../../assets/wallpapers/mojave.jpg")}
-html body.modern-mode.modern-aqua-yosemite-mode.wp-catalina{--my-wallpaper:url("../../assets/wallpapers/catalina.jpg")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-yosemite{--my-wallpaper:url("../../assets/wallpapers/yosemite.webp")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-elcapitan{--my-wallpaper:url("../../assets/wallpapers/elcapitan.webp")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-sierra{--my-wallpaper:url("../../assets/wallpapers/sierra.webp")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-highsierra{--my-wallpaper:url("../../assets/wallpapers/highsierra.webp")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-mojave{--my-wallpaper:url("../../assets/wallpapers/mojave.webp")}
+html body.modern-mode.modern-aqua-yosemite-mode.wp-catalina{--my-wallpaper:url("../../assets/wallpapers/catalina.webp")}
 /* a thinner system face (Helvetica Neue Light for text, Medium for headings), not the site's body face */
 html body.modern-mode.modern-aqua-yosemite-mode *{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif !important;font-weight:300 !important}
 html body.modern-mode.modern-aqua-yosemite-mode pre,

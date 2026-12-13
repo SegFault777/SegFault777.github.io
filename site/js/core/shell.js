@@ -1,5 +1,5 @@
 /* The page shell: the one module that decides what the home page shows. It switches the views (Home, MiniWin, MiniDAW,
-   Theme Test), owns the settings window and the bars' height, and knows which box scrolls on the view on screen.
+   Theme Test, Utility, GitHub Random Pages), owns the settings window and the bars' height, and knows which box scrolls on the view on screen.
    The settings window stays open across views: over MiniWin it is drawn in the frame, over any other view in the
    settings layer, which starts under the header. There is no Home button: the Home link in the nav is the way back.
    Styles: css/shell.css. Other scripts call this module; they do not switch views themselves. */
@@ -10,10 +10,11 @@
   var header = document.querySelector("body > header.top");
   var navLinks = document.querySelectorAll("nav.nav a[data-view]");
   /* the box that scrolls below the bars on each view (MiniWin scrolls inside its own frame, so it has none here) */
-  var SCROLL_BOX = { home: "home", minidaw: "minidaw", themetest: "themeTest" };
+  var SCROLL_BOX = { home: "home", minidaw: "minidaw", themetest: "themeTest", utility: "utility", githubrandom: "githubRandom" };
 
   function current() {
-    return S.miniwinOpen ? "miniwin" : S.minidawOpen ? "minidaw" : S.themeTestOpen ? "themetest" : "home";
+    return S.miniwinOpen ? "miniwin" : S.minidawOpen ? "minidaw" : S.themeTestOpen ? "themetest" :
+           S.githubRandomOpen ? "githubrandom" : S.utilityOpen ? "utility" : "home";
   }
 
   /* the element that scrolls on the view on screen (null on MiniWin) */
@@ -42,13 +43,16 @@
     S.miniwinOpen = name === "miniwin";
     S.themeTestOpen = name === "themetest";
     S.minidawOpen = name === "minidaw";
+    S.utilityOpen = name === "utility";
+    S.githubRandomOpen = name === "githubrandom";
     if (S.minidawOpen && window.miniwinMdSync) requestAnimationFrame(window.miniwinMdSync);
     layer.classList.toggle("open", !!S.miniwinOpen);
     /* the settings window, if open, goes back into the frame on MiniWin; on any other view the layer shows it */
     if (S.miniwinOpen) Site.bridge.send({ miniwin: "clearSettingsOnly" });
     syncSettings();
     if (S.settingsOpen && !S.miniwinOpen) Site.bridge.send({ miniwin: "openSettings", onlySettings: true });
-    navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-view") === name); });
+    var navName = name === "githubrandom" ? "utility" : name;   /* the GitHub page belongs to the Utility tab */
+    navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("data-view") === navName); });
     syncClasses();
   }
 

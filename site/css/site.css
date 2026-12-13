@@ -47,3 +47,48 @@
   header a.logo.logo-mark .logo-img{display:none;height:var(--logo-h,26px);width:auto;max-width:none}
   header a.logo.logo-mark[data-ink="black"] .logo-img-black,header a.logo.logo-mark[data-ink="white"] .logo-img-white{display:block}
   header a.logo.logo-mark:hover .logo-img,header a.logo.logo-mark:focus-visible .logo-img{opacity:.8}
+
+  /* Utility view and GitHub Random Pages (index.html). The grid and its cards are the 02 grid of the MiniWin page
+     (.grid > .panel.card with a badge, a title and text), so the look rules of each layout apply to them unchanged. */
+  #utility, #githubRandom { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
+  #utility section, #githubRandom section { min-height:0; padding:0; }
+  #utility .hero, #githubRandom .hero { padding:8px 0 16px; }
+  /* the card is the 02 card itself; its title link covers the whole card (stretched link), so the card keeps its look */
+  #utility .ut-card { position:relative; cursor:pointer; }
+  #utility .ut-link { color:inherit; text-decoration:none; }
+  #utility .ut-link::after { content:""; position:absolute; inset:0; }
+  #utility .ut-card:hover .ut-link, #utility .ut-link:focus-visible { text-decoration:underline; }
+  #utility .ut-card:focus-within { outline:2px solid currentColor; outline-offset:3px; }
+  #utility .ut-link:focus { outline:none; }
+  /* the long frame: the fields and the result sit inside one panel as wide as the content column */
+  .gr-panel { display:flex; flex-direction:column; gap:16px; width:100%; min-width:0; box-sizing:border-box; overflow:hidden; }
+  .gr-fields { display:flex; flex-wrap:wrap; gap:12px; align-items:flex-end; min-width:0; }
+  .gr-fields .gr-field { display:flex; flex-direction:column; gap:6px; flex:1 1 220px; min-width:0; font-size:.9rem; }
+  .gr-fields .gr-field > span { opacity:.8; }
+  /* the topic and language boxes: chips inside a bordered box, the text box after them (as in GitHub's topic field) */
+  .gr-chipbox { display:flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:0; min-height:42px; padding:6px 8px;
+    box-sizing:border-box; border-radius:6px; border:1px solid rgba(128,128,128,.5); background:transparent; color:inherit; cursor:text; }
+  .gr-chipbox:focus-within { outline:2px solid currentColor; outline-offset:2px; }
+  .gr-chipbox input { flex:1 1 120px; width:auto; min-width:80px; box-sizing:border-box; font:inherit; padding:3px 2px;
+    border:0; outline:none; background:transparent; color:inherit; }
+  .gr-chipbox input::placeholder { opacity:.6; }
+  .gr-chipbox.has-items input::placeholder { color:transparent; }
+  .gr-chip { display:inline-flex; align-items:center; gap:2px; max-width:100%; min-width:0; padding:2px 2px 2px 8px;
+    border-radius:6px; border:1px solid rgba(128,128,128,.5); background:rgba(128,128,128,.16); font-size:.85rem; line-height:1.4; }
+  .gr-chip-text { min-width:0; overflow-wrap:anywhere; }
+  .gr-chip-x { flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px;
+    margin:0; padding:0; border:0; border-radius:4px; background:transparent; color:inherit; font:inherit; font-size:1rem;
+    line-height:1; opacity:.65; cursor:pointer; }
+  .gr-chip-x:hover { opacity:1; background:rgba(128,128,128,.3); }
+  .gr-chip-x:focus-visible { opacity:1; outline:2px solid currentColor; outline-offset:1px; }
+  .gr-fields .btn { flex:0 0 auto; }
+  #grResult { min-width:0; overflow-wrap:anywhere; }
+  #grResult:empty { display:none; }
+  #grResult .gr-status { margin:0; opacity:.85; }
+  #grResult .gr-error { color:#c62828; opacity:1; }
+  .gr-result { display:flex; flex-direction:column; gap:10px; min-width:0; padding-top:16px; border-top:1px solid rgba(128,128,128,.35); }
+  .gr-name { margin:0; font-size:1.15rem; overflow-wrap:anywhere; }
+  .gr-name a { color:inherit; }
+  .gr-desc { margin:0; line-height:1.5; overflow-wrap:anywhere; }
+  .gr-note { margin:0; font-size:.85rem; opacity:.7; overflow-wrap:anywhere; }
+  .gr-result .btn { align-self:flex-start; }

@@ -182,10 +182,10 @@ PascalCase.
 ## Files
 
 ```
-index.html                 home page shell (markup only): Home, MiniDAW, Theme Test, the MiniWin iframe
+index.html                 home page shell (markup only): Home, MiniDAW, Theme Test, Utility (GitHub Random Pages), the MiniWin iframe
 site/css/site.css          styles of the home page shell
 site/js/core/              state, bridge to the iframe, theme sync, router, language, phone menu, gear button
-site/js/views/             OldRetro home screen, logo ink, MiniDAW bar
+site/js/views/             OldRetro home screen, logo ink, MiniDAW bar, GitHub Random Pages
 site/js/data/              texts of the home page and the MiniDAW view
 site/js/main.js            starts the modules in order
 assets/                    SegFault777 logo (black and white copies)

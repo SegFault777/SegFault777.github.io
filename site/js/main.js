@@ -8,5 +8,6 @@
   Site.mobileNav.init();       /* phone menu */
   Site.i18n.applyMainLang();   /* translate the page now */
   Site.settingsGear.init();    /* gear button */
+  if (Site.githubRandom) Site.githubRandom.init();   /* Utility: GitHub Random Pages */
   if (Site.minidawReveal) Site.minidawReveal.refresh();   /* MiniDAW entrance animation */
 })();
