@@ -1,0 +1,264 @@
+/* Bento Grid (Modern side): a modular grid of rounded tiles with one gap, one inner padding and one corner radius.
+   The key item takes a 2x2 tile, supporting items take 1x1 tiles, and each tile is a self-contained block.
+   Colour is restrained: one soft green accent on a light grey page, and only the parallel sections (Features and
+   Networking) use the grid; narrative sections keep their default layout. On narrow screens the grid becomes one
+   column in DOM order, so the key tile stays first. Every rule is scoped to html body.bento-mode, except the
+   layout-list entry (button.th-bento), which uses fixed colours so it previews the look anywhere. */
+
+/* ---- tokens and page ---- */
+html body.bento-mode{
+  --bt-page:#f2f3f0;
+  --bt-tile:#ffffff;
+  --bt-ink:#14171c;
+  --bt-muted:#5d6670;
+  --bt-line:#e2e5df;
+  --bt-accent:#1f7a57;
+  --bt-accent-soft:#e4f1eb;
+  --bt-gap:14px;
+  --bt-pad:22px;
+  --bt-radius:22px;
+  background:var(--bt-page);
+  color:var(--bt-ink);
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+}
+html body.bento-mode ::selection{background:var(--bt-accent-soft);color:var(--bt-ink)}
+html body.bento-mode :focus-visible{outline:2px solid var(--bt-accent);outline-offset:3px}
+html body.bento-mode a{color:var(--bt-accent)}
+html body.bento-mode h2{color:var(--bt-ink);font-weight:800;letter-spacing:-.02em}
+
+/* ---- header, logo and navigation ---- */
+html body.bento-mode .top{background:rgba(242,243,240,.92);border-bottom:1px solid var(--bt-line);box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.bento-mode .logo{color:var(--bt-ink);font-weight:800;letter-spacing:-.02em}
+html body.bento-mode .nav a,
+html body.bento-mode .lang-btn{color:var(--bt-muted);font-weight:600;font-size:14px;background:transparent;border:0;border-radius:999px;box-shadow:none;padding:6px 12px}
+html body.bento-mode .nav a:hover,
+html body.bento-mode .nav a:focus-visible,
+html body.bento-mode .lang-btn:hover{color:var(--bt-ink);background:var(--bt-tile)}
+html body.bento-mode .nav a.active{color:var(--bt-accent);background:var(--bt-accent-soft)}
+html body.bento-mode .lang-menu,
+html body.bento-mode .lang.open .lang-menu{background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:16px;box-shadow:0 8px 24px rgba(20,23,28,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+
+/* the note under a section is a tile too (its base style had a blue left rule) */
+html body.bento-mode .note{background:var(--bt-tile);color:var(--bt-muted);border:1px solid var(--bt-line);border-left:1px solid var(--bt-line);border-radius:var(--bt-radius)}
+
+/* ---- panels: every window frame is a rounded white tile ---- */
+html body.bento-mode .panel{background:var(--bt-tile);color:var(--bt-ink);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.bento-mode .panel-head{background:var(--bt-tile);color:var(--bt-ink);border:0;border-bottom:1px solid var(--bt-line);border-radius:0;font:700 14px/1.2 'Pretendard',sans-serif;padding:14px 100px 14px 20px;min-height:0;box-shadow:none}
+html body.bento-mode .panel strong,
+html body.bento-mode .panel h3,
+html body.bento-mode .panel h4{color:var(--bt-ink)}
+html body.bento-mode .panel p,
+html body.bento-mode .panel small{color:var(--bt-muted)}
+html body.bento-mode .panel.terminal{background:#14171c;border-color:#14171c}
+html body.bento-mode .panel.terminal .panel-head{background:#14171c;color:#e8ecef;border-bottom-color:#2a2f36}
+html body.bento-mode .terminal pre{color:#e8ecef;background:#14171c}
+
+/* window caption buttons: plain rounded boxes */
+html body.bento-mode .wc-b{background:var(--bt-page);color:var(--bt-ink);border:0;border-radius:8px;box-shadow:none}
+html body.bento-mode .wc-b:hover{background:var(--bt-accent-soft)}
+
+/* ---- tiles: every card is one self-contained block with a badge, a title and a line of text ---- */
+html body.bento-mode .grid > .card{display:flex;flex-direction:column;min-height:0;padding:var(--bt-pad);background:var(--bt-tile);color:var(--bt-ink);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04);backdrop-filter:none;-webkit-backdrop-filter:none;transition:box-shadow .2s,border-color .2s}
+html body.bento-mode .grid > .card:hover{border-color:#cfd4cc;box-shadow:0 8px 20px rgba(20,23,28,.07)}
+html body.bento-mode .grid > .card .badge{display:inline-block;align-self:flex-start;background:var(--bt-page);color:var(--bt-muted);border:0;border-radius:999px;font:600 11px/1 'Pretendard',sans-serif;letter-spacing:.02em;padding:6px 10px;margin:0 0 14px;box-shadow:none}
+html body.bento-mode .grid > .card h3{color:var(--bt-ink);font:700 18px/1.3 'Pretendard',sans-serif;letter-spacing:-.01em;margin:0 0 8px}
+html body.bento-mode .grid > .card p{color:var(--bt-muted);font-size:14px;line-height:1.6;margin:0}
+
+/* ---- bento grid: a 6-column module. Features, Networking and MiniDAW's "What's inside" split into tiles that span
+   1, 2, 3, 4 or 6 columns ---- */
+html body.bento-mode #features .grid,
+html body.bento-mode #networking .grid,
+html body.bento-mode #md-inside .grid{display:grid;gap:var(--bt-gap);grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:minmax(176px,auto);grid-auto-flow:row dense}
+html body.bento-mode #features .grid > .card,
+html body.bento-mode #networking .grid > .card,
+html body.bento-mode #md-inside .grid > .card{grid-column:span 2}
+
+/* Features: key tile 3x2, two 3x1 tiles beside it, a 6x1 wide tile, then rows of 2-2-2, 2-2-2 and 3-3 */
+html body.bento-mode #features .grid > .card:nth-child(1){grid-column:span 3;grid-row:span 2}
+html body.bento-mode #features .grid > .card:nth-child(2),
+html body.bento-mode #features .grid > .card:nth-child(3){grid-column:span 3}
+html body.bento-mode #features .grid > .card:nth-child(4){grid-column:span 6}
+html body.bento-mode #features .grid > .card:nth-child(11),
+html body.bento-mode #features .grid > .card:nth-child(12){grid-column:span 3}
+
+/* Networking and MiniDAW's inside: key tile 4x2, two 2x1 tiles beside it, then a row of three 2-wide tiles */
+html body.bento-mode #networking .grid > .card:nth-child(1),
+html body.bento-mode #md-inside .grid > .card:nth-child(1){grid-column:span 4;grid-row:span 2}
+
+/* the key tile's look */
+html body.bento-mode #features .grid > .card:nth-child(1),
+html body.bento-mode #networking .grid > .card:nth-child(1),
+html body.bento-mode #md-inside .grid > .card:nth-child(1){background:var(--bt-accent-soft);border-color:transparent;padding:clamp(24px,3vw,36px)}
+html body.bento-mode #features .grid > .card:nth-child(1) .badge,
+html body.bento-mode #networking .grid > .card:nth-child(1) .badge,
+html body.bento-mode #md-inside .grid > .card:nth-child(1) .badge{background:var(--bt-tile);color:var(--bt-accent);margin-bottom:auto}
+html body.bento-mode #features .grid > .card:nth-child(1) h3,
+html body.bento-mode #networking .grid > .card:nth-child(1) h3,
+html body.bento-mode #md-inside .grid > .card:nth-child(1) h3{font-size:clamp(26px,3vw,36px);line-height:1.2;letter-spacing:-.02em}
+html body.bento-mode #features .grid > .card:nth-child(1) p,
+html body.bento-mode #networking .grid > .card:nth-child(1) p,
+html body.bento-mode #md-inside .grid > .card:nth-child(1) p{font-size:16px;color:#3f4650}
+
+/* tablet: two columns; the key tile and the 4th/6th tile span both, the rest are single tiles in pairs */
+@media (max-width:900px){
+  html body.bento-mode #features .grid,
+  html body.bento-mode #networking .grid,
+  html body.bento-mode #md-inside .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.bento-mode #features .grid > .card:nth-child(n),
+  html body.bento-mode #networking .grid > .card:nth-child(n),
+  html body.bento-mode #md-inside .grid > .card:nth-child(n){grid-column:span 1;grid-row:auto}
+  html body.bento-mode #features .grid > .card:nth-child(1),
+  html body.bento-mode #features .grid > .card:nth-child(4),
+  html body.bento-mode #networking .grid > .card:nth-child(1),
+  html body.bento-mode #networking .grid > .card:nth-child(6),
+  html body.bento-mode #md-inside .grid > .card:nth-child(1),
+  html body.bento-mode #md-inside .grid > .card:nth-child(6){grid-column:span 2;grid-row:auto}
+}
+
+/* phone: one column in DOM order, so the key tile stays on top and no tile is wider than the screen */
+@media (max-width:600px){
+  html body.bento-mode #features .grid,
+  html body.bento-mode #networking .grid,
+  html body.bento-mode #md-inside .grid{grid-template-columns:minmax(0,1fr);grid-auto-rows:auto}
+  html body.bento-mode #features .grid > .card:nth-child(n),
+  html body.bento-mode #networking .grid > .card:nth-child(n),
+  html body.bento-mode #md-inside .grid > .card:nth-child(n){grid-column:auto;grid-row:auto}
+}
+
+/* the layout list's own entry for this look: fixed colours, so it previews the look in any layout */
+html body .sel-menu.sel-menu button.th-bento{background:transparent !important;border:1px solid transparent !important;border-radius:12px !important;box-shadow:none !important;margin:0 !important;padding:5px 9px !important;color:#14171c !important;font-family:'Pretendard',-apple-system,system-ui,sans-serif !important;font-size:13px !important;font-weight:700 !important;width:100%;text-align:left !important}
+html body .sel-menu.sel-menu button.th-bento.active,
+html body .sel-menu.sel-menu button.th-bento:hover,
+html body .sel-menu.sel-menu button.th-bento:focus-visible{background:#e4f1eb !important;border-color:#1f7a57 !important;color:#14171c !important}
+
+/* ---- every other component is boxed in a rectangular tile too: headings, hero, facts, notes, buttons,
+   tables, the demo, the footer, the settings window and the dropdown lists ---- */
+
+html body.bento-mode .head{margin:0;padding:clamp(22px,3vw,32px);background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04)}
+html body.bento-mode .eyebrow{margin:0 0 10px;color:var(--bt-accent);font:700 12px/1.2 'Pretendard',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+html body.bento-mode .head p{margin:8px 0 0;color:var(--bt-muted)}
+html body.bento-mode .note{margin:0;padding:16px 20px}
+html body.bento-mode .rule{height:1px;margin:0;border:0;background:var(--bt-line)}
+
+/* hero: the copy and the monitor are two tiles side by side */
+html body.bento-mode .hero{background:none;border:0;box-shadow:none}
+html body.bento-mode .hero-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bt-gap);align-items:stretch}
+html body.bento-mode .hero-grid > div,
+html body.bento-mode .hero-grid > .monitor-stage{display:flex;flex-direction:column;justify-content:center;min-width:0;padding:clamp(24px,3vw,40px);background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04)}
+html body.bento-mode .hero h1{color:var(--bt-ink);letter-spacing:-.03em}
+html body.bento-mode .hero .slogan{color:var(--bt-accent)}
+html body.bento-mode .tag{background:var(--bt-accent-soft);color:var(--bt-accent);border:0;border-radius:999px;font-weight:700}
+html body.bento-mode .monitor{overflow:hidden;background:var(--bt-page);border:1px solid var(--bt-line);border-radius:16px;box-shadow:none}
+html body.bento-mode .monitor img{display:block;width:100%;height:auto}
+
+/* buttons are small rectangular tiles; the primary one is filled with the accent */
+html body.bento-mode .actions{display:flex;flex-wrap:wrap;gap:var(--bt-gap)}
+html body.bento-mode .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;background:var(--bt-tile);color:var(--bt-ink);border:1px solid var(--bt-line);border-radius:16px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:none}
+html body.bento-mode .btn:hover{background:var(--bt-page);border-color:#cfd4cc}
+html body.bento-mode .btn.primary{background:var(--bt-accent);border-color:var(--bt-accent);color:#fff}
+html body.bento-mode .btn.primary:hover{background:#18654a;border-color:#18654a}
+
+/* key figures: each figure is a small tile inside the panel */
+html body.bento-mode .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--bt-gap);padding:var(--bt-gap)}
+html body.bento-mode .fact{display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px 20px;background:var(--bt-page);border:0;border-radius:16px}
+html body.bento-mode .fact strong{color:var(--bt-ink);font:800 24px/1.1 'Pretendard',sans-serif;letter-spacing:-.02em}
+html body.bento-mode .fact small{color:var(--bt-muted);font-size:13px;line-height:1.5}
+
+/* version logs are tiles that open in place */
+html body.bento-mode .changes-ver{margin:0;overflow:hidden}
+html body.bento-mode .changes-ver summary{padding:16px 20px;color:var(--bt-ink);font-weight:700}
+html body.bento-mode .changes-ver ul{margin:0;padding:0 20px 18px 40px;color:var(--bt-muted);line-height:1.6}
+
+/* requirement cards, the demo screen, the layout guide, the header switch */
+html body.bento-mode .req-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bt-gap)}
+html body.bento-mode .req-card{min-width:0;overflow:auto;padding:var(--bt-pad);background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04)}
+html body.bento-mode .demo-screen{overflow:hidden;border:1px solid var(--bt-line);border-radius:16px}
+html body.bento-mode .theme-guide-detail{background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:16px}
+html body.bento-mode .style-switch{background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:999px;box-shadow:none}
+
+/* footer: a tile; the decorative NeXTSTEP dock is hidden */
+html body.bento-mode footer{background:transparent;border:0}
+html body.bento-mode .foot{padding:20px 24px;background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:var(--bt-radius);color:var(--bt-muted);box-shadow:0 1px 2px rgba(20,23,28,.04)}
+html body.bento-mode .ns-dock{display:none}
+
+/* the settings window and the dropdown lists (OldRetro has its own look, so it is excluded) */
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-panel,
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-help-card{background:var(--bt-tile);color:var(--bt-ink);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 18px 48px rgba(20,23,28,.16);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-row,
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-diff-panel{background:var(--bt-page);border:0;border-radius:16px}
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-help-btn,
+html body.bento-mode:not(.oldretro-mode) #settingsOverlay .settings-lang-select{background:var(--bt-tile);color:var(--bt-ink);border:1px solid var(--bt-line);border-radius:12px;box-shadow:none}
+html body.bento-mode:not(.oldretro-mode) .sel-menu.sel-menu{background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:16px;box-shadow:0 8px 24px rgba(20,23,28,.08);backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.bento-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]){color:var(--bt-ink);border-radius:12px;box-shadow:none}
+html body.bento-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover{background:var(--bt-page)}
+
+/* narrow screens: hero, facts and requirement cards fall back to fewer columns, in the same order */
+@media (max-width:900px){
+  html body.bento-mode .hero-grid{grid-template-columns:minmax(0,1fr)}
+  html body.bento-mode .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.bento-mode .req-grid{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---- v2: the hero monitor is flat, the hero copy is split into tiles, and every section is a 6-column module ---- */
+
+/* the Modern look tilts the hero monitor in 3D; in Bento it is shown flat */
+html body.bento-mode .monitor-stage{perspective:none;transform-style:flat}
+html body.bento-mode .monitor-stage .monitor{transform:none;transform-style:flat;will-change:auto}
+/* the Modern reveal and arrival rules tilt the monitor again once it is visible, and their animations keep it tilted;
+   this rule is more specific than theirs and its transform is !important, which beats an animation */
+html body.bento-mode .hero-grid > .monitor-stage.modern-reveal.is-visible .monitor,
+html body.bento-mode .hero-grid > .monitor-stage .monitor,
+html body.bento-mode .monitor-stage .monitor{transform:none !important;transform-style:flat;animation:none;transition:none}
+html body.bento-mode .monitor-stage .monitor img,
+html body.bento-mode .monitor-stage .image-credit{transform:none !important;transition:none}
+
+/* hero: 6 columns. The copy (tag, title, slogan, text, buttons) is split into tiles; the monitor is a tile of 3 */
+html body.bento-mode .hero-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+html body.bento-mode .hero-grid > div:first-child{grid-column:span 3}
+html body.bento-mode .hero-grid > .monitor-stage{grid-column:span 3}
+html body.bento-mode .hero-grid > div:only-child{grid-column:1 / -1}
+html body.bento-mode .hero-grid > div:not(.monitor-stage){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--bt-gap);align-content:stretch;padding:0;background:none;border:0;box-shadow:none}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > *{margin:0;min-width:0;padding:clamp(18px,2.4vw,28px);background:var(--bt-tile);border:1px solid var(--bt-line);border-radius:var(--bt-radius);box-shadow:0 1px 2px rgba(20,23,28,.04)}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > .tag{grid-column:span 2;padding:8px 14px;background:var(--bt-accent-soft);border-color:transparent}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > h1{grid-column:span 4;grid-row:span 2;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,3.4vw,44px)}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > .slogan{grid-column:span 2;color:var(--bt-accent);font-weight:700}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > p{grid-column:span 6}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > .actions{grid-column:span 6;padding:0;background:none;border:0;box-shadow:none}
+
+/* the tiles fill their module: section headings and hero text are not held to a reading width */
+html body.bento-mode section > .wrap > .head{max-width:none;width:auto;justify-self:stretch}
+html body.bento-mode .hero-grid > div:not(.monitor-stage) > p{max-width:none}
+/* without a slogan (the home hero), the tag fills the cell under itself too */
+html body.bento-mode .hero-grid > div:not(.monitor-stage):not(:has(> .slogan)) > .tag{grid-row:span 2}
+
+/* tiles sit exactly one gap apart: no base margins between them */
+html body.bento-mode section > .wrap > *,
+html body.bento-mode .actions{margin:0}
+
+/* buttons share the whole row, so no blank strip is left beside them */
+html body.bento-mode .actions > .btn{flex:1 1 180px}
+
+/* vertical rhythm: sections and the hero no longer leave large empty bands between blocks */
+html body.bento-mode .hero{padding:56px 0 40px}
+html body.bento-mode section{padding:40px 0}
+
+/* the other sections: a 6-column module, so short blocks sit side by side */
+html body.bento-mode section > .wrap:not(.hero-grid){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--bt-gap);align-items:stretch}
+html body.bento-mode section > .wrap:not(.hero-grid) > *{grid-column:1 / -1;min-width:0}
+html body.bento-mode #changes .wrap > details{grid-column:span 3}
+html body.bento-mode #changes .wrap > details:last-child{grid-column:1 / -1}
+html body.bento-mode #build .wrap > .note{grid-column:span 2}
+html body.bento-mode #download .wrap > .note{grid-column:span 3}
+
+@media (max-width:900px){
+  html body.bento-mode .hero-grid{grid-template-columns:minmax(0,1fr)}
+  html body.bento-mode .hero-grid > div:first-child,
+  html body.bento-mode .hero-grid > .monitor-stage{grid-column:1 / -1}
+  html body.bento-mode #changes .wrap > details,
+  html body.bento-mode #build .wrap > .note,
+  html body.bento-mode #download .wrap > .note{grid-column:1 / -1}
+}
+@media (max-width:600px){
+  html body.bento-mode .hero-grid > div:not(.monitor-stage){grid-template-columns:minmax(0,1fr)}
+  html body.bento-mode .hero-grid > div:not(.monitor-stage) > *:nth-child(n){grid-column:1 / -1;grid-row:auto}
+}

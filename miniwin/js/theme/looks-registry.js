@@ -230,13 +230,55 @@
     "help": null
   },
   {
+    "key": "material-1",
+    "label": "Material 1",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "material-1-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": null
+  },
+  {
+    "key": "material-2",
+    "label": "Material 2",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "material-2-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": null
+  },
+  {
     "key": "material",
-    "label": "Material",
+    "label": "Material 3",
     "side": "modern",
     "kind": "look",
     "platinum": false,
     "classes": [
       "material-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": null
+  },
+  {
+    "key": "holo",
+    "label": "Holo",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "holo-mode"
     ],
     "accent": null,
     "glass": false,
@@ -433,6 +475,20 @@
     "platinum": false,
     "classes": [
       "neobrutalism-mode"
+    ],
+    "accent": null,
+    "glass": false,
+    "terrain": false,
+    "help": null
+  },
+  {
+    "key": "bento",
+    "label": "Bento Grid",
+    "side": "modern",
+    "kind": "look",
+    "platinum": false,
+    "classes": [
+      "bento-mode"
     ],
     "accent": null,
     "glass": false,

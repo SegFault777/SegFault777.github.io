@@ -18,7 +18,10 @@
     { "key": "modern", "label": "Modern", "side": "modern" },
     { "key": "modern-aqua", "label": "Mid Aqua", "side": "modern", "classes": ["modern-aqua-mode"] },
     { "key": "modern-aqua-yosemite", "label": "Modern Aqua", "side": "modern", "classes": ["modern-aqua-yosemite-mode"], "terrain": true },
-    { "key": "material", "label": "Material", "side": "modern", "classes": ["material-mode"] },
+    { "key": "material-1", "label": "Material 1", "side": "modern", "classes": ["material-1-mode"] },
+    { "key": "material-2", "label": "Material 2", "side": "modern", "classes": ["material-2-mode"] },
+    { "key": "material", "label": "Material 3", "side": "modern", "classes": ["material-mode"] },
+    { "key": "holo", "label": "Holo", "side": "modern", "classes": ["holo-mode"] },
     { "key": "plastik", "label": "Plastik", "side": "modern", "classes": ["plastik-mode"] },
     { "key": "modern-glass", "label": "Modern Glass", "side": "modern", "classes": ["modern-glass-mode"], "glass": true, "help": "Glass" },
     { "key": "aero", "label": "Aero", "side": "modern", "classes": ["aero-mode"] },
@@ -32,6 +35,7 @@
     { "key": "oxygen", "label": "Oxygen", "side": "modern", "classes": ["oxygen-mode"] },
     { "key": "sequoia", "label": "Sequoia", "side": "modern", "classes": ["sequoia-mode"] },
     { "key": "liquid", "label": "Liquid Glass", "side": "modern", "classes": ["liquid-mode"], "glass": true },
-    { "key": "neobrutalism", "label": "Neobrutalism", "side": "modern", "classes": ["neobrutalism-mode"] }
+    { "key": "neobrutalism", "label": "Neobrutalism", "side": "modern", "classes": ["neobrutalism-mode"] },
+    { "key": "bento", "label": "Bento Grid", "side": "modern", "classes": ["bento-mode"] }
   ]
 }

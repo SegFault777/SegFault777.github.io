@@ -28,6 +28,10 @@
     closeBtn.setAttribute('aria-label','Close');
     closeBtn.innerHTML='<svg viewBox="0 0 10 10" aria-hidden="true" focusable="false"><path d="M2.5 2.5l5 5M7.5 2.5l-5 5"/></svg>';
     closeBtn.addEventListener('click',close);
+    // the cluster is one picture in Aero (three buttons); a single button would leave the other two as drawn only
+    [['wc-min', '<svg class="g-std" viewBox="0 0 10 10"><path d="M2 6.5h6"/></svg><svg class="g-breeze" viewBox="0 0 10 10"><path d="M2.5 3.8L5 6.3l2.5-2.5"/></svg>'], ['wc-max', '<svg class="g-std" viewBox="0 0 10 10"><rect x="2.5" y="2.5" width="5" height="5"/></svg><svg class="g-breeze" viewBox="0 0 10 10"><path d="M2.5 6.2L5 3.7l2.5 2.5"/></svg>']].forEach(([c, html]) => {
+      const b = el('span', 'wc-b ' + c); b.setAttribute('aria-hidden', 'true'); b.innerHTML = html; wc.appendChild(b);
+    });
     wc.appendChild(closeBtn);
     head.appendChild(wc);
     panel.appendChild(head);

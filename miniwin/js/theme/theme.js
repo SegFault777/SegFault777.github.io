@@ -101,6 +101,9 @@
   const savedOrDefault = () => get('miniwin-style') || P.defaultLook();
   MW.motion.applyClasses();
   apply(savedOrDefault(), false);
+  /* the Material switches slide only after the first paint: their transitions are enabled from html.switch-ready on,
+     so the start-up state (the header toggle is drawn "off" in the HTML) does not slide when the page loads */
+  requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('switch-ready')));
 
   P.hintsReady.then(() => {
     const key = P.detect();

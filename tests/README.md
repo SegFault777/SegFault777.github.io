@@ -33,9 +33,14 @@ Serve the site root first (the folder that holds `index.html`), in a second term
 | `settings_layout.py` | The settings window in the MiniDAW view and in the MiniWin view: same position and size, title bar below the second bar (default 903 x 961; pass a width and height to test another size) | `python3 tests/settings_layout.py http://127.0.0.1:8000 [width height]` |
 | `settings_views.py` | The settings window stays open when the view changes (MiniDAW, MiniWin, Home, Theme Test) and closes everywhere; there is no Home button; the MiniDAW bar is dimmed under the layer like MiniWin's bar (default 903 x 961) | `python3 tests/settings_views.py http://127.0.0.1:8000 [width height]` |
 | `shell_views.py` | Every view (Home, MiniDAW, Theme Test, MiniWin) with the same rules: the scroll box starts under the last bar, has a scrollbar where it has content, the window does not scroll, the MiniWin frame is hidden on the other views, and there is no Home button (903 x 961 and 1845 x 960) | `python3 tests/shell_views.py http://127.0.0.1:8000 [width height]` |
+| `aero_glow_unblend.py` | Back-calculates the hover and pressed light of the Aero caption buttons from the reference screenshots: light colour, peak intensity, falloff | `python3 tests/aero_glow_unblend.py` |
+| `aero_caption_build.py` | Builds the Aero caption sprites and `41b-aero-caption-pixels.css` from the 13 references; `--calibrate N` tunes the light against Chromium | `python3 tests/aero_caption_build.py [--calibrate 3]` |
+| `aero_caption_check.py` | Renders the Aero caption buttons in Chromium (the site's bundle, hover and pressed) and compares every state with its screenshots | `python3 tests/aero_caption_check.py [port]` |
 | `measure_text.py` | Prints the computed text styles of the MiniDAW and MiniWin headings (debugging aid for `textcmp.py`) | `python3 tests/measure_text.py http://127.0.0.1:8000` |
 
 Output files go to `tests/out/` (ignored by git).
+
+The Aero caption references are in `tests/refs/aero-caption/` (13 screenshots: `normal.png` plus two per state; `chrome_` captures sit one pixel to the right of the frame and are shifted back by the scripts). `aero_caption_check.py` needs Playwright, like the other browser tools.
 
 The browser tools run Chromium with scrollbars shown (headless Chromium hides them by default), so the scrollbar and window checks see what a visitor sees.
 

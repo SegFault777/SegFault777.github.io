@@ -17,7 +17,9 @@
     xp: ['luna', 'modern'], win2000: ['retro', 'modern'], win9x: ['retro', 'modern'],
     mac_tahoe: ['liquid', 'liquid'], mac_sequoia: ['sequoia', 'sequoia'], mac_aqua: ['aqua', 'modern'],
     mac_mavericks: ['modern-aqua', 'modern-aqua'], mac_yosemite: ['modern-aqua-yosemite', 'modern-aqua-yosemite'],
-    ios: ['sequoia', 'sequoia'], android: ['material', 'material'], linux: ['adwaita', 'adwaita'], other: ['modern', 'modern'],
+    ios: ['sequoia', 'sequoia'], android: ['material', 'material'], android4: ['holo', 'holo'], android5: ['material-1', 'material-1'],
+    android9: ['material-2', 'material-2'],
+    linux: ['adwaita', 'adwaita'], other: ['modern', 'modern'],
     mac_68k: ['system6', 'modern'], mac_ppc: ['platinum-lavender', 'modern'], nextstep: ['nextstep', 'modern'],
     os2: ['os2', 'modern'], beos: ['beos', 'modern']
   };
@@ -71,9 +73,29 @@
     return 'mac_aqua';                                      /* OS X 10.0-10.3 */
   };
 
+  /* Android versions: 4.0 to 4.4 get Holo (the default of those versions), 5.0 to 8.1 get Material 1 (the default of
+     those versions), 9.0 to 11 get Material 2 (the default of those versions), and 12 and later, or a version the user
+     agent does not give, get Material 3. The user agent gives the full version ("Android 4.4.2"). Chromium freezes it at
+     "Android 10" on every later version, so its Client Hints (platformVersion) give the real one when they have arrived;
+     until then, and in browsers that reduce the version to the major number, the user agent value is used. */
+  const androidKey = () => {
+    let maj = 0, min = 0;
+    if (osVersion && osVersion.platform === 'Android' && osVersion.major > 0) {
+      maj = osVersion.major; min = osVersion.minor;
+    } else {
+      const m = /Android\s+(\d+)(?:[._](\d+))?/i.exec(ua);
+      if (!m) return 'android';
+      maj = +m[1]; min = m[2] ? +m[2] : 0;
+    }
+    if (maj === 4 && min <= 4) return 'android4';                               /* 4.0 to 4.4: Holo */
+    if ((maj >= 5 && maj <= 7) || (maj === 8 && min <= 1)) return 'android5';    /* 5.0 to 8.1: Material 1 */
+    if (maj >= 9 && maj <= 11) return 'android9';                               /* 9.0 to 11: Material 2 */
+    return 'android';                                                           /* 12 and later: Material 3 */
+  };
+
   const detect = () => {
     if (/iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
-    if (/Android/i.test(ua)) return 'android';
+    if (/Android/i.test(ua)) return androidKey();
     if (/NeXT/.test(ua)) return 'nextstep';
     if (/BeOS/i.test(ua)) return 'beos';
     if (/OS\/2/.test(ua)) return 'os2';

@@ -33,13 +33,15 @@ body.modern-mode .wc-b svg{width:9px;height:9px;stroke-width:1.2}
 /* Modern Glass: the same glyphs, on a faint frosted pill */
 body.modern-glass-mode .wc-b{background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.55);color:#1f3f63}
 
-/* Aero (Windows 7): glass caption buttons hanging from the top edge; the close is the red glass */
-body.aero-mode .panel-head{padding-right:92px}
+/* Aero (Windows 7): the caption buttons hang from the top edge. Their pixels (glass, borders, glyphs and the light)
+   come from the screenshots in 41b-aero-caption-pixels.css; this block only sets the layout. */
+body.aero-mode .panel-head{padding-right:124px}
 body.aero-mode .panel-head::after{display:none}
-body.aero-mode .wc{right:8px;gap:2px}
-body.aero-mode .wc-b{width:26px;height:19px;border:1px solid rgba(40,60,90,.55);border-top:0;border-radius:0 0 5px 5px;color:#1c3c64;background:linear-gradient(180deg,#f2f8fe 0,#c8dcf1 46%,#a9c5e6 50%,#dbe9f8 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
-body.aero-mode .wc-close{color:#ffffff;border-color:rgba(60,0,0,.65);background:linear-gradient(180deg,#eab0a4 0,#d5604a 46%,#b92a12 50%,#df7155 100%)}
-body.aero-mode .wc-close svg{stroke-width:1.8}
+body.aero-mode .wc{top:0;right:8px;transform:none;gap:0}
+/* the light around a caption button reaches 10 px past it; in the Settings window the close button
+   sits 8 px from the edge, so that 2 px spilled over and gave the panel a horizontal scrollbar. */
+body.aero-mode .settings-head .wc{right:10px}
+body.aero-mode .wc-b svg{display:none}
 
 /* Breeze (KDE): small round buttons, the title stays centred */
 body.breeze-mode .panel-head{padding-right:84px}
@@ -126,8 +128,8 @@ body.modern-mode .wc-b:hover{background:rgba(0,0,0,.06)}
 body.modern-mode .wc-close:hover{background:#c42b1c;color:#ffffff}
 body.modern-glass-mode .wc-b:hover{background:rgba(255,255,255,.4)}
 body.modern-glass-mode .wc-close:hover{background:rgba(232,17,35,.8);color:#ffffff}
-body.aero-mode .wc-b:hover{filter:brightness(1.08)}
-body.aero-mode .wc-close:hover{filter:brightness(1.14)}
+body.aero-mode .wc-b:focus-visible{outline:1px dotted #1b2e47;outline-offset:-4px}
+body.aero-mode .wc-close:focus-visible{outline-color:#ffffff}
 body.breeze-mode .wc-b:hover{background:rgba(77,85,88,.26)}
 body.breeze-mode .wc-close:hover{background:#da4453;color:#ffffff}
 body.flat-mode .wc-b:hover{background:#e5e5e5}

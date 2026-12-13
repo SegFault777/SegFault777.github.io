@@ -297,21 +297,72 @@
    "c": "Translucency can lower contrast depending on the background."
   }
  },
+ "material-1": {
+  "n": "Material 1",
+  "ko": {
+   "m": "Android 5.0–8.1의 기본 디자인 Material 1.",
+   "f": "툴바와 강조색은 파란색(#2196F3), 바탕은 #FAFAFA입니다. 회색 입체 버튼과 그림자가 있는 흰 카드, 대화상자를 쓰고, 토글 스위치는 파란 썸과 회색 트랙입니다.",
+   "d": "Android 5.0 – 8.1 (Lollipop, Marshmallow, Nougat, Oreo)의 기본 레이아웃입니다.",
+   "p": "그림자와 면의 층으로 위계가 분명합니다.",
+   "c": "그림자가 진하고 장식이 적어 요즘 디자인에 비해 딱딱하게 보일 수 있습니다."
+  },
+  "en": {
+   "m": "Material Design 1, the default design of Android 5.0–8.1.",
+   "f": "Blue toolbar and accent (#2196F3), a #FAFAFA ground, grey raised buttons, white cards and dialogs with shadows, and a blue switch with a grey track.",
+   "d": "The default on Android 5.0 – 8.1 (Lollipop, Marshmallow, Nougat, Oreo).",
+   "p": "Clear hierarchy from the shadows and layers.",
+   "c": "The shadows are heavy and there are few decorations, so it can look stiff beside newer designs."
+  }
+ },
+ "material-2": {
+  "n": "Material 2",
+  "ko": {
+   "m": "Android 9.0–11의 기본 디자인 Material 2.",
+   "f": "툴바와 강조색은 보라색(#6200EE), 보조색은 청록색(#03DAC6), 바탕은 #F8F8F8입니다. 보라색 채운 버튼과 모서리가 4px인 흰 카드, 대화상자를 쓰고, 토글 스위치는 연보라 트랙에 보라 썸입니다.",
+   "d": "Android 9.0 – 11 (Pie, 10, 11)의 기본 레이아웃입니다.",
+   "p": "보라색 강조가 뚜렷하고 모서리와 그림자가 부드러워 누를 곳이 잘 보입니다.",
+   "c": "보라색이 많아 무겁게 보일 수 있고, Material 3에 비해 장식이 적습니다."
+  },
+  "en": {
+   "m": "Material Design 2, the default design of Android 9.0–11.",
+   "f": "Purple toolbar and primary (#6200EE), teal secondary (#03DAC6), #F8F8F8 ground, purple contained buttons, white cards and dialogs with 4 px corners, and purple switches with a white thumb.",
+   "d": "The default on Android 9.0 – 11 (Pie, 10 and 11).",
+   "p": "Clear purple accents and soft corners and shadows make the controls easy to find.",
+   "c": "A lot of purple can look heavy, and it has fewer decorations than Material 3."
+  }
+ },
  "material": {
-  "n": "Material",
+  "n": "Material 3",
   "ko": {
    "m": "Google Material 3 디자인.",
    "f": "연보라 바탕, 알약 모양 버튼, 28px 모서리 면과 보라 스위치를 쓰며, 밑줄이 있는 채운 입력칸이 특징입니다.",
-   "d": "Android 기기 전부.",
+   "d": "Android 12 이상과 버전을 알 수 없는 Android 기기의 기본 레이아웃입니다.",
    "p": "둥글고 부드러워 터치 조작이 편합니다.",
    "c": "보라 계열이 강해 다른 테마와 시각적으로 멀게 느껴질 수 있습니다."
   },
   "en": {
    "m": "Google Material 3 design.",
    "f": "A lavender ground, pill-shaped buttons, 28px-cornered surfaces and purple switches, with filled inputs that have an underline.",
-   "d": "All Android devices.",
+   "d": "The default on Android 12 and later, and on Android devices whose version is unknown.",
    "p": "Soft and rounded, which makes touch easy.",
    "c": "The strong purple can feel distant from the other themes."
+  }
+ },
+ "holo": {
+  "n": "Holo",
+  "ko": {
+   "m": "Android 4.0–4.4의 기본 테마인 Holo Dark.",
+   "f": "검은 바탕, 파란 강조색(#33b5e5), 모서리가 2px인 어두운 면과 대문자 버튼을 씁니다. 활성 탭 아래에는 파란 띠가 있고, 설정 창은 ON/OFF 스위치를 씁니다.",
+   "d": "Android 4.0 – 4.4의 기본 레이아웃입니다.",
+   "p": "검은 바탕에 밝은 글자라 대비가 분명하고, 파란 강조색이 누를 곳을 알려 줍니다.",
+   "c": "2010년대 초의 디자인이라 최신 레이아웃에 비해 옛 느낌이 강하고, 장식이 적어 밋밋하게 보일 수 있습니다."
+  },
+  "en": {
+   "m": "Holo Dark, the default theme of Android 4.0–4.4.",
+   "f": "Black ground, the Holo blue accent (#33b5e5), dark surfaces with 2 px corners and upper-case buttons. The active tab has a blue strip, and the Settings window uses the Holo ON/OFF switch.",
+   "d": "The default on Android 4.0 – 4.4.",
+   "p": "Light text on black gives strong contrast, and the blue accent shows what can be pressed.",
+   "c": "It is an early-2010s design, so it feels dated beside the newer layouts, and its few decorations can look plain."
   }
  },
  "plastik": {
@@ -551,7 +602,24 @@
    "p": "The structure and the actions are easy to find at a glance, and the strong colours keep the page lively.",
    "c": "Many strong colours and thick lines can feel loud, and long passages of text are tiring to read."
   }
- }
+ },
+  "bento": {
+  "n": "Bento Grid",
+  "ko": {
+   "m": "모서리가 둥근 타일을 모듈형 격자에 배치한 화면. 핵심 항목은 2×2 큰 타일, 나머지는 1×1 작은 타일로 나눕니다.",
+   "f": "타일 사이 간격, 안쪽 여백, 모서리 곡률을 모두 같은 값으로 맞췄습니다. 색은 연두빛 강조색 하나만 쓰고, 그림자는 얇게 둡니다. 기능과 네트워킹 섹션만 벤토 격자로 바뀌고, 서술형 섹션은 기본 배치를 유지합니다. 좁은 화면에서는 한 열로 바뀌지만, 큰 타일이 항상 맨 위에 옵니다.",
+   "d": "자동으로 고르지 않습니다. 설정에서 레이아웃을 직접 고릅니다.",
+   "p": "정보마다 칸이 나뉘어 있어 훑어보기 쉽고, 가장 중요한 항목이 먼저 눈에 들어옵니다.",
+   "c": "칸 구획에 기대므로 항목 수가 적으면 빈칸이 생기고, 긴 글을 담으면 칸이 답답해질 수 있습니다."
+  },
+  "en": {
+   "m": "A page of rounded tiles on a modular grid. The key item takes a 2x2 tile and supporting items take 1x1 tiles.",
+   "f": "Gaps, inner padding and corner radius use one value each everywhere. One soft green accent is the only colour, and shadows stay thin. Only the Features and Networking sections become a bento grid; narrative sections keep their default layout. On narrow screens the grid becomes one column, and the key tile always stays on top.",
+   "d": "Not chosen automatically. Pick it under Settings, Layout.",
+   "p": "Each piece of information sits in its own tile, so the page is easy to scan and the most important item comes first.",
+   "c": "It relies on tiles to divide content, so a section with few items leaves gaps, and long text makes a tile feel cramped."
+  }
+  }
 };
   MW.themeGuideText = { TEXT, L };
 })();

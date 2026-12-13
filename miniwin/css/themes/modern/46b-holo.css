@@ -1,0 +1,206 @@
+/* Roboto (weights 300, 400, 500, 700) is loaded by the import at the top of 46-material.css, which every bundle carries.
+   Holo (Android 4.0 to 4.4, the default look of those versions: Holo Dark). The colours are the Holo Dark values of the
+   Android framework: background #000 (background_holo_dark), text #f3f3f3 and #ccc, hint #808080, disabled #4c4c4c, the
+   accent holo_blue_light #33b5e5 (holo_blue_dark #0099cc for pressed primary buttons), the selection highlight rgba(51,181,229,.4)
+   (highlighted_text_holo_dark), holo_green #99cc00 for the terminal. Corners are 2 px, as the 2 dp corners of Holo.
+   Text is Roboto: Light for display sizes, Regular and Medium elsewhere. Buttons are upper case, as in Holo dialogs,
+   and section labels are small grey upper case, as on the Settings screen of Android 4.x. There is no window chrome:
+   the panel title bars are the Holo action bar (black, with a 1 px divider), so the decorative window buttons are hidden
+   there. Selectors use html body.modern-mode.holo-mode so they beat the Modern rules they replace. */
+
+html body.modern-mode.holo-mode{
+  --holo-bg:#000000; --holo-panel:#111111; --holo-dialog:#303030; --holo-button:#333333; --holo-button-hover:#3d3d3d;
+  --holo-field:#222222; --holo-text:#f3f3f3; --holo-text2:#cccccc; --holo-hint:#808080; --holo-disabled:#4c4c4c;
+  --holo-blue:#33b5e5; --holo-blue-dark:#0099cc; --holo-blue-bright:#00ddff; --holo-highlight:rgba(51,181,229,.4);
+  --holo-green:#99cc00; --holo-line:#333333; --holo-divider:rgba(255,255,255,.1); --holo-edge:#262626;
+  color:var(--holo-text);
+  background-color:var(--holo-bg);
+  background-image:none;
+  background-attachment:scroll;
+  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+html body.modern-mode.holo-mode *{font-family:Roboto,"Helvetica Neue",Arial,sans-serif !important}
+html body.modern-mode.holo-mode pre,
+html body.modern-mode.holo-mode pre *,
+html body.modern-mode.holo-mode code{font-family:"Droid Sans Mono","Roboto Mono",Menlo,Monaco,"Courier New",monospace !important}
+html body.modern-mode.holo-mode ::selection{background:var(--holo-highlight);color:#ffffff}
+html body.modern-mode.holo-mode :focus-visible{outline:2px solid var(--holo-blue);outline-offset:2px}
+
+/* action bar: black with a 1 px divider; tabs are text, and the active tab has the blue indicator strip */
+html body.modern-mode.holo-mode .top{background:#000000;border:0;border-bottom:1px solid var(--holo-line);box-shadow:none}
+html body.modern-mode.holo-mode .logo{text-shadow:none}
+html body.modern-mode.holo-mode .top .nav a,
+html body.modern-mode.holo-mode .top .lang-btn{color:var(--holo-text2);background:transparent;border:0;border-radius:0;box-shadow:none;font:500 14px/1.2 Roboto,sans-serif;letter-spacing:0;padding:16px 12px;text-shadow:none}
+html body.modern-mode.holo-mode .top .nav a:hover,
+html body.modern-mode.holo-mode .top .lang-btn:hover{background:var(--holo-divider);color:var(--holo-text)}
+html body.modern-mode.holo-mode .top .nav a.active,
+html body.modern-mode.holo-mode .top .lang.open .lang-btn{color:var(--holo-blue);background:transparent;box-shadow:inset 0 -3px 0 var(--holo-blue)}
+html body.modern-mode.holo-mode .top .style-switch{background:transparent;border:0;box-shadow:none}
+html body.modern-mode.holo-mode .top .style-label{color:var(--holo-hint);font:500 13px/1 Roboto,sans-serif;letter-spacing:0;text-shadow:none}
+html body.modern-mode.holo-mode .top .style-label:last-child{color:var(--holo-text)}
+html body.modern-mode.holo-mode .top .settings-btn{color:var(--holo-text2);background:transparent;border:0;border-radius:2px;box-shadow:none}
+html body.modern-mode.holo-mode .top .settings-btn:hover{background:var(--holo-divider);color:var(--holo-text)}
+
+/* switches: the Holo ON / OFF switch of the reference (Settings, Wi-Fi row). The track is #232324 with square corners,
+   82 x 20 px (the reference is 74 x 18 px and the proportions are kept). ON: the blue thumb (#0781aa) fills the right
+   61% of the track, its left edge slants (inset 18% of the thumb width at the top), the label ON (#bebebe, as in the reference) is centred in the thumb,
+   and a 1 px shadow sits under the thumb. OFF is not in the reference, so it is the same switch mirrored: the thumb on
+   the left in #3c3d40 with the same "/" slant on its right edge, and the label OFF on the free right side in #bebebe. The thumb is drawn with clip-path. */
+/* the switch sits in a wrapper (.style-switch) that the Modern styles give a grey pill; Holo has no frame around it */
+html body.modern-mode.holo-mode .top .style-switch,
+html body.modern-mode.holo-mode #settingsOverlay .style-switch{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;height:auto !important;min-height:0 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body.modern-mode.holo-mode .top .style-toggle,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle{position:relative !important;width:82px !important;height:20px !important;min-width:0 !important;min-height:0 !important;background:#232324 !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;box-sizing:border-box !important;overflow:visible !important}
+html body.modern-mode.holo-mode .top .style-toggle span,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle span,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle span{position:absolute !important;top:0 !important;bottom:auto !important;left:0 !important;width:60.8% !important;height:100% !important;margin:0 !important;border:0 !important;border-radius:0 !important;background:#3c3d40 !important;box-shadow:none !important;clip-path:polygon(0 0,100% 0,82.2% 100%,0 100%) !important}
+html body.modern-mode.holo-mode .top .style-toggle[aria-pressed="true"] span,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:39.2% !important;background:#0781aa !important;clip-path:polygon(17.8% 0,100% 0,100% 100%,0 100%) !important}
+html body.modern-mode.holo-mode .top .style-toggle::before,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle::before,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle::before{content:"";position:absolute;left:0;width:60.8%;top:100%;height:1px;margin-top:1px;background:#161819;pointer-events:none}
+html body.modern-mode.holo-mode .top .style-toggle[aria-pressed="true"]::before,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"]::before,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"]::before{left:39.2%}
+html body.modern-mode.holo-mode .top .style-toggle::after,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle::after,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle::after{content:"OFF";position:absolute;left:80%;top:50%;transform:translate(-50%,-50%);font:400 11px/1 Roboto,sans-serif;letter-spacing:0;color:#bebebe;white-space:nowrap;pointer-events:none}
+html body.modern-mode.holo-mode .top .style-toggle[aria-pressed="true"]::after,
+html body.modern-mode.holo-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"]::after,
+html body.modern-mode.holo-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"]::after{content:"ON";left:75%;color:#bebebe}
+html body.modern-mode.holo-mode #settingsOverlay .settings-kp-state{display:none}
+
+/* hero: light display type, the slogan in the Holo accent, body copy in the secondary text colour */
+html body.modern-mode.holo-mode .hero h1,
+html body.modern-mode.holo-mode .hero h1 span{color:var(--holo-text);font:300 72px/1 Roboto,sans-serif;letter-spacing:0;text-shadow:none}
+/* the hero is flat black, and the screenshot is a plain image with a 1 px edge, not a tilted bezel */
+html body.modern-mode.holo-mode .hero{background:none}
+html body.modern-mode.holo-mode .monitor-stage .monitor{transform:none;transform-style:flat;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;will-change:auto}
+html body.modern-mode.holo-mode .monitor-stage .monitor img{border:1px solid var(--holo-line);border-radius:2px;box-shadow:none;background:#000000}
+html body.modern-mode.holo-mode .monitor-stage .image-credit{color:var(--holo-hint);transform:none}
+/* the Modern reveal and arrival animations tilt the monitor again once it is visible, and an animation beats a normal
+   transform, so they are stopped here: Holo has no tilt and the screenshot stays flat and visible */
+html body.modern-mode.holo-mode .monitor-stage{perspective:none;transform-style:flat}
+html body.modern-mode.holo-mode .monitor-stage .monitor{transform:none !important;animation:none !important;transition:none !important;opacity:1 !important}
+html body.modern-mode.holo-mode .monitor-stage .image-credit{transform:none !important;opacity:1 !important;transition:none !important}
+html body.modern-mode.holo-mode .hero .slogan{color:var(--holo-blue);font:400 20px/1.4 Roboto,sans-serif;text-shadow:none}
+html body.modern-mode.holo-mode .hero p,
+html body.modern-mode.holo-mode .head p{color:var(--holo-text2);font:400 16px/1.55 Roboto,sans-serif;text-shadow:none}
+html body.modern-mode.holo-mode .head h2{color:var(--holo-text);font:300 36px/1.2 Roboto,sans-serif;text-shadow:none}
+html body.modern-mode.holo-mode .eyebrow{color:var(--holo-hint);font:500 12px/1.2 Roboto,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:none}
+html body.modern-mode.holo-mode .tag,
+html body.modern-mode.holo-mode .badge{background:transparent;color:var(--holo-blue);border:1px solid var(--holo-blue);border-radius:2px;box-shadow:none;font:500 12px/1 Roboto,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-shadow:none;padding:5px 8px}
+html body.modern-mode.holo-mode footer{color:var(--holo-hint);background:transparent;border-top:1px solid var(--holo-line);text-shadow:none}
+html body.modern-mode.holo-mode a{color:var(--holo-blue)}
+
+/* buttons: the Holo dark button (grey, upper case), pressed and focused in the blue highlight; the primary one is the
+   solid Holo blue; the outline one has a plain grey edge */
+html body.modern-mode.holo-mode .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;background:var(--holo-button);color:var(--holo-text);border:1px solid var(--holo-button);border-radius:2px;box-shadow:none;height:36px;padding:0 16px;font:500 14px/1 Roboto,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;text-shadow:none}
+html body.modern-mode.holo-mode .btn:hover{background:var(--holo-button-hover);border-color:var(--holo-button-hover);color:var(--holo-text)}
+html body.modern-mode.holo-mode .btn:active,
+html body.modern-mode.holo-mode .btn:focus-visible{background:var(--holo-highlight);border-color:var(--holo-blue);color:#ffffff;outline:none}
+html body.modern-mode.holo-mode .btn.primary{background:var(--holo-blue);border-color:var(--holo-blue);color:#000000}
+html body.modern-mode.holo-mode .btn.primary:hover{background:var(--holo-blue-dark);border-color:var(--holo-blue-dark);color:#000000}
+html body.modern-mode.holo-mode .btn.primary:active,
+html body.modern-mode.holo-mode .btn.primary:focus-visible{background:var(--holo-blue-bright);border-color:var(--holo-blue-bright);color:#000000}
+html body.modern-mode.holo-mode .btn.outline{background:transparent;color:var(--holo-text);border:1px solid #555555}
+html body.modern-mode.holo-mode .btn[disabled],
+html body.modern-mode.holo-mode .btn:disabled{background:var(--holo-button);color:var(--holo-disabled);border-color:var(--holo-button)}
+
+/* panels: a near-black surface with a faint edge; the title bar is the action bar, with a divider under it */
+html body.modern-mode.holo-mode .panel,
+html body.modern-mode.holo-mode .monitor{background:var(--holo-panel);border:1px solid var(--holo-edge);border-radius:2px;box-shadow:none;overflow:visible;position:relative;color:var(--holo-text)}
+html body.modern-mode.holo-mode .panel-head{background:#000000;border:0;border-bottom:1px solid var(--holo-line);box-shadow:none;height:auto;min-height:0;padding:12px 16px;margin:0;color:var(--holo-text);font:500 16px/1.2 Roboto,sans-serif;letter-spacing:0;text-transform:none;text-align:left;display:flex;align-items:center}
+html body.modern-mode.holo-mode .panel-head::before{content:none !important;display:none !important}
+html body.modern-mode.holo-mode .panel-head > span:not(.wc):not(.lq-lights){background:none;border:0;padding:0;color:var(--holo-text);font:500 16px/1.2 Roboto,sans-serif}
+html body.modern-mode.holo-mode .panel-head .wc{display:none}
+html body.modern-mode.holo-mode .panel-head[data-status]::after{display:none}
+html body.modern-mode.holo-mode .panel:has(> .panel-head[data-status]) > :not(.panel-head){margin-top:0}
+html body.modern-mode.holo-mode .panel::before,
+html body.modern-mode.holo-mode .panel::after{content:none !important;display:none !important}
+html body.modern-mode.holo-mode .card,
+html body.modern-mode.holo-mode .fact{background:var(--holo-panel);border:1px solid var(--holo-edge);border-radius:2px;box-shadow:none;color:var(--holo-text)}
+html body.modern-mode.holo-mode .card h3,
+html body.modern-mode.holo-mode .fact strong{color:var(--holo-text);font:400 20px/1.3 Roboto,sans-serif}
+html body.modern-mode.holo-mode .card p,
+html body.modern-mode.holo-mode .fact small{color:var(--holo-text2);font:400 14px/1.55 Roboto,sans-serif}
+html body.modern-mode.holo-mode .note{background:rgba(51,181,229,.1);color:var(--holo-text);border:0;border-left:3px solid var(--holo-blue);border-radius:2px}
+html body.modern-mode.holo-mode .image-credit{color:var(--holo-hint);font:400 12px/1.4 Roboto,sans-serif}
+html body.modern-mode.holo-mode .terminal{background:#000000;border:1px solid var(--holo-line);border-radius:2px;box-shadow:none}
+html body.modern-mode.holo-mode .terminal .panel-head{color:var(--holo-text)}
+html body.modern-mode.holo-mode .terminal .panel-head > span:not(.wc):not(.lq-lights){color:var(--holo-text)}
+html body.modern-mode.holo-mode .terminal pre{color:var(--holo-text);background:transparent}
+html body.modern-mode.holo-mode .terminal pre .dim{color:var(--holo-hint)}
+html body.modern-mode.holo-mode .terminal pre .cyan{color:var(--holo-blue)}
+html body.modern-mode.holo-mode .terminal pre .green{color:var(--holo-green)}
+html body.modern-mode.holo-mode details.panel summary{color:var(--holo-text);font:500 16px/1.4 Roboto,sans-serif}
+html body.modern-mode.holo-mode .changes-ver li{color:var(--holo-text2)}
+
+/* the demo strip under the emulator: the same dark bar and Holo buttons */
+html body.modern-mode.holo-mode .demo-panel{border-radius:2px}
+html body.modern-mode.holo-mode .demo-bar{background:var(--holo-panel);border-top:1px solid var(--holo-line);color:var(--holo-text2)}
+html body.modern-mode.holo-mode .demo-status{color:var(--holo-text2);font:400 14px/1.4 Roboto,sans-serif}
+
+/* settings: a Holo dialog, #303030 with 2 px corners; the title is the dialog title (20 px Medium) and each setting is a
+   row with a divider, as in the Settings list of Android 4.x */
+html body.modern-mode.holo-mode #settingsOverlay .settings-backdrop{background:rgba(0,0,0,.6)}
+html body.modern-mode.holo-mode #settingsOverlay .settings-panel{background:linear-gradient(180deg,#050606 0%,#272d33 100%);border:0;border-radius:2px;box-shadow:0 8px 24px rgba(0,0,0,.6);color:var(--holo-text)}
+html body.modern-mode.holo-mode #settingsOverlay .settings-head{background:#000000;border:0;border-bottom:1px solid var(--holo-blue);box-shadow:none;color:var(--holo-text);font:500 20px/28px Roboto,sans-serif;padding:14px 24px 12px}
+html body.modern-mode.holo-mode #settingsOverlay .settings-body{padding:4px 24px 20px}
+html body.modern-mode.holo-mode #settingsOverlay .settings-head .wc-min,
+html body.modern-mode.holo-mode #settingsOverlay .settings-head .wc-max{display:none}
+/* the close button is a Holo action-bar icon: a plain white X on a square, with the Holo highlight when pressed */
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose{width:36px !important;height:36px !important;min-width:36px !important;min-height:36px !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important;color:#f3f3f3 !important;display:inline-flex !important;align-items:center;justify-content:center}
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose:hover{background:rgba(255,255,255,.1) !important;color:#ffffff !important}
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose:active,
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose:focus-visible{background:var(--holo-highlight) !important;color:#ffffff !important;outline:none !important}
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose svg{display:block !important;width:26px !important;height:26px !important;fill:none !important;stroke:currentColor !important;stroke-width:0.8 !important;stroke-linecap:square !important;overflow:visible !important}
+html body.modern-mode.holo-mode #settingsOverlay #settingsClose .g-breeze{display:none !important}
+html body.modern-mode.holo-mode #settingsOverlay .settings-close{width:40px;height:40px;border-radius:50%;background:transparent;border:0;color:var(--holo-text2)}
+html body.modern-mode.holo-mode #settingsOverlay .settings-close:hover{background:var(--holo-divider);color:var(--holo-text)}
+html body.modern-mode.holo-mode #settingsOverlay .settings-row{margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07)}
+html body.modern-mode.holo-mode #settingsOverlay .settings-row:last-child{border-bottom:0}
+html body.modern-mode.holo-mode #settingsOverlay .settings-row-label{color:var(--holo-text);font:400 16px/1.3 Roboto,sans-serif}
+html body.modern-mode.holo-mode #settingsOverlay .settings-help-btn{background:transparent;color:var(--holo-text2);border:1px solid #666666;border-radius:50%;box-shadow:none}
+html body.modern-mode.holo-mode #settingsOverlay .settings-help-btn:hover{border-color:var(--holo-blue);color:var(--holo-blue)}
+/* the spinner: a dark field with a 1 px grey edge, the blue edge when it has focus */
+html body.modern-mode.holo-mode #settingsOverlay .settings-lang-select{background:var(--holo-field);color:var(--holo-text);border:1px solid #444444;border-radius:2px;height:40px;padding:0 12px;font:400 15px/1.2 Roboto,sans-serif;box-shadow:none}
+html body.modern-mode.holo-mode #settingsOverlay .settings-lang-select:focus{outline:none;border-color:var(--holo-blue)}
+
+/* the Layout dropdown and the language menu: the Holo popup (#303030), the highlight rgba(51,181,229,.4) on the entry under the
+   pointer or the keyboard, and a blue check mark on the current entry */
+html body.modern-mode.holo-mode .sel-menu.sel-menu{background:var(--holo-dialog) !important;color:var(--holo-text) !important;border:1px solid #111111 !important;border-radius:2px !important;padding:4px 0 !important;box-shadow:0 4px 16px rgba(0,0,0,.6) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body.modern-mode.holo-mode .sel-menu.sel-menu .sel-group{color:var(--holo-hint) !important;font:500 12px/1.2 Roboto,sans-serif !important;letter-spacing:.5px;text-transform:uppercase;border-bottom:0 !important;margin:0 !important;padding:10px 16px 4px !important}
+/* the Holo entry of the layout menu is drawn in Holo, wherever the menu is open. Like the other looks' entries (button.th-<key>,
+   without a look class), these rules are in every bundle, so each entry in the menu shows its own look and the hover shows
+   that look. The other entries are not restyled here. */
+html body .sel-menu.sel-menu button.th-holo{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;padding:12px 40px 12px 16px !important;position:relative !important;color:#f3f3f3 !important;font:400 16px/1.2 Roboto,sans-serif !important;width:100% !important;text-align:left !important}
+html body .sel-menu.sel-menu button.th-holo:hover,
+html body .sel-menu.sel-menu button.th-holo:focus-visible{background:rgba(51,181,229,.4) !important;color:#ffffff !important}
+html body .sel-menu.sel-menu button.th-holo.active:not(:hover){color:#33b5e5 !important;font-weight:500 !important;background:transparent !important}
+html body .sel-menu.sel-menu button.th-holo .check{position:absolute !important;right:14px !important;top:50% !important;transform:translateY(-50%) !important;float:none !important;display:block !important;margin:0 !important;color:#33b5e5 !important}
+html body .sel-menu.sel-menu button.th-holo:hover .check,
+html body .sel-menu.sel-menu button.th-holo:focus-visible .check{color:#ffffff !important}
+html body.modern-mode.holo-mode .lang-menu{background:var(--holo-dialog);border:1px solid #111111;border-radius:2px;box-shadow:0 4px 16px rgba(0,0,0,.6);padding:4px 0}
+/* the layout guide: the scrim is the Holo dialog dim; its buttons are the Holo buttons above */
+html body.modern-mode.holo-mode .theme-guide-overlay{background:rgba(0,0,0,.6)}
+html body.modern-mode.holo-mode .theme-guide-detail h3{color:var(--holo-text)}
+html body.modern-mode.holo-mode .theme-guide-detail p{color:var(--holo-text2)}
+
+/* Holo has no Modern motion. The Modern classes (scroll reveal, character stagger, arrival tilt) hide their content until
+   an animation shows it, and an animation would hide it for good here, so the classes are shown in their final state and
+   every animation and transition is stopped. Holo also has no blur and no shadow, except the dialog and the popups. */
+html body.modern-mode.holo-mode *,
+html body.modern-mode.holo-mode *::before,
+html body.modern-mode.holo-mode *::after{animation:none !important;transition:none !important;text-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important;box-shadow:none !important}
+html body.modern-mode.holo-mode .modern-reveal,
+html body.modern-mode.holo-mode .modern-reveal.is-visible,
+html body.modern-mode.holo-mode .char-stagger .char,
+html body.modern-mode.holo-mode .modern-reveal .char,
+html body.modern-mode.holo-mode .modern-reveal.is-visible .char-stagger .char,
+html body.modern-mode.holo-mode footer .char-stagger .char{opacity:1 !important;transform:none !important;filter:none !important}
+html body.modern-mode.holo-mode .monitor-stage .monitor img{opacity:1 !important;transform:none !important}
+html body.modern-mode.holo-mode .lq-lights{display:none !important}
+html body.modern-mode.holo-mode #settingsOverlay .settings-panel{box-shadow:0 8px 24px rgba(0,0,0,.6) !important}

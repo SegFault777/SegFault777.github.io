@@ -27,7 +27,7 @@ Open `http://localhost:8000/index.html`.
 ## Deploying
 
 In the repository settings, set **Pages** to serve the `main` branch from the root. Pushing to `main` updates the
-site. All stylesheet and script URLs carry a `?v=` value (currently `1.5`); bump it when a file changes so browsers
+site. All stylesheet and script URLs carry a `?v=` value (currently `1.11`); bump it when a file changes so browsers
 reload it.
 
 ## What is on the page
@@ -63,7 +63,7 @@ x86 emulator, with **32 MB of RAM** and 8 MB of video memory.
 
 ## Layouts (themes)
 
-The site has **31 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
+The site has **32 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
 one in **Settings → Layout**, or switch between Retro and Modern with the header toggle.
 
 **Retro family:** Retro, OldRetro, Luna (Windows XP), Royale (Windows XP "Royale" colour scheme; not a default, chosen in Settings), Zune (the dark Windows XP "Zune" theme; not a default, chosen in Settings), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
@@ -71,8 +71,8 @@ Platinum Lime, Platinum Magenta (Mac OS 9). NeXTSTEP uses exact colours sampled 
 with the dock column on the right; its logo and application icons are not reproduced. OS/2 uses the exact colours
 of an OS/2 Warp 3 screen; the Warp wallpaper and logo are not reproduced.
 
-**Modern family:** Modern, Mid Aqua (Mac OS X 10.4–10.9), Modern Aqua (10.10–10.15), Material, Plastik (KDE 3.5),
-Modern Glass, Aero, Breeze, Flat, Flat Metro, Fluent, Adwaita, Mica, Oxygen, Sequoia, Liquid Glass, Neumorphism, Neobrutalism.
+**Modern family:** Modern, Mid Aqua (Mac OS X 10.4–10.9), Modern Aqua (10.10–10.15), Material 1, Material 3, Holo, Plastik (KDE 3.5),
+Modern Glass, Aero, Breeze, Flat, Flat Metro, Fluent, Adwaita, Mica, Oxygen, Sequoia, Liquid Glass, Neumorphism, Neobrutalism, Bento Grid.
 
 Each visitor starts with a layout that matches their operating system:
 
@@ -95,13 +95,16 @@ Each visitor starts with a layout that matches their operating system:
 | NeXTSTEP | NeXTSTEP |
 | OS/2 Warp 1 – Warp 4 | OS/2 |
 | BeOS DR1 – R5 | BeOS |
-| Android (all devices) | Material |
+| Android 4.0 – 4.4 | Holo |
+| Android 5.0 – 8.1 | Material 1 |
+| Android 9.0 – 11 | Material 2 |
+| Android 12 and later, or an Android version the browser does not give | Material 3 |
 | iOS, iPadOS | Sequoia |
 | Linux (GNOME) | Adwaita |
 | Anything else | Modern |
 
 Not chosen automatically: OldRetro (only in special cases), Platinum Lime and Platinum Magenta, Modern Glass, Plastik,
-Breeze and Oxygen (a KDE version cannot be detected), Neumorphism and Neobrutalism. Browsers cannot report the classic Mac, NeXTSTEP, OS/2 and BeOS
+Breeze and Oxygen (a KDE version cannot be detected), Neumorphism, Neobrutalism and Bento Grid. Browsers cannot report the classic Mac, NeXTSTEP, OS/2 and BeOS
 systems reliably, so those are matched by the names their user agents contain. Safari and Chromium freeze the macOS
 version at 10_15_7 in the user agent; Chromium's Client Hints give the real version, and Safari cannot tell Catalina
 from Sequoia.
@@ -206,7 +209,7 @@ needs no build step except running `tools/build_css_bundles.py` after editing a 
 
 ## Version
 
-Website version **1.5**. The OS version is in the MiniWin repository.
+Website version **1.11**. The OS version is in the MiniWin repository.
 
 ## License
 

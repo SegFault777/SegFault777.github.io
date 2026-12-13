@@ -1,0 +1,202 @@
+/* Material 1 (Material Design, the default look of Android 5.0 to 8.1). The colours are the ones of the reference
+   screens: the toolbar and the accent are Blue 500 #2196F3 (the toolbar is the accent colour), the ground is #FAFAFA, the
+   raised button is #E0E0E0 with the 2 dp shadow and its text #161616 (focused #D5D5D5, pressed #D6D6D6 with the 8 dp shadow,
+   disabled #DFDFDF with grey text #9C9C9C), the flat button is blue text, the cards and dialogs are white with elevation,
+   and the switch is the reference image's switch: a 36 x 14 px track and a 20 px thumb that sits 3 px above and below
+   the track, flush with one end (OFF: left, ON: right). OFF is a #DADCE0 track with a white thumb and a shadow; ON is a
+   #8AB4F8 track with a #1A73E8 thumb and a shadow. Text is Roboto: Regular for text, Medium for
+   titles and buttons. Corners are 2 px. Elevation shadows are the Material 1 ones (2, 4, 8 and 24 dp).
+   The Modern motion and effects are switched off here, because Material 1 has none of them at rest.
+   Roboto (weights 300, 400, 500, 700) is loaded by the import at the top of 46-material.css, which every bundle carries.
+   Selectors use html body.modern-mode.material-1-mode so they beat the Modern rules they replace. */
+
+html body.modern-mode.material-1-mode{
+  --m1-accent:#2196F3; --m1-accent-dark:#1976D2; --m1-ground:#FAFAFA; --m1-surface:#FFFFFF; --m1-text:#212121;
+  --m1-text2:#757575; --m1-hint:#9E9E9E; --m1-divider:#E0E0E0; --m1-button:#E0E0E0; --m1-button-focus:#D5D5D5;
+  --m1-button-pressed:#D6D6D6; --m1-button-disabled:#DFDFDF; --m1-hover:#EEEEEE; --m1-track-off:#C2C2C2;
+  --m1-thumb-off:#F1F1F1;
+  --m1-elev-2:0 2px 2px 0 rgba(0,0,0,.14),0 3px 1px -2px rgba(0,0,0,.2),0 1px 5px 0 rgba(0,0,0,.12);
+  --m1-elev-4:0 4px 5px 0 rgba(0,0,0,.14),0 1px 10px 0 rgba(0,0,0,.12),0 2px 4px -1px rgba(0,0,0,.2);
+  --m1-elev-8:0 8px 10px 1px rgba(0,0,0,.14),0 3px 14px 2px rgba(0,0,0,.12),0 5px 5px -3px rgba(0,0,0,.2);
+  --m1-elev-24:0 11px 15px -7px rgba(0,0,0,.2),0 24px 38px 3px rgba(0,0,0,.14),0 9px 46px 8px rgba(0,0,0,.12);
+  color:var(--m1-text);
+  background-color:var(--m1-ground);
+  background-image:none;
+  background-attachment:scroll;
+  font-family:Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-weight:300;
+}
+html body.modern-mode.material-1-mode *{font-family:Roboto,"Helvetica Neue",Arial,sans-serif !important}
+html body.modern-mode.material-1-mode pre,
+html body.modern-mode.material-1-mode pre *,
+html body.modern-mode.material-1-mode code{font-family:"Droid Sans Mono","Roboto Mono",Menlo,Monaco,"Courier New",monospace !important}
+html body.modern-mode.material-1-mode ::selection{background:rgba(33,150,243,.3);color:#212121}
+html body.modern-mode.material-1-mode :focus-visible{outline:2px solid var(--m1-accent);outline-offset:2px}
+
+/* toolbar: the accent colour, elevation 4 dp, white title and tabs; the active tab has the white 2 dp indicator */
+html body.modern-mode.material-1-mode .top{background:var(--m1-accent);border:0;box-shadow:var(--m1-elev-4)}
+html body.modern-mode.material-1-mode .top .nav a,
+html body.modern-mode.material-1-mode .top .lang-btn{color:rgba(255,255,255,.7);background:transparent;border:0;border-radius:0;box-shadow:none;font:400 14px/1.2 Roboto,sans-serif;letter-spacing:.5px;text-transform:uppercase;padding:18px 14px;text-shadow:none}
+html body.modern-mode.material-1-mode .top .nav a:hover,
+html body.modern-mode.material-1-mode .top .lang-btn:hover{background:rgba(255,255,255,.12);color:#ffffff}
+html body.modern-mode.material-1-mode .top .nav a.active,
+html body.modern-mode.material-1-mode .top .lang.open .lang-btn{color:#ffffff;background:transparent;box-shadow:inset 0 -2px 0 #ffffff}
+html body.modern-mode.material-1-mode .top .style-switch{background:transparent;border:0;box-shadow:none}
+html body.modern-mode.material-1-mode .top .style-label{color:rgba(255,255,255,.7);font:400 13px/1 Roboto,sans-serif;letter-spacing:0;text-shadow:none}
+html body.modern-mode.material-1-mode .top .style-label:last-child{color:#ffffff}
+html body.modern-mode.material-1-mode .top .settings-btn{color:#ffffff;background:transparent;border:0;border-radius:50%;box-shadow:none}
+html body.modern-mode.material-1-mode .top .settings-btn:hover{background:rgba(255,255,255,.15)}
+
+/* switch: the reference image's switch. The button is the 36 x 14 px track, the span is the 20 px thumb (3 px above and
+   below the track). OFF: the thumb is flush with the left end of the track; ON: flush with the right end (36 - 20 = 16 px in). */
+html body.modern-mode.material-1-mode .top .style-toggle,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle{position:relative !important;width:36px !important;height:14px !important;min-width:0 !important;min-height:0 !important;margin:0 6px !important;padding:0 !important;border:0 !important;border-radius:7px !important;background:#DADCE0 !important;box-shadow:none !important;box-sizing:border-box !important;overflow:visible !important}
+html body.modern-mode.material-1-mode .top .style-toggle::before,
+html body.modern-mode.material-1-mode .top .style-toggle::after,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle::before,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle::after,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle::before,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle::after{content:none !important;display:none !important}
+html body.modern-mode.material-1-mode .top .style-toggle span,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle span,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle span{position:absolute !important;top:-3px !important;bottom:auto !important;left:0 !important;width:20px !important;height:20px !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:#FFFFFF !important;box-shadow:0 1px 3px rgba(0,0,0,.35) !important}
+html body.modern-mode.material-1-mode .top .style-toggle[aria-pressed="true"],
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"],
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"]{background:#8AB4F8 !important}
+html body.modern-mode.material-1-mode .top .style-toggle[aria-pressed="true"] span,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle[aria-pressed="true"] span,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle[aria-pressed="true"] span{left:16px !important;background:#1A73E8 !important}
+/* the switch moves: the thumb slides and the track changes colour over 200 ms on the Material standard curve. The rule is
+   on only once the start-up state is drawn (html.switch-ready, set by theme.js), so the page load does not slide the switch,
+   and it is off under reduce-motion (html.reduce-motion), which the Modern motion rules turn off. */
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode .top .style-toggle,
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle,
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle{transition:background-color .2s cubic-bezier(.4,0,.2,1) !important}
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode .top .style-toggle span,
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode #settingsOverlay #settingsKpToggle span,
+html.switch-ready:not(.reduce-motion) body.modern-mode.material-1-mode #settingsOverlay #settingsMotionToggle span{transition:left .2s cubic-bezier(.4,0,.2,1),background-color .2s cubic-bezier(.4,0,.2,1) !important}
+html body.modern-mode.material-1-mode #settingsOverlay .style-switch{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;padding:0 !important;margin:0 !important;height:auto !important;min-height:0 !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-kp-state{display:none}
+
+/* type: Light for the display size, Regular for text, Medium for titles */
+html body.modern-mode.material-1-mode .hero h1,
+html body.modern-mode.material-1-mode .hero h1 span{color:var(--m1-text);font:300 72px/1 Roboto,sans-serif;letter-spacing:0;text-shadow:none}
+html body.modern-mode.material-1-mode .hero .slogan{color:var(--m1-accent);font:400 20px/1.4 Roboto,sans-serif;text-shadow:none}
+html body.modern-mode.material-1-mode .hero p,
+html body.modern-mode.material-1-mode .head p{color:var(--m1-text2);font:300 16px/1.6 Roboto,sans-serif;text-shadow:none}
+html body.modern-mode.material-1-mode .head h2{color:var(--m1-text);font:300 34px/1.2 Roboto,sans-serif;letter-spacing:0;text-shadow:none}
+html body.modern-mode.material-1-mode .eyebrow{color:var(--m1-accent);font:400 12px/1.2 Roboto,sans-serif;letter-spacing:1px;text-transform:uppercase;text-shadow:none}
+html body.modern-mode.material-1-mode .tag,
+html body.modern-mode.material-1-mode .badge{background:var(--m1-button);color:#161616;border:0;border-radius:16px;box-shadow:none;font:400 12px/1 Roboto,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-shadow:none;padding:6px 12px}
+html body.modern-mode.material-1-mode footer{color:var(--m1-text2);background:transparent;border-top:1px solid var(--m1-divider);text-shadow:none}
+html body.modern-mode.material-1-mode a{color:#0081D7}
+
+/* buttons: the raised grey button with its states (normal, focused, pressed, disabled); the primary one is the accent;
+   the flat one is blue text on no surface */
+html body.modern-mode.material-1-mode .btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;min-width:88px;height:36px;padding:0 16px;background:var(--m1-button);color:#161616;border:0;border-radius:2px;box-shadow:var(--m1-elev-2);font:400 14px/1 Roboto,sans-serif;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;text-shadow:none}
+html body.modern-mode.material-1-mode .btn:focus-visible{background:var(--m1-button-focus);outline:none}
+html body.modern-mode.material-1-mode .btn:active{background:var(--m1-button-pressed);box-shadow:var(--m1-elev-8)}
+html body.modern-mode.material-1-mode .btn.primary{background:var(--m1-accent);color:#ffffff}
+html body.modern-mode.material-1-mode .btn.primary:focus-visible{background:var(--m1-accent-dark);outline:none}
+html body.modern-mode.material-1-mode .btn.primary:active{background:var(--m1-accent-dark);box-shadow:var(--m1-elev-8)}
+html body.modern-mode.material-1-mode .btn.outline{background:transparent;color:#0081D7;box-shadow:none}
+html body.modern-mode.material-1-mode .btn.outline:focus-visible,
+html body.modern-mode.material-1-mode .btn.outline:active{background:rgba(33,150,243,.12);box-shadow:none}
+html body.modern-mode.material-1-mode .btn[disabled],
+html body.modern-mode.material-1-mode .btn:disabled{background:var(--m1-button-disabled);color:#9C9C9C;box-shadow:none}
+
+/* surfaces: white cards and dialogs with elevation 2 dp; a card's title is plain text on the card */
+html body.modern-mode.material-1-mode .panel,
+html body.modern-mode.material-1-mode .monitor{background:var(--m1-surface);border:0;border-radius:2px;box-shadow:var(--m1-elev-2);overflow:visible;position:relative;color:var(--m1-text)}
+html body.modern-mode.material-1-mode .panel-head{background:transparent;border:0;box-shadow:none;height:auto;min-height:0;padding:16px 16px 8px;margin:0;color:var(--m1-text);font:400 16px/1.2 Roboto,sans-serif;letter-spacing:0;text-transform:none;text-align:left;display:flex;align-items:center}
+html body.modern-mode.material-1-mode .panel-head::before,
+html body.modern-mode.material-1-mode .panel::before,
+html body.modern-mode.material-1-mode .panel::after{content:none !important;display:none !important}
+html body.modern-mode.material-1-mode .panel-head > span:not(.wc):not(.lq-lights){background:none;border:0;padding:0;color:var(--m1-text);font:400 16px/1.2 Roboto,sans-serif}
+html body.modern-mode.material-1-mode .panel-head .wc{display:none}
+html body.modern-mode.material-1-mode .panel-head[data-status]::after{display:none}
+html body.modern-mode.material-1-mode .card,
+html body.modern-mode.material-1-mode .fact{background:var(--m1-surface);border:0;border-radius:2px;box-shadow:var(--m1-elev-2);color:var(--m1-text)}
+html body.modern-mode.material-1-mode .card h3,
+html body.modern-mode.material-1-mode .fact strong{color:var(--m1-text);font:400 18px/1.3 Roboto,sans-serif}
+html body.modern-mode.material-1-mode .card p,
+html body.modern-mode.material-1-mode .fact small{color:var(--m1-text2);font:300 14px/1.55 Roboto,sans-serif}
+html body.modern-mode.material-1-mode .note{background:#323232;color:#ffffff;border:0;border-radius:2px;box-shadow:var(--m1-elev-4)}
+html body.modern-mode.material-1-mode .image-credit{color:var(--m1-text2);font:300 12px/1.4 Roboto,sans-serif}
+html body.modern-mode.material-1-mode .terminal{background:#263238;border:0;border-radius:2px;box-shadow:var(--m1-elev-2)}
+html body.modern-mode.material-1-mode .terminal .panel-head,
+html body.modern-mode.material-1-mode .terminal .panel-head > span:not(.wc):not(.lq-lights){color:#ECEFF1}
+html body.modern-mode.material-1-mode .terminal pre{color:#ECEFF1;background:transparent}
+html body.modern-mode.material-1-mode .terminal pre .dim{color:#78909C}
+html body.modern-mode.material-1-mode .terminal pre .cyan{color:#90CAF9}
+html body.modern-mode.material-1-mode .terminal pre .green{color:#A5D6A7}
+html body.modern-mode.material-1-mode details.panel summary{color:var(--m1-text);font:400 16px/1.4 Roboto,sans-serif}
+html body.modern-mode.material-1-mode .changes-ver li{color:var(--m1-text2)}
+
+/* the screenshot is a card with elevation, without the Modern tilt */
+html body.modern-mode.material-1-mode .monitor-stage{perspective:none;transform-style:flat}
+html body.modern-mode.material-1-mode .monitor-stage .monitor{transform:none !important;transform-style:flat;padding:0;background:var(--m1-surface);border:0;border-radius:2px;box-shadow:var(--m1-elev-2) !important;backdrop-filter:none;-webkit-backdrop-filter:none;will-change:auto;animation:none !important;transition:none !important;opacity:1 !important}
+html body.modern-mode.material-1-mode .monitor-stage .monitor img{border:0;border-radius:2px;box-shadow:none;background:#000000;transform:none}
+html body.modern-mode.material-1-mode .monitor-stage .image-credit{color:var(--m1-text2);transform:none !important;opacity:1 !important;transition:none !important}
+html body.modern-mode.material-1-mode .demo-panel{border-radius:2px}
+html body.modern-mode.material-1-mode .demo-bar{background:var(--m1-surface);border-top:1px solid var(--m1-divider);color:var(--m1-text2)}
+html body.modern-mode.material-1-mode .demo-status{color:var(--m1-text2);font:300 14px/1.4 Roboto,sans-serif}
+
+/* settings: a dialog (white, elevation 24 dp, 2 px corners); the title is 20 sp Medium in black; each setting is a row;
+   the spinner is the Material 1 field with an underline that turns blue (2 px) when it has focus; the close button is a
+   plain grey X icon on a round grey press state */
+html body.modern-mode.material-1-mode #settingsOverlay .settings-backdrop{background:rgba(0,0,0,.4)}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-panel{background:var(--m1-surface);border:0;border-radius:2px;box-shadow:var(--m1-elev-24);color:var(--m1-text)}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-head{background:transparent;border:0;box-shadow:none;color:#000000;font:400 20px/28px Roboto,sans-serif;padding:24px 24px 16px}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-head .wc-min,
+html body.modern-mode.material-1-mode #settingsOverlay .settings-head .wc-max{display:none}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-body{padding:0 24px 24px}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-row{margin:0;padding:12px 0;border-bottom:0}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-row-label{color:#000000;font:300 16px/1.3 Roboto,sans-serif}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-help-btn{background:transparent;color:var(--m1-text2);border:1px solid #BDBDBD;border-radius:50%;box-shadow:none}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-help-btn:hover{background:var(--m1-hover)}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-lang-select{background:transparent;color:#000000;border:0;border-bottom:1px solid #BDBDBD;border-radius:0;height:40px;padding:0 4px;font:300 16px/1.2 Roboto,sans-serif;box-shadow:none}
+html body.modern-mode.material-1-mode #settingsOverlay .settings-lang-select:focus{outline:none;border-bottom:2px solid var(--m1-accent)}
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose{width:40px !important;height:40px !important;min-width:40px !important;min-height:40px !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:50% !important;background:transparent !important;box-shadow:none !important;color:var(--m1-text2) !important;display:inline-flex !important;align-items:center;justify-content:center}
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose:hover{background:var(--m1-hover) !important}
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose:active,
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose:focus-visible{background:rgba(0,0,0,.12) !important;outline:none !important}
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose svg{display:block !important;width:28px !important;height:28px !important;fill:none !important;stroke:currentColor !important;stroke-width:0.75 !important;stroke-linecap:square !important;overflow:visible !important}
+html body.modern-mode.material-1-mode #settingsOverlay #settingsClose .g-breeze{display:none !important}
+
+/* the layout menu and the language menu: white popups with elevation 8 dp; each entry is 48 dp high, grey when hovered,
+   and the current one is in the accent colour with a check mark */
+html body.modern-mode.material-1-mode .sel-menu.sel-menu,
+html body.modern-mode.material-1-mode .lang-menu{background:var(--m1-surface) !important;color:var(--m1-text) !important;border:0 !important;border-radius:2px !important;padding:8px 0 !important;box-shadow:var(--m1-elev-8) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body.modern-mode.material-1-mode .sel-menu.sel-menu .sel-group{color:var(--m1-text2) !important;font:400 14px/1.2 Roboto,sans-serif !important;border-bottom:0 !important;margin:0 !important;padding:16px 16px 8px !important}
+/* the Material 1 entry of the layout menu is drawn in Material 1, wherever the menu is open; like the other looks' entries
+   (button.th-<key>, without a look class), it is in every bundle, so each entry shows its own look and the hover shows it.
+   The other entries are not restyled here. Text is the thin Material 1 weight. */
+html body .sel-menu.sel-menu button.th-material-1{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;padding:0 40px 0 16px !important;height:48px !important;line-height:48px !important;position:relative !important;color:#212121 !important;font:300 16px/48px Roboto,sans-serif !important;width:100% !important;text-align:left !important}
+html body .sel-menu.sel-menu button.th-material-1:hover,
+html body .sel-menu.sel-menu button.th-material-1:focus-visible{background:#EEEEEE !important;color:#212121 !important}
+html body .sel-menu.sel-menu button.th-material-1.active:not(:hover){color:#2196F3 !important;font-weight:300 !important;background:transparent !important}
+html body .sel-menu.sel-menu button.th-material-1 .check{position:absolute !important;right:16px !important;top:50% !important;transform:translateY(-50%) !important;float:none !important;display:block !important;margin:0 !important;color:#2196F3 !important}
+html body .sel-menu.sel-menu button.th-material-1:hover .check,
+html body .sel-menu.sel-menu button.th-material-1:focus-visible .check{color:#2196F3 !important}
+
+/* the layout guide: the scrim of a Material dialog */
+html body.modern-mode.material-1-mode .theme-guide-overlay{background:rgba(0,0,0,.4)}
+html body.modern-mode.material-1-mode .theme-guide-detail h3{color:var(--m1-text)}
+html body.modern-mode.material-1-mode .theme-guide-detail p{color:var(--m1-text2)}
+
+/* Material 1 has no Modern motion at rest: the scroll-reveal, character stagger and arrival classes show their final state,
+   and every animation, transition and text shadow of the Modern base is stopped (box shadows are kept: they are the
+   Material elevation) */
+html body.modern-mode.material-1-mode *,
+html body.modern-mode.material-1-mode *::before,
+html body.modern-mode.material-1-mode *::after{animation:none !important;transition:none !important;text-shadow:none !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html body.modern-mode.material-1-mode .modern-reveal,
+html body.modern-mode.material-1-mode .modern-reveal.is-visible,
+html body.modern-mode.material-1-mode .char-stagger .char,
+html body.modern-mode.material-1-mode .modern-reveal .char,
+html body.modern-mode.material-1-mode .modern-reveal.is-visible .char-stagger .char,
+html body.modern-mode.material-1-mode footer .char-stagger .char{opacity:1 !important;transform:none !important;filter:none !important}
+html body.modern-mode.material-1-mode .monitor-stage .monitor img{opacity:1 !important}
+html body.modern-mode.material-1-mode .lq-lights{display:none !important}

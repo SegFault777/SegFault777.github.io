@@ -205,3 +205,56 @@ html body.brushed-mode .panel:not(.card).terminal{background:#000000 !important;
 html body.brushed-mode .panel:not(.card) strong,html body.brushed-mode .panel:not(.card) h3,html body.brushed-mode .panel:not(.card) p{color:#111111}
 html body.brushed-mode .panel:not(.card) small,html body.brushed-mode .panel:not(.card) .fact small{color:#333333}
 html body.brushed-mode .panel:not(.card) .char{color:inherit}
+
+/* ---- Brushed Metal, window frames (after the reference photos): every window has a thick metal bezel with brushed
+   streaks (the metal strip: a bright centre fading to darker edges), a title bar that is part of the bezel, and a white
+   content well set inside the bezel. Cards get the same bezel, with the well drawn behind their text. ---- */
+
+html body.brushed-mode:not(.oldretro-mode) .panel{background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(255,255,255,.2) 32%,rgba(255,255,255,0) 62%,rgba(0,0,0,.16) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;padding:14px;border:1px solid #3a3a3a !important;border-radius:11px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 2px rgba(0,0,0,.1),0 0 0 1px rgba(0,0,0,.2),0 12px 24px rgba(0,0,0,.36) !important}
+html body.brushed-mode:not(.oldretro-mode) .panel-head{margin:-14px -14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.1) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;border-bottom:1px solid #5b5b5b;border-radius:10px 10px 0 0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 1px 0 rgba(255,255,255,.4) !important;text-shadow:0 1px 0 rgba(255,255,255,.85)}
+html body.brushed-mode:not(.oldretro-mode) .panel:not(.card):not(.terminal) > :not(.panel-head):not(summary){background:#fff !important;border:1px solid #7a7a7a !important;border-radius:5px !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.14) !important}
+html body.brushed-mode:not(.oldretro-mode) .card{position:relative;isolation:isolate;padding:28px 26px 26px}
+html body.brushed-mode:not(.oldretro-mode) .card::before{content:"";position:absolute;inset:14px;z-index:-1;background:#fff !important;border:1px solid #7a7a7a !important;border-radius:5px !important;box-shadow:inset 0 1px 2px rgba(0,0,0,.14) !important}
+
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-panel{background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(255,255,255,.2) 32%,rgba(255,255,255,0) 62%,rgba(0,0,0,.16) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;padding:14px;border:1px solid #3a3a3a !important;border-radius:11px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),inset 0 0 0 2px rgba(0,0,0,.1),0 14px 34px rgba(0,0,0,.42) !important}
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-head{margin:-14px -14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.1) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;border-bottom:1px solid #5b5b5b;border-radius:10px 10px 0 0 !important}
+html body.brushed-mode:not(.oldretro-mode) #settingsOverlay .settings-body{background:#fff !important;border:1px solid #7a7a7a !important;border-radius:5px !important}
+
+/* dropdown lists: the same metal bezel for Brushed Metal, Old Aqua and Mid Aqua (they share this list) */
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu{background:linear-gradient(180deg,rgba(0,0,0,.16) 0%,rgba(255,255,255,.2) 32%,rgba(255,255,255,0) 62%,rgba(0,0,0,.16) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;padding:6px;border:1px solid #3a3a3a !important;border-radius:9px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 10px 22px rgba(0,0,0,.35) !important;backdrop-filter:none;-webkit-backdrop-filter:none}
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]),
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]),
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]){
+  color:#111;background:transparent;border:0;border-radius:5px;box-shadow:none;text-shadow:0 1px 0 rgba(255,255,255,.7);font-weight:600
+}
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button:not([class*="th-"]):hover{
+  background:linear-gradient(180deg,#7db0ff,#2f6fe0);color:#fff;text-shadow:none
+}
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-brushed,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-aqua,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-modern-aqua{
+  background:transparent !important;border:0 !important;border-radius:5px !important;box-shadow:none !important;color:#111 !important;text-shadow:0 1px 0 rgba(255,255,255,.7) !important;font-weight:700 !important;width:100%;text-align:left !important
+}
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-brushed.active,
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-brushed:hover,
+html body.brushed-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-brushed:focus-visible,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-aqua.active,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-aqua:hover,
+html body.aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-aqua:focus-visible,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-modern-aqua.active,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-modern-aqua:hover,
+html body.modern-aqua-mode:not(.oldretro-mode) .sel-menu.sel-menu button.th-modern-aqua:focus-visible{
+  background:linear-gradient(180deg,#7db0ff,#2f6fe0) !important;color:#fff !important;text-shadow:none !important
+}
+
+/* the title bar of a window (not a card) has an older, more specific rule; this one is as specific and comes later */
+html body.brushed-mode:not(.oldretro-mode) .panel:not(.card) .panel-head{
+  background:linear-gradient(180deg,rgba(255,255,255,.6) 0%,rgba(255,255,255,0) 55%,rgba(0,0,0,.1) 100%),url("../../assets/brushed-metal.png") repeat,#cfcfcf !important;
+  border-bottom:1px solid #5b5b5b !important;
+  border-radius:10px 10px 0 0 !important;
+  margin:-14px -14px 14px !important
+}
