@@ -5,7 +5,7 @@
   var links = document.querySelectorAll("[data-view]");
 
   /* URL tags: #miniwin, #themetest; Home is the bare address. fromRoute = the URL already says it, so nothing is pushed. */
-  var VIEW_HASHES = ["miniwin", "themetest", "minidaw", "utility", "githubrandom", "githubinspector"];
+  var VIEW_HASHES = ["miniwin", "themetest", "minidaw", "utility", "githubrandom", "githubinspector", "hexviewer"];
   function routeName() {
     var h = location.hash.replace(/^#/, "");
     return VIEW_HASHES.indexOf(h) >= 0 ? h : "home";

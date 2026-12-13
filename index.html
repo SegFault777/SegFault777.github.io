@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.14">
-<link rel="stylesheet" href="site/css/shell.css?v=1.14">
-<link rel="stylesheet" href="site/css/site.css?v=1.14">
+<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.15">
+<link rel="stylesheet" href="site/css/shell.css?v=1.15">
+<link rel="stylesheet" href="site/css/site.css?v=1.15">
 </head>
 <body>
 <header class="top"><div class="wrap topbar">
@@ -222,6 +222,11 @@
         <h3><a class="ut-link" href="#githubinspector" data-view="githubinspector" data-tt="riCardTitle">GitHub Repository Inspector</a></h3>
         <p data-tt="riCardDesc">Shows a GitHub repository's stars, languages, license, latest release, last commit and README at a glance.</p>
       </article>
+      <article class="panel card ut-card">
+        <span class="badge">BINARY</span>
+        <h3><a class="ut-link" href="#hexviewer" data-view="hexviewer" data-tt="hvCardTitle">Hex / Binary Viewer</a></h3>
+        <p data-tt="hvCardDesc">Opens a file as hex and ASCII, with offsets, 8/16/32-bit values, search and copy. Disk images also show MBR partitions.</p>
+      </article>
     </div>
   </div></section>
 </main>
@@ -245,6 +250,92 @@
         <button id="riGo" class="btn primary" type="button" data-tt="riGo">Inspect</button>
       </div>
       <div id="riResult" aria-live="polite"></div>
+    </div>
+  </div></section>
+</main>
+
+<main id="hexViewer">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="hvTag">UTILITY / HEX VIEWER</span>
+    <h1 data-tt="hvTitle">Hex / Binary Viewer</h1>
+    <p data-tt="hvIntro">Open a file to read its bytes. The file is read in this browser only and is never uploaded.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="hvBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="panel card hv-panel">
+      <h3 class="ri-h" data-tt="hvPick">Open a file</h3>
+      <div id="hvDrop" class="hv-drop">
+        <input id="hvFile" type="file" aria-label="Open a file">
+        <span data-tt="hvDrop">…or drop a file here</span>
+      </div>
+      <p id="hvNoFile" class="gr-note" data-tt="hvNoFile">No file yet.</p>
+    </div>
+    <div id="hvBody" class="hv-body" hidden>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvFileInfo">File</h3>
+        <div id="hvInfoBox" class="ri-stats"></div>
+        <h3 class="ri-h" data-tt="hvFileType">File type (from its first bytes)</h3>
+        <ul id="hvIdent" class="ri-legend"></ul>
+      </div>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvMbr">Disk image (MBR)</h3>
+        <div id="hvMbrBox" class="hv-mbr"></div>
+      </div>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvViewer">Hex view</h3>
+        <div class="hv-controls">
+          <label class="hv-field"><span data-tt="hvOffsetLabel">Offset (hex)</span>
+            <div class="gr-chipbox"><input id="hvOffset" type="text" autocomplete="off" spellcheck="false" data-tt-ph="hvOffsetPh" placeholder="e.g. 0x1BE"></div></label>
+          <button id="hvGoOffset" class="btn" type="button" data-tt="hvGoOffset">Go</button>
+          <button id="hvPrev" class="btn" type="button" data-tt="hvPrev">← Previous</button>
+          <button id="hvNext" class="btn" type="button" data-tt="hvNext">Next →</button>
+        </div>
+        <p id="hvOffMsg" class="gr-status gr-error"></p>
+        <p id="hvPageInfo" class="gr-note"></p>
+        <div id="hvView" class="hv-view"><div id="hvGrid" class="hv-grid"></div></div>
+        <p class="gr-note" data-tt="hvViewNote">Click a byte to select it. Shift-click or drag to select a range.</p>
+      </div>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvValues">Values at the selected offset</h3>
+        <div class="hv-endian" role="radiogroup" aria-label="Byte order">
+          <span data-tt="hvEndian">Byte order</span>
+          <label><input type="radio" name="hvEndian" value="little" checked> <span data-tt="hvLittle">Little-endian</span></label>
+          <label><input type="radio" name="hvEndian" value="big"> <span data-tt="hvBig">Big-endian</span></label>
+        </div>
+        <p id="hvSelLine" class="gr-note"></p>
+        <div id="hvValues" class="hv-values"></div>
+      </div>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvSearch">Search</h3>
+        <div class="hv-controls">
+          <label class="hv-field"><span data-tt="hvSearchMode">Kind</span>
+            <select id="hvMode"><option value="hex" data-tt="hvModeHex">Hex bytes (?? = any byte)</option><option value="text" data-tt="hvModeText">Text (UTF-8)</option></select></label>
+          <label class="hv-field hv-grow"><span data-tt="hvPattern">Pattern</span>
+            <div class="gr-chipbox"><input id="hvPattern" type="text" autocomplete="off" spellcheck="false" data-tt-ph="hvPatternPh" placeholder="e.g. 50 4B 03 04 · 50 4B ?? · hello"></div></label>
+        </div>
+        <div class="hv-controls">
+          <button id="hvFindNext" class="btn primary" type="button" data-tt="hvFindNext">Find next</button>
+          <button id="hvFindFirst" class="btn" type="button" data-tt="hvFindFirst">Find from start</button>
+          <button id="hvStop" class="btn" type="button" data-tt="hvStop" disabled>Stop</button>
+        </div>
+        <p id="hvSearchMsg" class="gr-status"></p>
+      </div>
+      <div class="panel card hv-panel">
+        <h3 class="ri-h" data-tt="hvCopy">Copy hex</h3>
+        <div class="hv-controls">
+          <label class="hv-field"><span data-tt="hvCopyStart">Start offset (hex)</span>
+            <div class="gr-chipbox"><input id="hvCopyStart" type="text" autocomplete="off" spellcheck="false" placeholder="0x0"></div></label>
+          <label class="hv-field"><span data-tt="hvCopyLen">Length (bytes)</span>
+            <div class="gr-chipbox"><input id="hvCopyLen" type="number" min="1" step="1" value="16"></div></label>
+        </div>
+        <div class="hv-controls">
+          <button id="hvCopySpaced" class="btn primary" type="button" data-tt="hvCopySpaced">Copy spaced hex</button>
+          <button id="hvCopyCompact" class="btn" type="button" data-tt="hvCopyCompact">Copy compact hex</button>
+          <button id="hvCopyC" class="btn" type="button" data-tt="hvCopyC">Copy as C bytes</button>
+        </div>
+        <p id="hvCopyMsg" class="gr-status"></p>
+        <p class="gr-note" data-tt="hvCopyNote">The range follows the selection, and you can type it too. At most 1 MiB at a time.</p>
+      </div>
     </div>
   </div></section>
 </main>
@@ -290,23 +381,24 @@
 </div>
 
 <!-- Home page scripts (classic, in this order): shared state and texts, then the modules, then main.js starts them. -->
-<script src="site/js/core/state.js?v=1.14"></script>
-<script src="site/js/core/shell.js?v=1.14"></script>
-<script src="site/js/data/main-i18n.js?v=1.14"></script>
-<script src="site/js/data/minidaw-i18n.js?v=1.14"></script>
-<script src="site/js/core/theme-sync.js?v=1.14"></script>
-<script src="site/js/views/oldretro-home.js?v=1.14"></script>
-<script src="site/js/core/bridge.js?v=1.14"></script>
-<script src="site/js/core/router.js?v=1.14"></script>
-<script src="site/js/core/lang.js?v=1.14"></script>
-<script src="site/js/core/mobile-nav.js?v=1.14"></script>
-<script src="site/js/core/settings-gear.js?v=1.14"></script>
-<script src="miniwin/js/ui/char-split.js?v=1.14"></script>
-<script src="site/js/views/minidaw-reveal.js?v=1.14"></script>
-<script src="site/js/views/github-random.js?v=1.14"></script>
-<script src="site/js/views/github-inspector.js?v=1.14"></script>
-<script src="site/js/main.js?v=1.14"></script>
-<script src="site/js/views/logo-ink.js?v=1.14"></script>
-<script src="site/js/views/minidaw-bar.js?v=1.14"></script>
+<script src="site/js/core/state.js?v=1.15"></script>
+<script src="site/js/core/shell.js?v=1.15"></script>
+<script src="site/js/data/main-i18n.js?v=1.15"></script>
+<script src="site/js/data/minidaw-i18n.js?v=1.15"></script>
+<script src="site/js/core/theme-sync.js?v=1.15"></script>
+<script src="site/js/views/oldretro-home.js?v=1.15"></script>
+<script src="site/js/core/bridge.js?v=1.15"></script>
+<script src="site/js/core/router.js?v=1.15"></script>
+<script src="site/js/core/lang.js?v=1.15"></script>
+<script src="site/js/core/mobile-nav.js?v=1.15"></script>
+<script src="site/js/core/settings-gear.js?v=1.15"></script>
+<script src="miniwin/js/ui/char-split.js?v=1.15"></script>
+<script src="site/js/views/minidaw-reveal.js?v=1.15"></script>
+<script src="site/js/views/github-random.js?v=1.15"></script>
+<script src="site/js/views/github-inspector.js?v=1.15"></script>
+<script src="site/js/views/hex-viewer.js?v=1.15"></script>
+<script src="site/js/main.js?v=1.15"></script>
+<script src="site/js/views/logo-ink.js?v=1.15"></script>
+<script src="site/js/views/minidaw-bar.js?v=1.15"></script>
 </body>
 </html>

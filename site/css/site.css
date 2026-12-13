@@ -50,9 +50,9 @@
 
   /* Utility view and GitHub Random Pages (index.html). The grid and its cards are the 02 grid of the MiniWin page
      (.grid > .panel.card with a badge, a title and text), so the look rules of each layout apply to them unchanged. */
-  #utility, #githubRandom, #githubInspector { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
-  #utility section, #githubRandom section, #githubInspector section { min-height:0; padding:0; }
-  #utility .hero, #githubRandom .hero, #githubInspector .hero { padding:8px 0 16px; }
+  #utility, #githubRandom, #githubInspector, #hexViewer { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
+  #utility section, #githubRandom section, #githubInspector section, #hexViewer section { min-height:0; padding:0; }
+  #utility .hero, #githubRandom .hero, #githubInspector .hero, #hexViewer .hero { padding:8px 0 16px; }
   /* the card is the 02 card itself; its title link covers the whole card (stretched link), so the card keeps its look */
   #utility .ut-card { position:relative; cursor:pointer; }
   #utility .ut-link { color:inherit; text-decoration:none; }
@@ -134,3 +134,48 @@
   .ri-readme th, .ri-readme td { border:1px solid rgba(128,128,128,.4); padding:4px 8px; }
   .ri-readme blockquote { margin:0; padding-left:12px; border-left:3px solid rgba(128,128,128,.5); }
   .ri-more { font-size:.9rem; align-self:flex-start; }
+  /* Hex / Binary Viewer. The offset and search boxes use the gr-chipbox look; reports reuse the ri-* styles. */
+  .hv-body > .hv-panel + .hv-panel, .hv-panel + .hv-panel { margin-top:22px; }
+  .hv-panel { display:flex; flex-direction:column; gap:14px; min-width:0; min-height:0; overflow:hidden; }
+  .hv-panel .gr-status { margin:0; opacity:.85; min-height:1em; overflow-wrap:anywhere; }
+  .hv-panel .gr-status.gr-error { color:#c62828; opacity:1; }
+  .hv-drop { display:flex; flex-direction:column; gap:10px; padding:18px; border-radius:10px; border:2px dashed rgba(128,128,128,.5); }
+  .hv-drop.hv-over { border-color:currentColor; }
+  .hv-drop input[type=file] { max-width:100%; font:inherit; }
+  .hv-drop input[type=file]::file-selector-button { font:inherit; padding:8px 14px; margin-right:10px; border-radius:6px;
+    border:1px solid rgba(128,128,128,.6); background:transparent; color:inherit; cursor:pointer; }
+  .hv-controls { display:flex; flex-wrap:wrap; align-items:flex-end; gap:10px; min-width:0; }
+  .hv-field { display:flex; flex-direction:column; gap:6px; font-size:.9rem; min-width:0; }
+  .hv-field > span { opacity:.8; }
+  .hv-field .gr-chipbox { min-width:140px; }
+  .hv-grow { flex:1 1 220px; }
+  .hv-grow .gr-chipbox { width:100%; }
+  .hv-field select { font:inherit; padding:9px 10px; border-radius:6px; border:1px solid rgba(128,128,128,.5); background:transparent; color:inherit; }
+  .hv-view { overflow-x:auto; min-width:0; padding:10px 12px; border-radius:8px; border:1px solid rgba(128,128,128,.35); }
+  #hvView, #hvView * { font-family:ui-monospace, Menlo, Consolas, "Courier New", monospace !important; }
+  .hv-grid { min-width:max-content; white-space:pre; font-size:.9rem; line-height:1.8; user-select:none; }
+  .hv-row { display:flex; gap:2ch; }
+  .hv-off { opacity:.7; }
+  .hv-hex { display:inline-flex; }
+  .hv-b { display:inline-block; width:2ch; margin-right:1ch; text-align:center; cursor:pointer; border-radius:3px; }
+  .hv-b:nth-child(8) { margin-right:2ch; }
+  .hv-a { display:inline-block; width:1ch; text-align:center; cursor:pointer; border-radius:2px; }
+  .hv-sel { background:rgba(51,181,229,.45); }
+  .hv-match { background:rgba(224,160,48,.5); }
+  .hv-match.hv-sel { background:rgba(224,120,48,.75); }
+  .hv-endian { display:flex; flex-wrap:wrap; align-items:center; gap:14px; font-size:.9rem; }
+  .hv-endian label { display:inline-flex; align-items:center; gap:6px; }
+  .hv-values { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:16px; min-width:0; }
+  .hv-values > .gr-note { grid-column:1 / -1; margin:0; }
+  .hv-group { display:flex; flex-direction:column; gap:4px; min-width:0; }
+  .hv-group-title { font-weight:700; font-size:.95rem; }
+  .hv-vrow { display:flex; justify-content:space-between; gap:12px; padding:4px 0; font-size:.9rem;
+    border-bottom:1px dashed rgba(128,128,128,.3); min-width:0; }
+  .hv-vlabel { opacity:.75; }
+  .hv-vvalue { text-align:right; overflow-wrap:anywhere; }
+  #hvValues .hv-vvalue { font-family:ui-monospace, Menlo, Consolas, "Courier New", monospace !important; }
+  .hv-scroll { overflow-x:auto; min-width:0; }
+  .hv-table { width:100%; min-width:720px; border-collapse:collapse; font-size:.85rem; }
+  .hv-table th, .hv-table td { border:1px solid rgba(128,128,128,.3); padding:5px 8px; text-align:left; white-space:nowrap; }
+  .hv-table .hv-dim { opacity:.5; }
+  .hv-mbr { display:flex; flex-direction:column; gap:12px; min-width:0; }
