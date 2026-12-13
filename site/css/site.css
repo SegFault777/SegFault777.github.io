@@ -50,9 +50,9 @@
 
   /* Utility view and GitHub Random Pages (index.html). The grid and its cards are the 02 grid of the MiniWin page
      (.grid > .panel.card with a badge, a title and text), so the look rules of each layout apply to them unchanged. */
-  #utility, #githubRandom { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
-  #utility section, #githubRandom section { min-height:0; padding:0; }
-  #utility .hero, #githubRandom .hero { padding:8px 0 16px; }
+  #utility, #githubRandom, #githubInspector { padding:64px max(24px, calc((100% - 900px) / 2)) 48px; }
+  #utility section, #githubRandom section, #githubInspector section { min-height:0; padding:0; }
+  #utility .hero, #githubRandom .hero, #githubInspector .hero { padding:8px 0 16px; }
   /* the card is the 02 card itself; its title link covers the whole card (stretched link), so the card keeps its look */
   #utility .ut-card { position:relative; cursor:pointer; }
   #utility .ut-link { color:inherit; text-decoration:none; }
@@ -81,6 +81,13 @@
     line-height:1; opacity:.65; cursor:pointer; }
   .gr-chip-x:hover { opacity:1; background:rgba(128,128,128,.3); }
   .gr-chip-x:focus-visible { opacity:1; outline:2px solid currentColor; outline-offset:1px; }
+  .gr-fields .gr-field.gr-count { flex:0 0 130px; }
+  .gr-list { margin:0; padding:16px 0 0; list-style:none; display:flex; flex-direction:column; min-width:0;
+    border-top:1px solid rgba(128,128,128,.35); }
+  .gr-item { min-width:0; padding:12px 0; border-bottom:1px solid rgba(128,128,128,.2); }
+  .gr-item:last-child { border-bottom:0; }
+  .gr-item .gr-name { font-size:1rem; }
+  .gr-item .gr-desc { font-size:.9rem; opacity:.85; }
   .gr-fields .btn { flex:0 0 auto; }
   #grResult { min-width:0; overflow-wrap:anywhere; }
   #grResult:empty { display:none; }
@@ -92,3 +99,38 @@
   .gr-desc { margin:0; line-height:1.5; overflow-wrap:anywhere; }
   .gr-note { margin:0; font-size:.85rem; opacity:.7; overflow-wrap:anywhere; }
   .gr-result .btn { align-self:flex-start; }
+  /* GitHub Repository Inspector: the report under the address box (its address box and panel are the gr-* ones) */
+  .ri-report { display:flex; flex-direction:column; gap:22px; min-width:0; padding-top:16px; border-top:1px solid rgba(128,128,128,.35); }
+  .ri-head { display:flex; flex-direction:column; gap:8px; min-width:0; }
+  .ri-title { margin:0; font-size:1.3rem; overflow-wrap:anywhere; }
+  .ri-title a, .ri-stat-value a { color:inherit; }
+  .ri-desc { margin:0; line-height:1.5; overflow-wrap:anywhere; }
+  .ri-flags { display:flex; flex-wrap:wrap; gap:6px; }
+  .ri-flag { font-size:.8rem; padding:2px 9px; border-radius:999px; border:1px solid rgba(128,128,128,.5); }
+  .ri-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; min-width:0; }
+  .ri-copy-status { font-size:.9rem; opacity:.85; }
+  .ri-copy-status.gr-error { color:#c62828; opacity:1; }
+  .ri-stats { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px; min-width:0; }
+  .ri-stat { min-width:0; padding:12px; border-radius:8px; border:1px solid rgba(128,128,128,.35); }
+  .ri-stat-label { font-size:.8rem; opacity:.7; }
+  .ri-stat-value { margin-top:4px; font-size:1.15rem; font-weight:700; overflow-wrap:anywhere; }
+  .ri-stat-sub { margin-top:4px; font-size:.8rem; opacity:.7; overflow-wrap:anywhere; }
+  .ri-section { display:flex; flex-direction:column; gap:10px; min-width:0; }
+  .ri-h { margin:0; font-size:1rem; }
+  .ri-bar { display:flex; height:14px; border-radius:7px; overflow:hidden; background:rgba(128,128,128,.2); }
+  .ri-bar span { display:block; height:100%; min-width:2px; }
+  .ri-legend { margin:0; padding:0; list-style:none; display:grid; grid-template-columns:repeat(auto-fill, minmax(180px, 1fr)); gap:6px 16px; }
+  .ri-legend-item { display:flex; align-items:center; gap:8px; font-size:.9rem; min-width:0; }
+  .ri-dot { flex:0 0 auto; width:10px; height:10px; border-radius:50%; }
+  .ri-legend-name { min-width:0; overflow-wrap:anywhere; }
+  .ri-legend-pct { margin-left:auto; opacity:.75; font-variant-numeric:tabular-nums; }
+  .ri-readme { max-height:420px; overflow:auto; min-width:0; padding:14px 16px; border-radius:8px; line-height:1.6;
+    border:1px solid rgba(128,128,128,.35); overflow-wrap:anywhere; }
+  .ri-readme h1 { font-size:1.4rem; } .ri-readme h2 { font-size:1.2rem; } .ri-readme h3 { font-size:1.05rem; }
+  .ri-readme-text { white-space:pre-wrap; font-size:.9rem; font-family:inherit; }
+  .ri-readme img { max-width:100%; height:auto; }
+  .ri-readme pre { overflow:auto; padding:10px; border-radius:6px; background:rgba(128,128,128,.15); }
+  .ri-readme table { display:block; max-width:100%; overflow:auto; border-collapse:collapse; }
+  .ri-readme th, .ri-readme td { border:1px solid rgba(128,128,128,.4); padding:4px 8px; }
+  .ri-readme blockquote { margin:0; padding-left:12px; border-left:3px solid rgba(128,128,128,.5); }
+  .ri-more { font-size:.9rem; align-self:flex-start; }

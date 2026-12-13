@@ -10,9 +10,9 @@
 <link rel="apple-touch-icon" href="assets/favicon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.12">
-<link rel="stylesheet" href="site/css/shell.css?v=1.12">
-<link rel="stylesheet" href="site/css/site.css?v=1.12">
+<link rel="stylesheet" href="miniwin/css/bundles/all.css?v=1.14">
+<link rel="stylesheet" href="site/css/shell.css?v=1.14">
+<link rel="stylesheet" href="site/css/site.css?v=1.14">
 </head>
 <body>
 <header class="top"><div class="wrap topbar">
@@ -217,6 +217,34 @@
         <h3><a class="ut-link" href="#githubrandom" data-view="githubrandom" data-tt="grCardTitle">GitHub Random Pages</a></h3>
         <p data-tt="grCardDesc">Retrieves a random GitHub page link.</p>
       </article>
+      <article class="panel card ut-card">
+        <span class="badge">GITHUB</span>
+        <h3><a class="ut-link" href="#githubinspector" data-view="githubinspector" data-tt="riCardTitle">GitHub Repository Inspector</a></h3>
+        <p data-tt="riCardDesc">Shows a GitHub repository's stars, languages, license, latest release, last commit and README at a glance.</p>
+      </article>
+    </div>
+  </div></section>
+</main>
+
+<main id="githubInspector">
+  <section class="hero"><div class="wrap">
+    <span class="tag" data-tt="riTag">UTILITY / GITHUB REPOSITORY INSPECTOR</span>
+    <h1 data-tt="riTitle">GitHub Repository Inspector</h1>
+    <p data-tt="riIntro">Enter a GitHub repository address to see its main facts at a glance.</p>
+    <p><a class="btn" href="#utility" data-view="utility" data-tt="riBack">← Utility</a></p>
+  </div></section>
+  <section><div class="wrap">
+    <div class="panel card gr-panel">
+      <div class="gr-fields">
+        <div class="gr-field">
+          <span id="riUrlLabel" data-tt="riUrlLabel">Repository address</span>
+          <div class="gr-chipbox">
+            <input id="riUrl" type="text" autocomplete="off" spellcheck="false" aria-labelledby="riUrlLabel" data-tt-ph="riUrlPh" placeholder="https://github.com/owner/repo">
+          </div>
+        </div>
+        <button id="riGo" class="btn primary" type="button" data-tt="riGo">Inspect</button>
+      </div>
+      <div id="riResult" aria-live="polite"></div>
     </div>
   </div></section>
 </main>
@@ -243,6 +271,12 @@
             <input id="grLang" type="text" autocomplete="off" list="grLangList" aria-labelledby="grLangLabel" data-tt-ph="grLangPh" placeholder="e.g. JavaScript">
           </div>
         </div>
+        <div class="gr-field gr-count">
+          <span id="grCountLabel" data-tt="grCountLabel">Links (1–25)</span>
+          <div class="gr-chipbox">
+            <input id="grCount" type="number" min="1" max="25" step="1" value="1" inputmode="numeric" aria-labelledby="grCountLabel">
+          </div>
+        </div>
         <button id="grGo" class="btn primary" type="button" data-tt="grGet">Get link</button>
       </div>
       <datalist id="grLangList"></datalist>
@@ -256,22 +290,23 @@
 </div>
 
 <!-- Home page scripts (classic, in this order): shared state and texts, then the modules, then main.js starts them. -->
-<script src="site/js/core/state.js?v=1.12"></script>
-<script src="site/js/core/shell.js?v=1.12"></script>
-<script src="site/js/data/main-i18n.js?v=1.12"></script>
-<script src="site/js/data/minidaw-i18n.js?v=1.12"></script>
-<script src="site/js/core/theme-sync.js?v=1.12"></script>
-<script src="site/js/views/oldretro-home.js?v=1.12"></script>
-<script src="site/js/core/bridge.js?v=1.12"></script>
-<script src="site/js/core/router.js?v=1.12"></script>
-<script src="site/js/core/lang.js?v=1.12"></script>
-<script src="site/js/core/mobile-nav.js?v=1.12"></script>
-<script src="site/js/core/settings-gear.js?v=1.12"></script>
-<script src="miniwin/js/ui/char-split.js?v=1.12"></script>
-<script src="site/js/views/minidaw-reveal.js?v=1.12"></script>
-<script src="site/js/views/github-random.js?v=1.12"></script>
-<script src="site/js/main.js?v=1.12"></script>
-<script src="site/js/views/logo-ink.js?v=1.12"></script>
-<script src="site/js/views/minidaw-bar.js?v=1.12"></script>
+<script src="site/js/core/state.js?v=1.14"></script>
+<script src="site/js/core/shell.js?v=1.14"></script>
+<script src="site/js/data/main-i18n.js?v=1.14"></script>
+<script src="site/js/data/minidaw-i18n.js?v=1.14"></script>
+<script src="site/js/core/theme-sync.js?v=1.14"></script>
+<script src="site/js/views/oldretro-home.js?v=1.14"></script>
+<script src="site/js/core/bridge.js?v=1.14"></script>
+<script src="site/js/core/router.js?v=1.14"></script>
+<script src="site/js/core/lang.js?v=1.14"></script>
+<script src="site/js/core/mobile-nav.js?v=1.14"></script>
+<script src="site/js/core/settings-gear.js?v=1.14"></script>
+<script src="miniwin/js/ui/char-split.js?v=1.14"></script>
+<script src="site/js/views/minidaw-reveal.js?v=1.14"></script>
+<script src="site/js/views/github-random.js?v=1.14"></script>
+<script src="site/js/views/github-inspector.js?v=1.14"></script>
+<script src="site/js/main.js?v=1.14"></script>
+<script src="site/js/views/logo-ink.js?v=1.14"></script>
+<script src="site/js/views/minidaw-bar.js?v=1.14"></script>
 </body>
 </html>
