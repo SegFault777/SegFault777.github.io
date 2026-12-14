@@ -15,7 +15,7 @@ MODE = 'all'
 
 # Layout keys (the saved value) that the UI shows. 'oldretro' is a mode, not a look.
 LAYOUTS = [
-    'retro', 'oldretro', 'luna', 'royale', 'zune', 'aqua', 'brushed',
+    'retro', 'oldretro', 'luna', 'aqua', 'brushed',
     'platinum-lavender', 'platinum-lime', 'platinum-magenta',
     'system6', 'nextstep', 'os2', 'beos',
     'modern', 'modern-aqua', 'modern-aqua-yosemite', 'material', 'plastik', 'modern-glass',

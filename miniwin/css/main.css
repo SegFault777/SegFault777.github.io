@@ -44,6 +44,7 @@
 @import url("themes/modern/40-liquid.css?v=1.11");
 @import url("components/41-window-controls.css?v=1.11");
 @import url("components/41b-aero-caption-pixels.css?v=1.11");
+@import url("components/41c-luna-caption-pixels.css?v=1.11");
 @import url("components/42-select-menus.css?v=1.11");
 @import url("foundation/43-logo-guard.css?v=1.11");
 @import url("themes/retro/44-platinum.css?v=1.11");
@@ -59,8 +60,6 @@
 @import url("themes/retro/51-nextstep.css?v=1.11");
 @import url("themes/retro/52-os2.css?v=1.11");
 @import url("themes/retro/53-beos.css?v=1.11");
-@import url("themes/retro/54-royale.css?v=1.11");
-@import url("themes/retro/54-zune.css?v=1.11");
 @import url("themes/retro/54b-brushed.css?v=1.11");
 @import url("themes/modern/55-plastik.css?v=1.11");
 @import url("themes/modern/55b-flatmetro.css?v=1.11");

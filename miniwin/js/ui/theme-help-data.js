@@ -59,40 +59,6 @@
    "c": "The many gradients can look dated and heavy on modern hardware."
   }
  },
- "royale": {
-  "n": "Royale",
-  "ko": {
-   "m": "Windows XP의 \"Royale\" 색 구성.",
-   "f": "파란 제목 막대와 밝은 창 바탕, 같은 색으로 맞춘 단추와 메뉴를 쓰는 Windows XP 스타일입니다. Luna보다 차분한 파란색과 연한 하늘색 면이 특징입니다.",
-   "d": "커널이 NT 5.1이나 5.2일 때. (Win XP / Windows Server 2003)",
-   "p": "익숙한 XP 느낌에 색이 한결 차분합니다.",
-   "c": "Luna와 비슷한 그라데이션을 써서 현대 화면에서는 무겁게 보일 수 있습니다."
-  },
-  "en": {
-   "m": "The \"Royale\" colour scheme of Windows XP.",
-   "f": "Blue title bars and a light window face with buttons and menus in the same palette, in the Windows XP style. Calmer blues and a pale sky-blue surface than Luna.",
-   "d": "When the kernel is NT 5.1 or 5.2. (Win XP / Windows Server 2003)",
-   "p": "Familiar XP feel with calmer colours.",
-   "c": "Gradients like Luna's can look heavy on modern screens."
-  }
- },
- "zune": {
-  "n": "Zune",
-  "ko": {
-   "m": "Windows XP의 Zune 테마.",
-   "f": "흑연색 제목 막대와 흰 창 바탕, 주황색 강조색을 쓰는 어두운 Windows XP 스타일입니다. 시작 메뉴와 작업 표시줄도 회색 계열이고, 켜진 토글과 기본 단추는 주황색입니다.",
-   "d": "커널이 NT 5.1이나 5.2일 때. (Win XP / Windows Server 2003)",
-   "p": "짙은 색 바탕에서 주황색 강조가 또렷합니다.",
-   "c": "어두운 회색이 많아 밝은 환경에서는 답답하게 느껴질 수 있습니다."
-  },
-  "en": {
-   "m": "The Zune theme for Windows XP.",
-   "f": "A dark Windows XP style with graphite title bars, white window faces and an orange accent. The Start menu and taskbar are grey, and lit toggles and default buttons are orange.",
-   "d": "When the kernel is NT 5.1 or 5.2. (Win XP / Windows Server 2003)",
-   "p": "The orange accent stands out well against the dark tones.",
-   "c": "The many dark greys can feel heavy in a bright room."
-  }
- },
  "brushed": {
   "n": "Brushed Metal",
   "ko": {

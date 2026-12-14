@@ -36,11 +36,15 @@ Serve the site root first (the folder that holds `index.html`), in a second term
 | `aero_glow_unblend.py` | Back-calculates the hover and pressed light of the Aero caption buttons from the reference screenshots: light colour, peak intensity, falloff | `python3 tests/aero_glow_unblend.py` |
 | `aero_caption_build.py` | Builds the Aero caption sprites and `41b-aero-caption-pixels.css` from the 13 references; `--calibrate N` tunes the light against Chromium | `python3 tests/aero_caption_build.py [--calibrate 3]` |
 | `aero_caption_check.py` | Renders the Aero caption buttons in Chromium (the site's bundle, hover and pressed) and compares every state with its screenshots | `python3 tests/aero_caption_check.py [port]` |
+| `luna_caption_build.py` | Builds the Luna caption sprites and `41c-luna-caption-pixels.css` from the 13 Luna references; where the two shots of a state disagree (the cursor), keeps the pixel the other shots and the button's own colours support | `python3 tests/luna_caption_build.py` |
+| `luna_caption_check.py` | Renders the Luna caption buttons in Chromium (the site's bundle, hover and pressed) and compares the group with its 13 references | `python3 tests/luna_caption_check.py [port]` |
 | `measure_text.py` | Prints the computed text styles of the MiniDAW and MiniWin headings (debugging aid for `textcmp.py`) | `python3 tests/measure_text.py http://127.0.0.1:8000` |
 
 Output files go to `tests/out/` (ignored by git).
 
 The Aero caption references are in `tests/refs/aero-caption/` (13 screenshots: `normal.png` plus two per state; `chrome_` captures sit one pixel to the right of the frame and are shifted back by the scripts). `aero_caption_check.py` needs Playwright, like the other browser tools.
+
+The Luna references are in `tests/refs/luna-caption/`: the normal state (`WINXP_LUNA_WCB.png`) and six states, each with two shots (`_L` and `_R`, the cursor left or right of the button). The group is 67 x 21 px at x 19, y 16 of the 117 x 61 shot.
 
 The browser tools run Chromium with scrollbars shown (headless Chromium hides them by default), so the scrollbar and window checks see what a visitor sees.
 

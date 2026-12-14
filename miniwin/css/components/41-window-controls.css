@@ -17,12 +17,11 @@ body:not(.modern-mode) .wc{right:6px;gap:2px}
 body:not(.modern-mode) .wc-b{width:16px;height:14px;background:#c0c0c0;color:#000;box-shadow:inset -1px -1px #404040,inset 1px 1px #ffffff}
 body:not(.modern-mode) .wc-b svg{width:8px;height:8px;stroke-width:1.6}
 
-/* Luna (Windows XP): blue rounded capsules with white glyphs, the close button red-orange */
-body.luna-mode .panel-head{padding-right:86px}
-body.luna-mode .wc{right:8px;gap:3px}
-body.luna-mode .wc-b{width:21px;height:21px;border:1px solid #ffffff;border-radius:3px;color:#ffffff;background:linear-gradient(180deg,#5a9cf8 0,#2a6ff0 48%,#1c5fe0 52%,#3f86f6 100%);box-shadow:0 0 0 1px rgba(0,30,120,.7)}
-body.luna-mode .wc-b svg{width:10px;height:10px;stroke-width:2}
-body.luna-mode .wc-close{background:linear-gradient(180deg,#e89a7c 0,#d4572c 48%,#c2401a 52%,#e46f4f 100%)}
+/* Luna (Windows XP): the caption buttons are pixel pictures cut from the XP screenshots (41c-luna-caption-pixels.css).
+   This block sets the layout only: a 30 px title bar, the 67 x 21 group 6 px below its top and 5 px from its right edge,
+   as the screenshots have it. */
+body.luna-mode .panel-head{padding-right:80px;height:30px;box-sizing:border-box}
+body.luna-mode .wc{top:6px;right:5px;transform:none;gap:2px}
 
 /* Modern (Windows 11): plain glyphs on the title bar, no fill */
 body.modern-mode .panel-head{padding-right:96px}
@@ -122,8 +121,6 @@ body.breeze-mode .wc-b svg{width:9px;height:9px;stroke-width:1.3}
 
 /* Hover: each button reacts the way its theme's caption buttons do. The buttons are not wired to anything: clicks do nothing. */
 body:not(.modern-mode) .wc-b:hover{background:#dcdcdc}
-body.luna-mode .wc-b:hover{background:linear-gradient(180deg,#8ec0ff 0,#4b8cfb 48%,#3272f0 52%,#5a9cf8 100%)}
-body.luna-mode .wc-close:hover{background:linear-gradient(180deg,#f4b49a 0,#e26a3e 48%,#d24a1d 52%,#ea7f5f 100%)}
 body.modern-mode .wc-b:hover{background:rgba(0,0,0,.06)}
 body.modern-mode .wc-close:hover{background:#c42b1c;color:#ffffff}
 body.modern-glass-mode .wc-b:hover{background:rgba(255,255,255,.4)}
@@ -155,11 +152,3 @@ body.liquid-mode .wc-b:hover{filter:brightness(1.12)}
 :where(button.wc-b){appearance:none;-webkit-appearance:none;margin:0;padding:0;border:0;background:transparent;font:inherit;color:inherit}
 
 
-/* ---- Royale: blue caption boxes and the red-orange close box (colours from the Royale reference) ---- */
-body.royale-mode .panel-head{padding-right:86px}
-body.royale-mode .wc{right:8px;gap:3px}
-body.royale-mode .wc-b{width:21px;height:21px;border:1px solid #ffffff;border-radius:3px;color:#ffffff;background:linear-gradient(180deg,#82b1e9 0,#5277bc 48%,#4a6eb2 52%,#5689c5 100%);box-shadow:0 0 0 1px rgba(0,30,120,.7)}
-body.royale-mode .wc-b svg{width:10px;height:10px;stroke-width:2}
-body.royale-mode .wc-close{background:linear-gradient(180deg,#e89a7c 0,#d4572c 48%,#c2401a 52%,#e46f4f 100%)}
-body.royale-mode .wc-b:hover{background:linear-gradient(180deg,#bad2ec 0,#8ec0e5 48%,#78a4d6 52%,#82b1e9 100%)}
-body.royale-mode .wc-close:hover{background:linear-gradient(180deg,#f7b29d 0,#e26a3e 48%,#d24a1d 52%,#ea7f5f 100%)}

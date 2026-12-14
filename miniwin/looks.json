@@ -4,8 +4,6 @@
     { "key": "retro", "label": "Retro", "side": "retro" },
     { "key": "oldretro", "kind": "oldretro", "label": "OldRetro", "side": "retro", "help": "OldRetro" },
     { "key": "luna", "label": "Luna", "side": "retro", "classes": ["luna-mode"] },
-    { "key": "royale", "label": "Royale", "side": "retro", "classes": ["royale-mode"] },
-    { "key": "zune", "label": "Zune", "side": "retro", "classes": ["zune-mode"] },
     { "key": "aqua", "label": "Old Aqua", "side": "retro", "classes": ["aqua-mode"] },
     { "key": "brushed", "label": "Brushed Metal", "side": "retro", "classes": ["brushed-mode"] },
     { "key": "platinum-lavender", "label": "Platinum Lavender", "side": "retro", "platinum": true },

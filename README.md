@@ -103,7 +103,7 @@ In a theme's script, `PlaygroundTheme.window({ title, status, body, buttons, par
 The site has **32 layouts** plus an **OldRetro** mode (a DOS-style text shell with a BIOS-style setup screen: Display Mode, Language, Munhwaeo and Reduce motion, with every layout listed). Choose
 one in **Settings → Layout**, or switch between Retro and Modern with the header toggle. Themes applied in the Theme Playground are listed there too, under *Site themes*. The OldRetro setup screen lists the built-in layouts only.
 
-**Retro family:** Retro, OldRetro, Luna (Windows XP), Royale (Windows XP "Royale" colour scheme; not a default, chosen in Settings), Zune (the dark Windows XP "Zune" theme; not a default, chosen in Settings), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
+**Retro family:** Retro, OldRetro, Luna (Windows XP), Aqua (Mac OS X 10.0–10.3), Brushed Metal (Mac OS X Panther / Tiger, built on Aqua; not a default, chosen in Settings), System 6, NeXTSTEP, OS/2 (IBM OS/2 Warp 3 colours), BeOS (BeOS R5 colours), Platinum Lavender,
 Platinum Lime, Platinum Magenta (Mac OS 9). NeXTSTEP uses exact colours sampled from a NeXTSTEP 3.x screen,
 with the dock column on the right; its logo and application icons are not reproduced. OS/2 uses the exact colours
 of an OS/2 Warp 3 screen; the Warp wallpaper and logo are not reproduced.

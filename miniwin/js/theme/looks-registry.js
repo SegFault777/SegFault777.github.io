@@ -42,34 +42,6 @@
     "help": null
   },
   {
-    "key": "royale",
-    "label": "Royale",
-    "side": "retro",
-    "kind": "look",
-    "platinum": false,
-    "classes": [
-      "royale-mode"
-    ],
-    "accent": null,
-    "glass": false,
-    "terrain": false,
-    "help": null
-  },
-  {
-    "key": "zune",
-    "label": "Zune",
-    "side": "retro",
-    "kind": "look",
-    "platinum": false,
-    "classes": [
-      "zune-mode"
-    ],
-    "accent": null,
-    "glass": false,
-    "terrain": false,
-    "help": null
-  },
-  {
     "key": "aqua",
     "label": "Old Aqua",
     "side": "retro",

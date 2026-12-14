@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, 'out'); os.makedirs(OUT, exist_ok=True)
 BASE = sys.argv[1].rstrip('/')
-LOOKS = sys.argv[2:] or ['retro', 'luna', 'royale', 'zune', 'aqua', 'brushed', 'platinum-lavender', 'platinum-lime', 'platinum-magenta',
+LOOKS = sys.argv[2:] or ['retro', 'luna', 'aqua', 'brushed', 'platinum-lavender', 'platinum-lime', 'platinum-magenta',
          'system6', 'nextstep', 'os2', 'beos', 'modern', 'modern-aqua', 'modern-aqua-yosemite', 'material', 'plastik', 'modern-glass',
          'aero', 'breeze', 'flat', 'flatmetro', 'fluent', 'adwaita', 'mica', 'oxygen', 'sequoia', 'liquid']
 BAR = r"""

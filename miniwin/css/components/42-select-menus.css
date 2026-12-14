@@ -110,11 +110,3 @@ html body .sel-menu.sel-menu button.th-liquid.active{background:transparent !imp
 html body .sel-menu.sel-menu button.th-liquid:hover,html body .sel-menu.sel-menu button.th-liquid:focus-visible{background:linear-gradient(#ffffff,#eef2f6) !important;color:#1d1d1f !important;border:0 !important;border-radius:8px !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 2px 6px rgba(0,25,80,.15) !important;font-weight:700 !important}
 html body .sel-menu.sel-menu button.th-liquid .check{color:#1d1d1f !important}
 html body .sel-menu.sel-menu button.th-liquid:hover .check,html body .sel-menu.sel-menu button.th-liquid:focus-visible .check{color:inherit !important}
-
-/* ---- Royale: the same menu look as Luna, in the Royale colours ---- */
-html body.royale-mode .sel-menu.sel-menu{background:#dfe9f9 !important;color:#000000 !important;border:3px solid #1b4f9e !important;border-radius:7px 7px 3px 3px !important;box-shadow:3px 3px 6px rgba(0,0,0,.35) !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
-html body .sel-menu.sel-menu button.th-royale{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;margin:0 !important;padding:6px 10px !important;color:#000000 !important;font-family:Tahoma,Verdana,sans-serif !important !important;font-weight:400 !important !important}
-html body .sel-menu.sel-menu button.th-royale.active{background:transparent !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;color:#1b4f9e !important;font-weight:700 !important}
-html body .sel-menu.sel-menu button.th-royale:hover,html body .sel-menu.sel-menu button.th-royale:focus-visible{background:linear-gradient(#5b9ce5,#2e5cb3) !important;color:#ffffff !important;border:1px solid #002c74 !important;box-shadow:none !important;font-weight:400 !important}
-html body .sel-menu.sel-menu button.th-royale .check{color:#1b4f9e !important}
-html body .sel-menu.sel-menu button.th-royale:hover .check,html body .sel-menu.sel-menu button.th-royale:focus-visible .check{color:inherit !important}
