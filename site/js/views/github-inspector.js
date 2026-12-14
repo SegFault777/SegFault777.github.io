@@ -3,7 +3,7 @@
    a README preview and a button that copies the GitHub link.
    Nothing is requested until the button is pressed. Each part is requested on its own: a part that fails shows its
    own message and the rest still shows. The README comes from GitHub as HTML and is cleaned here before it is shown
-   (see cleanReadme). Texts: site/js/data/main-i18n.js (the ri* keys). A language without them falls back to Korean,
+   (see cleanReadme). Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the ri* keys). A language without them falls back to Korean,
    then English. */
 (function () {
   var Site = window.Site;

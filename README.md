@@ -27,7 +27,7 @@ Open `http://localhost:8000/index.html`.
 ## Deploying
 
 In the repository settings, set **Pages** to serve the `main` branch from the root. Pushing to `main` updates the
-site. All stylesheet and script URLs carry a `?v=` value (currently `1.22`); bump it when a file changes so browsers
+site. All stylesheet and script URLs carry a `?v=` value (currently `1.25`); bump it when a file changes so browsers
 reload it.
 
 ## What is on the page
@@ -75,7 +75,7 @@ The Utility tab holds small tools that run in the browser. The search box above 
 | Mini AI | `miniai` | A chat with a model from Gemini, Claude, GPT, Grok, DeepSeek or Qwen, with your own API key: the model, the thinking level, the temperature, the output length and the system instructions, and the tokens of every reply. Requests go straight to the provider (a proxy can be set for the providers that block browser calls). |
 | Theme Playground | `themeplayground` | Make a theme of this site from CSS and JavaScript files, or import a theme zip; export a theme as a zip |
 
-The Base Converter reads the prefixes `0x`, `0o` and `0b`, a plain number as decimal, and text in single quotes as ASCII (`'A'` is 65). Its range is 64 bits, from -2^63 to 2^64-1, and its arithmetic is exact (BigInt). A value that does not fit a width shows its low bits, as a C cast does, and the card says so. Its code is `site/js/views/base-converter.js` and the search is `site/js/views/utility-search.js`; their texts are the `bc*`, `utSearch*` and `utNone` keys of `site/js/data/main-i18n.js`. These texts exist in English, Korean and the Korean munhwaeo variant; other languages show English, as the Hex / Binary Viewer does.
+The Base Converter reads the prefixes `0x`, `0o` and `0b`, a plain number as decimal, and text in single quotes as ASCII (`'A'` is 65). Its range is 64 bits, from -2^63 to 2^64-1, and its arithmetic is exact (BigInt). A value that does not fit a width shows its low bits, as a C cast does, and the card says so. Its code is `site/js/views/base-converter.js` and the search is `site/js/views/utility-search.js`; their texts are the `bc*` keys in `site/js/data/i18n/<lang>-tools.js` and the `utSearch*` and `utNone` keys in `site/js/data/i18n/<lang>.js`. These texts exist in English, Korean and the Korean munhwaeo variant; other languages show English, as the Hex / Binary Viewer does.
 
 ### Themes (Theme Playground)
 

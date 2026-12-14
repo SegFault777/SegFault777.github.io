@@ -5,7 +5,7 @@
    - The text is sent to that service. History and saved translations are kept in this browser only (localStorage).
    - Language detection looks at the writing system only: Hangul, kana, Han, Cyrillic, else English. Latin-script
      languages other than English are taken as English.
-   Texts: site/js/data/main-i18n.js (the mt* keys). A language without them falls back to Korean, then English. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the mt* keys). A language without them falls back to Korean, then English. */
 (function () {
   var Site = window.Site;
   var API = "https://api.mymemory.translated.net/get";

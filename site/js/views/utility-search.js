@@ -1,7 +1,7 @@
 /* Utility view: the search box above the tool cards. A card matches when every word typed is found in the text it shows
    in the current language or in its keywords (data-keywords on the card, in English and Korean). A card that does not
    match is hidden (class ut-hidden). Escape clears the box. A line says so when no card matches.
-   Texts: site/js/data/main-i18n.js (the utSearchLabel, utSearchPh and utNone keys). */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the utSearchLabel, utSearchPh and utNone keys). */
 (function () {
   var Site = window.Site;
   var input = null, empty = null, cards = [];

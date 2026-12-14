@@ -9,7 +9,7 @@
    ('A' is 65). Binary, octal, decimal, hexadecimal and ASCII can also be chosen. Spaces, underscores and commas are
    ignored. The range is 64 bits, from -2^63 to 2^64-1. Every calculation is exact (BigInt).
    Click a value to copy it. Nothing is sent to a server.
-   Texts: site/js/data/main-i18n.js (the bc* keys). A language without them falls back to Korean, then English. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the bc* keys). A language without them falls back to Korean, then English. */
 (function () {
   var Site = window.Site;
   var HAS_BIGINT = typeof BigInt === "function";

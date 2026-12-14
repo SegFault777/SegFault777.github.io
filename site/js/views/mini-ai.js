@@ -6,7 +6,7 @@
      appended. Nothing goes to any other server.
    - The keys are kept in this browser's localStorage, and each is sent only to its own provider.
    - The conversation lives in the page; leaving the page clears it. The count before sending is an estimate.
-   Texts: site/js/data/main-i18n.js (the ma* keys). A language without them falls back to Korean, then English. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the ma* keys). A language without them falls back to Korean, then English. */
 (function () {
   var Site = window.Site;
   var TIMEOUT_MS = 120000;

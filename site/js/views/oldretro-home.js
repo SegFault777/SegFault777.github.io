@@ -5,7 +5,7 @@
   var orScreen = null, orBody = null, orStatus = null, orBuf = "", orKeysBound = false;
 
   function buildOldRetroHome() {
-    if (orScreen) return;
+    if (orScreen || !Site.i18n.loaded()) return;   /* the texts come with the page: no screen before them */
     orScreen = document.createElement("div");
     orScreen.id = "oldretroScreen";
     orScreen.innerHTML =
@@ -36,7 +36,7 @@
     title.className = "or-win-title";
     title.textContent = "1. HOME";
     win.appendChild(title);
-    var d = Site.data.main[Site.i18n.mainLang()];
+    var d = Site.i18n.dict();
     title.textContent = d.orHome;
     var text = document.createElement("pre");
     text.style.whiteSpace = "pre-wrap";
@@ -60,7 +60,7 @@
     orStatus.textContent = d.orStatus;
     /* typing RETRO returns to the GUI, as in MiniWin (bound once) */
     if (!orKeysBound) document.addEventListener("keydown", function (e) {
-      if (!document.body.classList.contains("oldretro-mode") || S.miniwinOpen) return;
+      if (!document.body.classList.contains("oldretro-mode") || S.view === "miniwin") return;
       var fkeys = { F1: "home", F2: "miniwin", F3: "github", F4: "gui" };
       if (fkeys[e.key]) { e.preventDefault(); orMenu(fkeys[e.key]); return; }
       if (e.key && e.key.length === 1) orBuf = (orBuf + e.key.toLowerCase()).slice(-5);
@@ -70,8 +70,8 @@
   }
 
   function orMenu(name) {
-    if (name === "home") Site.router.show("home");
-    else if (name === "miniwin") Site.router.show("miniwin");
+    if (name === "home") Site.router.go("home");
+    else if (name === "miniwin") Site.router.go("miniwin");
     else if (name === "github") window.open("https://github.com/SegFault777", "_blank", "noopener");
     else if (name === "gui") Site.bridge.send({ miniwin: "exitOldRetro" });
   }
@@ -80,7 +80,7 @@
     var on = document.body.classList.contains("oldretro-mode");
     if (on) buildOldRetroHome();
     if (!orScreen) return;
-    var show_ = on && !S.miniwinOpen && !S.themeTestOpen && !S.minidawOpen;
+    var show_ = on && S.view !== "miniwin" && S.view !== "themetest" && S.view !== "minidaw";
     if (show_) {
       var hb = document.querySelector("header.top");
       orScreen.style.top = (hb ? Math.round(hb.getBoundingClientRect().bottom) : 52) + "px";

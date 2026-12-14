@@ -9,7 +9,7 @@
      report says what was found; the zip can also be dropped on the library panel.
    - Export: the theme as a zip, which imports back the same way.
    - An imported theme's JavaScript asks for approval before it runs. A theme made here is trusted.
-   Texts: site/js/data/main-i18n.js (the tp* keys). Core: site/js/core/theme-zip.js, theme-model.js, site-theme.js. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the tp* keys). Core: site/js/core/theme-zip.js, theme-model.js, site-theme.js. */
 (function () {
   var Site = window.Site;
   var ACCEPT_NEW = /\.(css|js|json|txt|md|html|htm)$/i;

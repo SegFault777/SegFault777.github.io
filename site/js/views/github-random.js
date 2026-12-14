@@ -10,7 +10,7 @@
      one language, so a new one replaces the old one. A name with a space, such as "Jupyter Notebook", waits for its
      second word before it becomes a chip.
    Nothing is requested until the button is pressed. The newest repository ID is kept for a day in localStorage.
-   Texts: site/js/data/main-i18n.js (the gr* keys). A language without them falls back to Korean, then English. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the gr* keys). A language without them falls back to Korean, then English. */
 (function () {
   var Site = window.Site;
   var API = "https://api.github.com";

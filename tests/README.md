@@ -38,6 +38,8 @@ Serve the site root first (the folder that holds `index.html`), in a second term
 | `aero_caption_check.py` | Renders the Aero caption buttons in Chromium (the site's bundle, hover and pressed) and compares every state with its screenshots | `python3 tests/aero_caption_check.py [port]` |
 | `luna_caption_build.py` | Builds the Luna caption sprites and `41c-luna-caption-pixels.css` from the 13 Luna references; where the two shots of a state disagree (the cursor), keeps the pixel the other shots and the button's own colours support | `python3 tests/luna_caption_build.py` |
 | `luna_caption_check.py` | Renders the Luna caption buttons in Chromium (the site's bundle, hover and pressed) and compares the group with its 13 references | `python3 tests/luna_caption_check.py [port]` |
+| `views_load.py` | Every home page view opens with its body class and text, Korean texts are translated (Utility, one tool), F1 in OldRetro mode gives no error, and the JavaScript bytes of a cold home load | `python3 tests/views_load.py http://127.0.0.1:8000` |
+| `css_cascade.py` | Computed styles of every element for every look and page: `snapshot` before and after a CSS change, then `compare`; a difference is a change of what is shown | `python3 tests/css_cascade.py snapshot http://127.0.0.1:8000 before.json` |
 | `measure_text.py` | Prints the computed text styles of the MiniDAW and MiniWin headings (debugging aid for `textcmp.py`) | `python3 tests/measure_text.py http://127.0.0.1:8000` |
 
 Output files go to `tests/out/` (ignored by git).

@@ -5,7 +5,7 @@
    - search for a hex pattern (?? matches any byte) or UTF-8 text, read in chunks that can be stopped;
    - for disk images: the file size and sector count, the boot signature 55 AA, the MBR partition table (with a GPT note),
      and the file type from its first bytes.
-   Texts: site/js/data/main-i18n.js (the hv* keys). A language without them falls back to Korean, then English. */
+   Texts: site/js/data/i18n (<lang>.js and <lang>-tools.js) (the hv* keys). A language without them falls back to Korean, then English. */
 (function () {
   var Site = window.Site;
   var ROW = 16;                    /* bytes per row */

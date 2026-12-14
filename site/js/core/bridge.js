@@ -3,7 +3,6 @@
    in its Layout menu). What the page sends MiniWin for the site theme is in site-theme.js (publish). */
 (function () {
   var Site = window.Site;
-  var S = Site.state;
   var frame = document.getElementById("miniwinFrame");
   var slot = document.getElementById("mainStyleSwitch");
   var ready = false, queue = [];
